@@ -1204,3 +1204,64 @@ h3 {
   margin: 2px 0 6px;
   color: #2e7d32;
 }
+
+/* ---------- AI practice & solutions ---------- */
+.source-switch,
+.exam-tabs,
+.level-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 10px 0;
+}
+.source-switch button,
+.exam-tabs button,
+.level-chips button {
+  font: inherit;
+  font-weight: 800;
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+.level-chips button {
+  font-size: 14px;
+  padding: 5px 12px;
+}
+.source-switch button.active,
+.exam-tabs button.active,
+.level-chips button.active {
+  border-color: #8338ec;
+  background: #f1eaff;
+  color: #5b21b6;
+}
+.solutions-toolbar {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-align: center;
+}
+.solutions-level {
+  margin: 18px 0 8px;
+  font-size: 18px;
+  color: var(--muted);
+}
+.solution-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin: -6px 0 14px;
+}
+.solution-actions .ok {
+  color: #2e7d32;
+  font-weight: 800;
+}
+.solution-actions .bad {
+  color: var(--danger);
+  font-weight: 800;
+}

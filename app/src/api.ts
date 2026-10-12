@@ -69,6 +69,20 @@ export interface BankMeta {
   provenanceRecords: number;
   topics: Array<{ topic: Topic; count: number }>;
   years: Array<{ year: number; count: number }>;
+  ai?: {
+    published: number;
+    topics: Array<{ topic: Topic; count: number }>;
+    sections: Array<{ section: 'A' | 'B' | 'C'; count: number }>;
+  };
+}
+
+export type QuestionOrigin = 'official' | 'ai';
+export type Level = 'A' | 'B' | 'C';
+
+export interface SolvedQuestion {
+  question: Question;
+  correctOption: OptionKey;
+  explanation: string[];
 }
 
 export interface AuthUser {
@@ -243,11 +257,30 @@ export async function getBankMeta(): Promise<BankMeta> {
   return requestJson<BankMeta>('/api/v1/meta');
 }
 
-export async function getPracticeQuestions(topic: Topic | 'all', limit = 20): Promise<Question[]> {
-  const data = await requestJson<{ items: ApiQuestion[] }>(
-    `/api/v1/practice/questions?topic=${encodeURIComponent(topic)}&limit=${limit}`,
-  );
+export async function getPracticeQuestions(
+  topic: Topic | 'all',
+  limit = 20,
+  options: { origin?: QuestionOrigin; level?: Level | 'all' } = {},
+): Promise<Question[]> {
+  const params = new URLSearchParams({ topic, limit: String(limit), origin: options.origin ?? 'official' });
+  if (options.level && options.level !== 'all') params.set('section', options.level);
+  const data = await requestJson<{ items: ApiQuestion[] }>(`/api/v1/practice/questions?${params.toString()}`);
   return data.items.map(toQuestion);
+}
+
+export async function getAiSolutions(templateId: string): Promise<{ title: string; items: SolvedQuestion[] }> {
+  const data = await requestJson<{
+    template: { id: string; title: string };
+    items: Array<ApiQuestion & { correctOption: OptionKey; explanation: string[] }>;
+  }>(`/api/v1/ai/solutions/${encodeURIComponent(templateId)}`);
+  return {
+    title: data.template.title,
+    items: data.items.map((item) => ({
+      question: toQuestion(item),
+      correctOption: item.correctOption,
+      explanation: item.explanation,
+    })),
+  };
 }
 
 export async function checkPracticeAnswer(

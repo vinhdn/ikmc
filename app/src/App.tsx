@@ -17,10 +17,11 @@ import ExamPickerScreen from './screens/ExamPickerScreen';
 import PracticeScreen from './screens/PracticeScreen';
 import ResultsScreen from './screens/ResultsScreen';
 import ExamLibraryScreen from './screens/ExamLibraryScreen';
+import AiSolutionsScreen from './screens/AiSolutionsScreen';
 import AuthScreen from './screens/AuthScreen';
 import HistoryScreen from './screens/HistoryScreen';
 
-type Screen = 'home' | 'picker' | 'exam' | 'practice' | 'results' | 'library' | 'auth' | 'history';
+type Screen = 'home' | 'picker' | 'exam' | 'practice' | 'results' | 'library' | 'auth' | 'history' | 'aiSolutions';
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('home');
@@ -110,6 +111,7 @@ export default function App() {
           onStartExam={() => setScreen('picker')}
           onStartPractice={() => setScreen('practice')}
           onOpenLibrary={() => setScreen('library')}
+          onOpenAiSolutions={() => setScreen('aiSolutions')}
           onOpenHistory={() => setScreen('history')}
           onOpenAuth={() => setScreen('auth')}
           onLogout={() => void handleLogout()}
@@ -134,6 +136,7 @@ export default function App() {
 
       {screen === 'practice' && <PracticeScreen onHome={() => setScreen('home')} />}
       {screen === 'library' && <ExamLibraryScreen onHome={() => setScreen('home')} />}
+      {screen === 'aiSolutions' && <AiSolutionsScreen onHome={() => setScreen('home')} />}
 
       {screen === 'results' && examResult && (
         <ResultsScreen

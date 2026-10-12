@@ -304,3 +304,32 @@ test('submitting an AI exam returns the worked explanations in the review', asyn
   assert.equal(result.totalScore, 24);
   assert.ok(result.review.every((item) => item.explanation.length >= 2));
 });
+
+test('practice can draw AI questions filtered by difficulty, with explanations on check', async () => {
+  const response = await fetch(`${baseUrl}/api/v1/practice/questions?origin=ai&section=C&limit=50`);
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.items.length, 40);
+  assert.ok(body.items.every((question) => question.origin === 'ai' && question.section === 'C' && !Object.hasOwn(question, 'correctOption')));
+  const check = await (await fetch(`${baseUrl}/api/v1/practice/check`, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ questionId: body.items[0].id, selectedOption: 'A' }),
+  })).json();
+  assert.ok(check.explanation.length >= 2);
+  const meta = await (await fetch(`${baseUrl}/api/v1/meta`)).json();
+  assert.equal(meta.ai.published, 120);
+  assert.deepEqual(meta.ai.sections.map((row) => row.count), [40, 40, 40]);
+  const bad = await fetch(`${baseUrl}/api/v1/practice/questions?origin=hack`);
+  assert.equal(bad.status, 400);
+});
+
+test('AI solutions endpoint lists answers and steps for AI templates only', async () => {
+  const response = await fetch(`${baseUrl}/api/v1/ai/solutions/tpl-ai-02`);
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.template.title, 'Đề AI số 2');
+  assert.equal(body.items.length, 24);
+  assert.ok(body.items.every((item) => ['A', 'B', 'C', 'D', 'E'].includes(item.correctOption) && item.explanation.length >= 2));
+  const official = await fetch(`${baseUrl}/api/v1/ai/solutions/tpl-01`);
+  assert.equal(official.status, 404);
+});

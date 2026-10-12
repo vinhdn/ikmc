@@ -6,6 +6,7 @@ interface Props {
   onStartExam: () => void;
   onStartPractice: () => void;
   onOpenLibrary: () => void;
+  onOpenAiSolutions: () => void;
   onOpenHistory: () => void;
   onOpenAuth: () => void;
   onLogout: () => void;
@@ -18,6 +19,7 @@ export default function Home({
   onStartExam,
   onStartPractice,
   onOpenLibrary,
+  onOpenAiSolutions,
   onOpenHistory,
   onOpenAuth,
   onLogout,
@@ -86,7 +88,7 @@ export default function Home({
           >
             <div className="icon">📚</div>
             <h3>Luyện tập</h3>
-            <p>Luyện câu thật 2014–2023, biết đúng/sai theo khóa đáp án chính thức.</p>
+            <p>Luyện câu thật 2014–2023 hoặc câu AI generate theo mức Dễ – Trung bình – Khó.</p>
           </div>
 
           <div
@@ -99,6 +101,18 @@ export default function Home({
             <div className="icon">🗂️</div>
             <h3>Thư viện đề</h3>
             <p>12 tài liệu, 171 trang và 556 lượt câu hỏi từ năm 2009–2023.</p>
+          </div>
+
+          <div
+            className="mode-card"
+            role="button"
+            tabIndex={0}
+            onClick={onOpenAiSolutions}
+            onKeyDown={(e) => e.key === 'Enter' && onOpenAiSolutions()}
+          >
+            <div className="icon">🤖</div>
+            <h3>Lời giải đề AI</h3>
+            <p>Xem đáp án và hướng dẫn giải từng bước của 5 đề AI generate.</p>
           </div>
         </div>
       </div>

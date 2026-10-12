@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { checkPracticeAnswer, getBankMeta, getPracticeQuestions, type BankMeta, type PracticeCheckResult } from '../api';
+import {
+  checkPracticeAnswer,
+  getBankMeta,
+  getPracticeQuestions,
+  type BankMeta,
+  type Level,
+  type PracticeCheckResult,
+  type QuestionOrigin,
+} from '../api';
 import type { OptionKey, Question, Topic } from '../types';
 import { TOPIC_EMOJI, TOPIC_LABELS } from '../types';
 import QuestionCard from '../components/QuestionCard';
@@ -9,6 +17,12 @@ interface Props {
 }
 
 const TOPICS: Topic[] = ['arithmetic', 'spatial', 'measurement', 'logic'];
+const LEVELS: Array<{ value: Level | 'all'; label: string }> = [
+  { value: 'all', label: 'Mọi mức' },
+  { value: 'A', label: 'Dễ (3đ)' },
+  { value: 'B', label: 'Trung bình (4đ)' },
+  { value: 'C', label: 'Khó (5đ)' },
+];
 
 export default function PracticeScreen({ onHome }: Props) {
   const [meta, setMeta] = useState<BankMeta | null>(null);
@@ -20,6 +34,8 @@ export default function PracticeScreen({ onHome }: Props) {
   const [correctSoFar, setCorrectSoFar] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [origin, setOrigin] = useState<QuestionOrigin>('official');
+  const [level, setLevel] = useState<Level | 'all'>('all');
 
   useEffect(() => {
     getBankMeta().then(setMeta).catch((reason: unknown) => {
@@ -36,7 +52,7 @@ export default function PracticeScreen({ onHome }: Props) {
     setCheckResult(null);
     setCorrectSoFar(0);
     try {
-      setQuestions(await getPracticeQuestions(value, 20));
+      setQuestions(await getPracticeQuestions(value, 20, { origin, level: origin === 'ai' ? level : 'all' }));
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Không tải được câu hỏi.');
       setQuestions([]);
@@ -56,26 +72,53 @@ export default function PracticeScreen({ onHome }: Props) {
   };
 
   if (topic === null) {
-    const counts = Object.fromEntries(meta?.topics.map((item) => [item.topic, item.count]) ?? []);
+    const isAi = origin === 'ai';
+    const counts = Object.fromEntries((isAi ? meta?.ai?.topics : meta?.topics)?.map((item) => [item.topic, item.count]) ?? []);
+    const total = isAi ? meta?.ai?.published : meta?.published_questions;
     return (
       <div className="card">
         <h2 className="center">📚 Chọn chủ đề luyện tập</h2>
+        <div className="source-switch" role="tablist" aria-label="Nguồn câu hỏi">
+          <button type="button" role="tab" aria-selected={!isAi} className={!isAi ? 'active' : ''} onClick={() => setOrigin('official')}>
+            📘 Đề thi thật
+          </button>
+          <button type="button" role="tab" aria-selected={isAi} className={isAi ? 'active' : ''} onClick={() => setOrigin('ai')}>
+            🤖 AI generate
+          </button>
+        </div>
         <p className="center practice-subtitle">
-          Câu hỏi thật từ đề 2014–2023; đáp án được chấm trực tiếp trên máy chủ.
+          {isAi
+            ? 'Câu hỏi mới phát triển từ các dạng bài IKMC. Trả lời xong sẽ thấy ngay hướng dẫn giải từng bước.'
+            : 'Câu hỏi thật từ đề 2014–2023; đáp án được chấm trực tiếp trên máy chủ.'}
         </p>
+        {isAi && (
+          <div className="level-chips" role="group" aria-label="Mức độ">
+            {LEVELS.map((item) => (
+              <button
+                key={item.value}
+                type="button"
+                className={level === item.value ? 'active' : ''}
+                aria-pressed={level === item.value}
+                onClick={() => setLevel(item.value)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        )}
         {error && <div className="api-error">⚠️ {error}</div>}
         <div className="topic-grid">
           {TOPICS.map((item) => (
             <button key={item} className="topic-card" type="button" onClick={() => void chooseTopic(item)}>
               <span className="ic">{TOPIC_EMOJI[item]}</span>
               {TOPIC_LABELS[item]}
-              <small>{counts[item] ?? '…'} câu đã kiểm duyệt</small>
+              <small>{counts[item] ?? '…'} {isAi ? 'câu AI generate' : 'câu đã kiểm duyệt'}</small>
             </button>
           ))}
           <button className="topic-card topic-all" type="button" onClick={() => void chooseTopic('all')}>
             <span className="ic">🎲</span>
             Trộn tất cả chủ đề
-            <small>{meta?.published_questions ?? '…'} câu · lấy ngẫu nhiên 20 câu</small>
+            <small>{total ?? '…'} câu · lấy ngẫu nhiên 20 câu</small>
           </button>
         </div>
         <div className="center mt">
@@ -145,7 +188,7 @@ export default function PracticeScreen({ onHome }: Props) {
     <>
       <header className="app-header">
         <div className="title-block">
-          <span className="badge">Luyện tập · dữ liệu thật</span>
+          <span className="badge">{origin === 'ai' ? 'Luyện tập · AI generate' : 'Luyện tập · dữ liệu thật'}</span>
           <h1>{topic === 'all' ? 'Tất cả chủ đề' : TOPIC_LABELS[topic]}</h1>
         </div>
         <div className="timer practice-score">⭐ {correctSoFar}</div>

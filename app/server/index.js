@@ -422,7 +422,13 @@ export function createApp(db) {
       WHERE status='published' AND answer_verified=1 AND origin='official' GROUP BY year ORDER BY year DESC
     `).all();
     const provenance = db.prepare('SELECT COUNT(*) AS count FROM question_provenance').get().count;
-    response.json({ ...counts, provenanceRecords: provenance, topics, years });
+    const aiWhere = "status='published' AND answer_verified=1 AND origin='ai'";
+    const ai = {
+      published: db.prepare(`SELECT COUNT(*) AS count FROM questions WHERE ${aiWhere}`).get().count,
+      topics: db.prepare(`SELECT topic, COUNT(*) AS count FROM questions WHERE ${aiWhere} GROUP BY topic ORDER BY topic`).all(),
+      sections: db.prepare(`SELECT section, COUNT(*) AS count FROM questions WHERE ${aiWhere} GROUP BY section ORDER BY section`).all(),
+    };
+    response.json({ ...counts, provenanceRecords: provenance, topics, years, ai });
   });
 
   app.get('/api/v1/sources', (_request, response) => {
@@ -440,14 +446,19 @@ export function createApp(db) {
     const topic = typeof request.query.topic === 'string' ? request.query.topic : 'all';
     const year = request.query.year ? Number(request.query.year) : null;
     const limit = Math.min(50, Math.max(1, Number(request.query.limit) || 20));
+    const origin = typeof request.query.origin === 'string' ? request.query.origin : 'official';
+    const section = typeof request.query.section === 'string' ? request.query.section : null;
+    if (!['official', 'ai'].includes(origin)) throw apiError(400, 'INVALID_ORIGIN', 'Nguồn câu hỏi không hợp lệ.');
+    if (section !== null && !['A', 'B', 'C'].includes(section)) throw apiError(400, 'INVALID_SECTION', 'Mức độ không hợp lệ.');
     if (topic !== 'all' && !['arithmetic', 'spatial', 'measurement', 'logic'].includes(topic)) {
       throw apiError(400, 'INVALID_TOPIC', 'Chủ đề không hợp lệ.');
     }
     if (year !== null && (!Number.isInteger(year) || year < 2000 || year > 2100)) {
       throw apiError(400, 'INVALID_YEAR', 'Năm đề không hợp lệ.');
     }
-    const conditions = ["status='published'", 'answer_verified=1', "origin='official'"];
-    const params = [];
+    const conditions = ["status='published'", 'answer_verified=1', 'origin=?'];
+    const params = [origin];
+    if (section !== null) { conditions.push('section=?'); params.push(section); }
     if (topic !== 'all') { conditions.push('topic=?'); params.push(topic); }
     if (year !== null) { conditions.push('year=?'); params.push(year); }
     params.push(limit);
@@ -477,6 +488,24 @@ export function createApp(db) {
   app.get('/api/v1/exam-templates', (_request, response) => {
     const items = db.prepare('SELECT id, title, position, tag FROM exam_templates ORDER BY position').all();
     response.json({ items });
+  });
+
+  app.get('/api/v1/ai/solutions/:templateId', (request, response) => {
+    const template = db.prepare("SELECT id, title FROM exam_templates WHERE id=? AND tag='ai_generated'").get(request.params.templateId);
+    if (!template) throw apiError(404, 'TEMPLATE_NOT_FOUND', 'Không tìm thấy đề AI generate.');
+    const rows = db.prepare(`
+      SELECT q.id, q.correct_option, q.explanation_json
+      FROM exam_template_questions etq JOIN questions q ON q.id=etq.question_id
+      WHERE etq.template_id=? ORDER BY etq.position
+    `).all(template.id);
+    response.json({
+      template,
+      items: rows.map((row) => ({
+        ...publicQuestion(db, row.id),
+        correctOption: row.correct_option,
+        explanation: parseJson(row.explanation_json),
+      })),
+    });
   });
 
   app.post('/api/v1/auth/register', rateLimit({ windowMs: 60_000, limit: 10 }), (request, response) => {
