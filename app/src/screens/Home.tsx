@@ -100,7 +100,7 @@ export default function Home({
           >
             <div className="icon">🗂️</div>
             <h3>Thư viện đề</h3>
-            <p>12 tài liệu, 171 trang và 556 lượt câu hỏi từ năm 2009–2023.</p>
+            <p>13 tài liệu, 182 trang và 592 lượt câu hỏi từ năm 2009–2023, kèm Chuyên đề 12 bài toán nâng cao.</p>
           </div>
 
           <div

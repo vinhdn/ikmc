@@ -14,11 +14,14 @@ Run: python3 scripts/build_ai_exams.py
 """
 from __future__ import annotations
 
+import hashlib
 import itertools
 import json
 import math
 import random
+from fractions import Fraction
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 IMG_ROOT = ROOT / "public/question-images/ai"
@@ -2119,6 +2122,1022 @@ def n_polyomino_perimeter(p, t):
     )
 
 
+# ============================================== Chuyên đề 12 · biến thể 5 điểm
+# Các dạng dưới đây phát triển từ "Chuyên đề 12 – Một số bài toán nâng cao"
+# (Kì thi Toán Quốc tế Kangaroo – Các chuyên đề chọn lọc, Cấp độ 1). Mỗi câu đổi
+# số liệu, nhân vật, ngữ cảnh hoặc thêm một bước suy luận cho đúng mức 5 điểm.
+# Đáp án luôn tính bằng code; các bài logic được vét cạn để bảo đảm đáp án duy nhất.
+
+UNKNOWN_VI = "Không xác định được"
+MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+MONTH_VI = ["tháng Một", "tháng Hai", "tháng Ba", "tháng Tư", "tháng Năm", "tháng Sáu", "tháng Bảy",
+            "tháng Tám", "tháng Chín", "tháng Mười", "tháng Mười Một", "tháng Mười Hai"]
+ORD_VI = ["thứ nhất", "thứ hai", "thứ ba", "thứ tư", "thứ năm", "thứ sáu"]
+
+
+def place_last(answer_text, others, t, last=UNKNOWN_VI):
+    """Place the answer among four options while keeping `last` (e.g. "cannot be determined") at E."""
+    pool = [o for o in dict.fromkeys(others) if o not in (answer_text, last)]
+    if answer_text == last:
+        if len(pool) < 4:
+            raise BuildError(f"not enough distractors for {answer_text}")
+        return pool[:4] + [last], 4
+    if len(pool) < 3:
+        raise BuildError(f"not enough distractors for {answer_text}")
+    k = t % 4
+    opts = pool[:3]
+    opts.insert(k, answer_text)
+    return opts + [last], k
+
+
+def sorted_options(answer, values, fmt=str):
+    values = sorted(set(values))
+    if len(values) != 5 or answer not in values:
+        raise BuildError(f"sorted_options needs 5 distinct values incl. answer: {values}")
+    return [fmt(v) for v in values], values.index(answer)
+
+
+def fmt_money(v):
+    return f"{v:,}".replace(",", ".") + " đồng"
+
+
+def fmt_sec(seconds):
+    m, s = divmod(seconds, 60)
+    if m and s:
+        return f"{m} phút {s} giây"
+    return f"{m} phút" if m else f"{s} giây"
+
+
+def scissors(x, y):
+    return (
+        f'<circle cx="{x - 6:.1f}" cy="{y + 9:.1f}" r="4.5" fill="none" stroke="{INK}" stroke-width="2"/>'
+        f'<circle cx="{x + 6:.1f}" cy="{y + 9:.1f}" r="4.5" fill="none" stroke="{INK}" stroke-width="2"/>'
+        + line(x - 4, y + 5, x + 7, y - 12, width=2) + line(x + 4, y + 5, x - 7, y - 12, width=2)
+    )
+
+
+def k_known_kind(p, t):
+    """Ví dụ 1: biết số con loại thứ nhất và tổng số chân/bướu, hỏi tổng số đầu."""
+    nA, a, b, F = p["nA"], p["a"], p["b"], p["F"]
+    rest = F - nA * a
+    if rest <= 0 or rest % b:
+        raise BuildError("known_kind")
+    nB = rest // b
+    ans = nA + nB
+    A, B, feat = p["a_vi"], p["b_vi"], p["feat_vi"]
+    opts, idx = numeric(ans, t, mistakes=[nB, nA + rest, ans + 2, ans - 2])
+    expl = [
+        f"{nA} {A} có {nA} × {a} = {nA * a} {feat}.",
+        f"Số {feat} còn lại là của các {B}: {F} − {nA * a} = {rest}. Mỗi {B} có {b} {feat} nên có {rest} : {b} = {nB} {B}.",
+        f"Mỗi con có một cái đầu, nên có tất cả {nA} + {nB} = {ans} cái đầu.",
+    ]
+    vi = f"{p['where_vi']} có {nA} {A} và một số {B}. Đếm được tất cả {F} {feat}. Hỏi có tất cả bao nhiêu cái đầu?"
+    en = f"{p['where_en']} there are {nA} {p['a_en']} and some {p['b_en']}, with {F} {p['feat_en']} altogether. How many heads are there?"
+    return make("arithmetic", vi, en, opts, idx, expl)
+
+
+def k_last_round(p, t):
+    """Ví dụ 2: cùng điểm sau lượt cuối, suy ra thứ tự trước lượt cuối."""
+    names, pts, final = p["names"], p["points"], p["final"]
+    if len(set(pts)) != len(pts) or any(q >= final for q in pts):
+        raise BuildError("last_round")
+    before = {n: final - q for n, q in zip(names, pts)}
+    order = sorted(names, key=lambda n: -before[n])
+    ans = ", ".join(order)
+    rng = random.Random(p.get("seed", 5))
+    wrong = [", ".join(reversed(order)), ", ".join(names)]
+    for _ in range(300):
+        if len({w for w in wrong if w != ans}) >= 4:
+            break
+        perm = names[:]
+        rng.shuffle(perm)
+        wrong.append(", ".join(perm))
+    opts, idx = place(ans, wrong, t)
+    scored = ", ".join(f"{n} được {q} điểm" for n, q in zip(names, pts))
+    expl = [
+        "Sau lượt cuối mọi bạn có cùng số điểm, nên bạn được ít điểm ở lượt cuối thì trước lượt đó phải có nhiều điểm hơn.",
+        f"Chẳng hạn cuối cùng mỗi bạn có {final} điểm thì trước lượt cuối: "
+        + "; ".join(f"{n} có {final} − {q} = {before[n]}" for n, q in zip(names, pts)) + ".",
+        f"Xếp từ nhiều điểm đến ít điểm: {ans}.",
+    ]
+    vi = (f"{join_vi(names)} cùng chơi một trò chơi. Ở lượt chơi cuối cùng, {scored}. Sau lượt đó, cả {len(names)} bạn có số điểm bằng nhau. "
+          "Trước lượt chơi cuối cùng, thứ tự các bạn từ nhiều điểm nhất đến ít điểm nhất là:")
+    en = (f"{', '.join(names)} play a game. In the last round they score {', '.join(map(str, pts))} points respectively, "
+          "and afterwards all of them have the same total. Before the last round, what was their order from most to fewest points?")
+    return make("logic", vi, en, opts, idx, expl)
+
+
+def k_split_sums(p, t):
+    """Bài tập 2: chia các thẻ thành hai tổng, tìm hiệu nhỏ nhất."""
+    n, a, b = p["n"], p["a"], p["b"]
+    rest = [x for x in range(1, n + 1) if x not in (a, b)]
+    total = n * (n + 1) // 2
+    best = None
+    for k in range(1, len(rest)):
+        for combo in itertools.combinations(rest, k):
+            d = abs(total - 2 * (a + sum(combo)))
+            if best is None or d < best[0]:
+                best = (d, combo)
+    ans, combo = best
+    g1 = [a, *combo]
+    g2 = [b, *[x for x in rest if x not in combo]]
+    opts, idx = numeric(ans, t, mistakes=[ans + 1, ans + 2, ans + 3, abs(a - b)], lo=0)
+    parity = ("lẻ nên không thể chia thành hai phần bằng nhau: hiệu ít nhất là 1" if total % 2
+              else "chẵn nên có thể thử chia thành hai phần bằng nhau")
+    expl = [
+        f"Mỗi thẻ được cộng đúng một lần, nên hai kết quả cộng lại luôn bằng 1 + 2 + … + {n} = {total}.",
+        f"{total} là số {parity}.",
+        f"Chia được như sau: {' + '.join(map(str, g1))} = {sum(g1)} và {' + '.join(map(str, g2))} = {sum(g2)}; hiệu bằng {ans}.",
+    ]
+    vi = (f"Bi có {n} tấm thẻ ghi các số từ 1 đến {n}. Bi lấy thẻ số {a} cộng với một vài thẻ khác, rồi lấy thẻ số {b} "
+          "cộng với tất cả các thẻ còn lại. Hiệu nhỏ nhất có thể giữa hai kết quả là bao nhiêu?")
+    en = (f"Bi has {n} cards numbered 1 to {n}. He adds card {a} to some other cards, and card {b} to all the remaining cards. "
+          "What is the smallest possible difference between the two results?")
+    return make("arithmetic", vi, en, opts, idx, expl)
+
+
+SPOT_SLOTS = [(-24, -12), (0, -26), (24, -12), (-34, 6), (34, 6), (-10, 2), (12, 0), (0, 16)]
+
+
+def mushroom(cx, base_y, spots, shade):
+    top = base_y - 70
+    return "".join([
+        f'<rect x="{cx - 14}" y="{top + 8}" width="28" height="62" rx="11" fill="#f8fafc" stroke="{INK}" stroke-width="2.5"/>',
+        f'<path d="M {cx - 54} {top + 18} Q {cx - 54} {top - 48} {cx} {top - 48} Q {cx + 54} {top - 48} {cx + 54} {top + 18} Z" '
+        f'fill="{shade}" stroke="{INK}" stroke-width="2.5"/>',
+        *(f'<circle cx="{cx + dx}" cy="{top + dy - 4}" r="7" fill="#ffffff" stroke="{INK}" stroke-width="1.5"/>'
+          for dx, dy in SPOT_SLOTS[:spots]),
+    ])
+
+
+def k_mushrooms(p, t):
+    """Bài tập 3: số đốm mặt trước = mặt sau; đếm số chú lùn bị ướt."""
+    spots, N = p["spots"], p["dwarfs"]
+    front = sum(spots)
+    total = 2 * front
+    wet = N - total
+    if wet <= 0:
+        raise BuildError("mushrooms")
+    opts, idx = numeric(wet, t, mistakes=[N - front, wet + 2, wet - 1], lo=0)
+    gap = 600 / len(spots)
+    shades = ["#e63946", "#fb8500", "#8338ec", "#2a9d8f", "#3a86ff"]
+    body = "".join(mushroom(gap * (i + 0.5), 175, s, shades[i % len(shades)]) for i, s in enumerate(spots))
+    expl = [
+        "Đếm đốm ở mặt trước từng cây nấm: " + ", ".join(map(str, spots)) + f"; cộng lại được {front} đốm.",
+        f"Mặt sau có số đốm giống mặt trước nên mỗi cây có gấp đôi: tất cả {front} + {front} = {total} đốm, tức là {total} chỗ trú mưa.",
+        f"Có {N} chú lùn nên số chú bị ướt là {N} − {total} = {wet}.",
+    ]
+    vi = (f"Mỗi cây nấm che mưa được cho số chú lùn đúng bằng số đốm trên cây nấm đó. Hình vẽ cho thấy mặt trước của {len(spots)} cây nấm; "
+          f"mặt sau của mỗi cây có số đốm giống hệt mặt trước. Có {N} chú lùn đang tìm chỗ trú mưa. Hỏi có bao nhiêu chú lùn bị ướt?")
+    en = (f"Under each mushroom there is room for as many dwarfs as it has spots. The picture shows the front of {len(spots)} mushrooms; "
+          f"the back of each one has the same number of spots. {N} dwarfs look for shelter from the rain. How many of them get wet?")
+    return make("arithmetic", vi, en, opts, idx, expl, svg_doc(600, 190, body))
+
+
+def k_jump_rest(p, t):
+    """Bài tập 5: nhảy 1 phút rồi nghỉ; thời gian ít nhất để đủ số bước."""
+    j, r, S = p["per_min"], p["rest"], p["steps"]
+    k = -(-S // j)
+    ans = k + (k - 1) * r
+    opts, idx = numeric(ans, t, mistakes=[k * (1 + r), (k - 1) * (1 + r), ans + 1], fmt=lambda v: f"{v} phút")
+    expl = [
+        f"Mỗi phút nhảy được {j} bước. Sau {k - 1} phút nhảy mới được {(k - 1) * j} bước (< {S}), nên cần {k} phút nhảy.",
+        f"Giữa {k} phút nhảy có {k - 1} lần nghỉ, mỗi lần {r} phút: {k - 1} × {r} = {(k - 1) * r} phút. Không cần nghỉ sau lần nhảy cuối.",
+        f"Thời gian ít nhất: {k} + {(k - 1) * r} = {ans} phút.",
+    ]
+    vi = (f"Một chú thỏ nhảy {j} bước trong 1 phút rồi nghỉ {r} phút, sau đó lại nhảy {j} bước trong 1 phút rồi nghỉ {r} phút, "
+          f"cứ như vậy. Hỏi sau ít nhất bao nhiêu phút thì thỏ nhảy được {S} bước?")
+    en = (f"A rabbit hops {j} steps in 1 minute, then rests {r} minutes, then hops {j} steps in 1 minute and rests {r} minutes, and so on. "
+          f"What is the least number of minutes after which it can have made {S} hops?")
+    return make("measurement", vi, en, opts, idx, expl)
+
+
+def k_window_sum(p, t):
+    """Bài tập 8: hình vuông 2×2 có tổng lớn hơn T; số nào chắc chắn có mặt."""
+    R, C, T = p["rows"], p["cols"], p["more_than"]
+    val = lambda r, c: r * C + c + 1  # noqa: E731
+    windows = {}
+    for r in range(R - 1):
+        for c in range(C - 1):
+            windows[(r, c)] = [val(r, c), val(r, c + 1), val(r + 1, c), val(r + 1, c + 1)]
+    big = [cells for cells in windows.values() if sum(cells) > T]
+    if not big:
+        raise BuildError("window_sum: none")
+    common = set(big[0]).intersection(*map(set, big[1:]))
+    hits = [o for o in p["options"] if o in common]
+    if len(hits) != 1:
+        raise BuildError(f"window_sum hits {hits}")
+    ans = hits[0]
+    opts, idx = sorted_options(ans, p["options"])
+    row_max = []
+    for r in range(R - 2):
+        best = max((cells for (rr, _), cells in windows.items() if rr == r), key=sum)
+        row_max.append(f"hàng {r + 1}–{r + 2}: lớn nhất {' + '.join(map(str, best))} = {sum(best)}")
+    expl = [
+        f"Ô vuông 2 × 2 càng nằm thấp, càng sang phải thì tổng càng lớn. Ở các hàng trên: {'; '.join(row_max)} — đều không lớn hơn {T}.",
+        "Ở hai hàng dưới cùng, các hình vuông có tổng lớn hơn " + str(T) + ": "
+        + "; ".join(f"{' + '.join(map(str, c))} = {sum(c)}" for c in big) + ".",
+        f"Số có mặt trong mọi hình vuông đó và có trong các đáp án là {ans}.",
+    ]
+    cell = 50
+    x0 = (600 - C * cell) / 2
+    body = []
+    for r in range(R):
+        for c in range(C):
+            body.append(f'<rect x="{x0 + c * cell}" y="{10 + r * cell}" width="{cell}" height="{cell}" fill="#fffbea" stroke="{INK}" stroke-width="2"/>')
+            body.append(text(x0 + (c + 0.5) * cell, 10 + (r + 0.5) * cell, str(val(r, c)), size=19))
+    vi = (f"Bảng có {R} hàng, {C} cột ghi các số từ 1 đến {R * C}. Na chọn một hình vuông gồm 4 ô (2 hàng, 2 cột) "
+          f"sao cho tổng 4 số trong đó lớn hơn {T}. Số nào chắc chắn có trong hình vuông của Na?")
+    en = (f"A table with {R} rows and {C} columns contains the numbers 1 to {R * C}. Na chooses a 2-by-2 square of 4 cells "
+          f"whose sum is greater than {T}. Which number is certainly in Na's square?")
+    return make("logic", vi, en, opts, idx, expl, svg_doc(600, R * cell + 20, "".join(body)))
+
+
+def k_short_money(p, t):
+    """Bài tập 12: hai bạn đều thiếu tiền, góp lại vẫn thiếu."""
+    a, b, A, B = p["short_a"], p["short_b"], p["name_a"], p["name_b"]
+    cands = [P for P in range(max(a, b) + 1, a + b + 30) if (P - a) + (P - b) < P]
+    hits = [o for o in p["options"] if o in cands]
+    if len(hits) != 1:
+        raise BuildError(f"short_money hits {hits}")
+    ans = hits[0]
+    opts, idx = sorted_options(ans, p["options"], fmt=lambda v: f"{v} nghìn đồng")
+    expl = [
+        f"Góp lại vẫn không đủ, nên số tiền {A} có phải ít hơn số tiền {B} còn thiếu (nếu không, {A} đưa cho {B} là {B} đủ tiền).",
+        f"{B} thiếu {b} nghìn đồng nên {A} có ít hơn {b} nghìn đồng; mà {A} có tiền nên {A} có {ans - a} nghìn đồng.",
+        f"Giá con gấu bông: {a} + {ans - a} = {ans} nghìn đồng. Kiểm tra: {B} có {ans - b} nghìn, hai bạn góp {ans - a + ans - b} nghìn, vẫn thiếu.",
+    ]
+    vi = (f"{A} muốn mua một con gấu bông nhưng còn thiếu {a} nghìn đồng. {B} cũng muốn mua con gấu bông đó nhưng còn thiếu {b} nghìn đồng. "
+          f"Hai bạn góp hết tiền của mình lại nhưng vẫn chưa đủ. Biết mỗi bạn đều có một số tròn nghìn đồng. Con gấu bông giá bao nhiêu?")
+    en = (f"{A} wants to buy a teddy bear but is {a} thousand dong short. {B} wants the same bear but is {b} thousand dong short. "
+          "Together they still do not have enough. Each has a whole number of thousands. How much does the bear cost?")
+    return make("logic", vi, en, opts, idx, expl)
+
+
+def lcs_pair(a, b):
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(len(a) - 1, -1, -1):
+        for j in range(len(b) - 1, -1, -1):
+            dp[i][j] = dp[i + 1][j + 1] + 1 if a[i] == b[j] else max(dp[i + 1][j], dp[i][j + 1])
+    i = j = 0
+    seq = []
+    while i < len(a) and j < len(b):
+        if a[i] == b[j]:
+            seq.append(a[i])
+            i += 1
+            j += 1
+        elif dp[i + 1][j] >= dp[i][j + 1]:
+            i += 1
+        else:
+            j += 1
+    return dp[0][0], "".join(seq)
+
+
+def k_lcs(p, t):
+    """Bài tập 28: nối thẻ cùng chữ ở hai hàng, nhiều nhất bao nhiêu đoạn không cắt nhau."""
+    top, bottom = p["top"], p["bottom"]
+    if sorted(top) != sorted(bottom):
+        raise BuildError("lcs rows must use the same cards")
+    ans, seq = lcs_pair(top, bottom)
+    opts, idx = numeric(ans, t, mistakes=[ans + 1, ans - 1, len(top)], lo=1)
+    w, g = 44, 8
+    body = []
+    for row, word in enumerate((top, bottom)):
+        x0 = (600 - len(word) * (w + g) + g) / 2 + (18 if row else 0)
+        y = 15 + row * 105
+        for k, ch in enumerate(word):
+            x = x0 + k * (w + g)
+            body.append(f'<rect x="{x:.1f}" y="{y}" width="{w}" height="{w}" rx="6" fill="#e0f2fe" stroke="{INK}" stroke-width="2"/>')
+            body.append(text(x + w / 2, y + w / 2, ch, size=22))
+    expl = [
+        "Hai đoạn thẳng không cắt nhau khi các chữ được nối xuất hiện theo cùng một thứ tự ở cả hai hàng.",
+        f"Ta tìm dãy chữ dài nhất có mặt theo đúng thứ tự trong cả “{top}” và “{bottom}”: chẳng hạn {'–'.join(seq)}.",
+        f"Không có dãy {ans + 1} chữ nào như vậy, nên kẻ được nhiều nhất {ans} đoạn thẳng không cắt nhau.",
+    ]
+    spaced_top, spaced_bottom = " ".join(top), " ".join(bottom)
+    vi = (f"Các tấm thẻ ở hàng trên xếp theo thứ tự {spaced_top}; các tấm thẻ ở hàng dưới xếp theo thứ tự {spaced_bottom}. "
+          "Mỗi tấm thẻ ở hàng trên được nối với một tấm thẻ cùng chữ ở hàng dưới bằng một đoạn thẳng (mỗi thẻ nối nhiều nhất một lần). "
+          "Có thể kẻ được nhiều nhất bao nhiêu đoạn thẳng không cắt nhau?")
+    en = (f"The top row of cards reads {spaced_top} and the bottom row reads {spaced_bottom}. Each card may be joined by a straight segment "
+          "to at most one card with the same letter in the other row. At most how many non-crossing segments can be drawn?")
+    return make("logic", vi, en, opts, idx, expl, svg_doc(600, 180, "".join(body)))
+
+
+def k_row_puzzle(p, t):
+    """Ví dụ 3: xếp hàng + màu sắc, vét cạn mọi cách xếp."""
+    items, colors = p["items"], p["colors"]
+    answers, solutions = set(), 0
+    for order in itertools.permutations(items):
+        pos = {it: i for i, it in enumerate(order)}
+        for cols in itertools.permutations(colors):
+            col = dict(zip(items, cols))
+            s = SimpleNamespace(pos=pos, col=col, who={c: it for it, c in col.items()}, n=len(items))
+            if all(fn(s) for _, _, fn in p["clues"]):
+                solutions += 1
+                answers.add(col[p["ask"]])
+    if len(answers) != 1:
+        raise BuildError(f"row_puzzle answers {answers}")
+    ans = answers.pop().capitalize()
+    opts, idx = place_last(ans, [c.capitalize() for c in colors] + p["extra"], t)
+    vi = p["intro_vi"] + " Biết: " + " ".join(c for c, _, _ in p["clues"]) + " " + p["ask_vi"]
+    en = p["intro_en"] + " " + " ".join(c for _, c, _ in p["clues"]) + " " + p["ask_en"]
+    return make("logic", vi, en, opts, idx, p["expl"])
+
+
+def k_months(p, t):
+    """Ví dụ 4: kì nghỉ nhiều tháng liền nhau, một tháng ít ngày nhất."""
+    n, s, q = p["n"], p["shortest"], p["ask"]
+    found = {}
+    for start in range(12):
+        for leap in (False, True):
+            months = [(start + i) % 12 for i in range(n)]
+            days = [MONTH_DAYS[m] + (1 if leap and m == 1 else 0) for m in months]
+            if all(days[s] < days[i] for i in range(n) if i != s):
+                found.setdefault(days[q], set()).add(start)
+    if len(found) != 1:
+        raise BuildError(f"months ambiguous {found}")
+    ans = next(iter(found))
+    starts = sorted(found[ans])
+    options = ["28", "29", "30", "31", UNKNOWN_VI]
+    spans = [f"{MONTH_VI[st]} đến {MONTH_VI[(st + n - 1) % 12]}" for st in starts]
+    expl = [
+        f"Tháng {ORD_VI[s]} phải ít ngày hơn từng tháng còn lại. Thử mọi cách chọn {n} tháng liền nhau: chỉ có kì nghỉ từ "
+        + " hoặc từ ".join(spans) + " là thỏa mãn.",
+        f"Trong cả hai trường hợp, tháng {ORD_VI[q]} của kì nghỉ đều có {ans} ngày.",
+        "Mẹo: nhớ số ngày bằng nắm tay — các tháng ở “gò” có 31 ngày; tháng Hai có 28 hoặc 29 ngày.",
+    ]
+    vi = (f"Ở làng Cầu Vồng, học sinh có một kì nghỉ dài {n} tháng liền nhau. Biết tháng {ORD_VI[s]} của kì nghỉ có ít ngày hơn "
+          f"mỗi tháng còn lại của kì nghỉ. Hỏi tháng {ORD_VI[q]} của kì nghỉ có bao nhiêu ngày?")
+    en = (f"In Rainbow Village the school holiday lasts {n} consecutive months. Month number {s + 1} of the holiday has fewer days than "
+          f"each of the other months. How many days does month number {q + 1} have?")
+    return make("measurement", vi, en, options, options.index(str(ans)), expl)
+
+
+def k_round_trip(p, t):
+    """Bài tập 6: quãng đường đi và về bằng các bước dài khác nhau."""
+    n1, L1, n2, L2, L3 = p["n1"], p["L1"], p["n2"], p["L2"], p["L3"]
+    dist = n1 * L1
+    rem = dist - n2 * L2
+    if rem <= 0 or rem % L3:
+        raise BuildError("round_trip")
+    ans = rem // L3
+    opts, idx = numeric(ans, t, mistakes=[dist // L3, rem, ans + n2, ans - 1])
+    expl = [
+        f"Quãng đường từ gốc cây đến hồ nước: {n1} × {L1} = {dist} m.",
+        f"Lúc về, {n2} bước dài {L2} m đi được {n2} × {L2} = {n2 * L2} m; còn lại {dist} − {n2 * L2} = {rem} m.",
+        f"Số bước dài {L3} m: {rem} : {L3} = {ans} bước.",
+    ]
+    vi = (f"Chú kangaroo đi từ gốc cây đến hồ nước bằng {n1} bước nhảy, mỗi bước dài {L1} m. Trên đường quay lại gốc cây, "
+          f"kangaroo nhảy {n2} bước dài {L2} m và một số bước dài {L3} m. Hỏi kangaroo đã nhảy bao nhiêu bước dài {L3} m?")
+    en = (f"A kangaroo goes from a tree to a pond in {n1} jumps of {L1} m. On the way back it makes {n2} jumps of {L2} m "
+          f"and some jumps of {L3} m. How many {L3}-metre jumps does it make?")
+    return make("measurement", vi, en, opts, idx, expl)
+
+
+def k_chests(p, t):
+    """Bài tập 9: hai hòm vàng thêm khác nhau mỗi ngày, khi nào bằng nhau."""
+    a0, da, b0, db = p["a0"], p["da"], p["b0"], p["db"]
+    day = next((d for d in range(1, 200) if a0 + da * d == b0 + db * d), None)
+    if day is None:
+        raise BuildError("chests never equal")
+    gap, close = a0 - b0, db - da
+    opts, idx = numeric(day, t, mistakes=[gap, gap // db, day + 1, day * 2])
+    expl = [
+        f"Lúc đầu hòm trái nhiều hơn hòm phải {a0} − {b0} = {gap} đồng vàng.",
+        f"Mỗi ngày hòm phải được thêm nhiều hơn hòm trái {db} − {da} = {close} đồng, nên khoảng cách giảm {close} đồng mỗi ngày.",
+        f"Sau {gap} : {close} = {day} ngày hai hòm bằng nhau. Kiểm tra: {a0} + {da} × {day} = {a0 + da * day} và {b0} + {db} × {day} = {b0 + db * day}.",
+    ]
+    vi = (f"Tên cướp biển có hai cái hòm. Hòm bên trái có {a0} đồng vàng, hòm bên phải có {b0} đồng vàng. Bắt đầu từ ngày mai, "
+          f"mỗi ngày hắn bỏ thêm {da} đồng vàng vào hòm bên trái và {db} đồng vàng vào hòm bên phải. Hỏi sau bao nhiêu ngày thì số đồng vàng ở hai hòm bằng nhau?")
+    en = (f"A pirate has two chests: the left one holds {a0} gold coins and the right one {b0}. From tomorrow, each day he adds {da} coins to the left "
+          f"chest and {db} coins to the right chest. After how many days will both chests hold the same number of coins?")
+    return make("arithmetic", vi, en, opts, idx, expl)
+
+
+def k_baskets(p, t):
+    """Bài tập 13: chuyển cà rốt giữa hai giỏ, tìm hiệu ban đầu."""
+    m, d = p["move"], p["diff_after"]
+    D = d + 2 * m
+    opts, idx = numeric(D, t, mistakes=[d + m, d, D + m, D - 1])
+    expl = [
+        f"Khi chuyển {m} củ từ giỏ to sang giỏ nhỏ: giỏ to bớt {m} củ và giỏ nhỏ thêm {m} củ.",
+        f"Vì vậy khoảng cách giữa hai giỏ giảm đi {m} + {m} = {2 * m} củ.",
+        f"Lúc đầu giỏ to nhiều hơn giỏ nhỏ: {d} + {2 * m} = {D} củ.",
+        f"Chú ý: không phải {d} + {m} = {d + m}, vì giỏ nhỏ cũng được thêm củ.",
+    ]
+    vi = (f"Thỏ có hai giỏ cà rốt: giỏ to và giỏ nhỏ. Thỏ lấy {m} củ cà rốt từ giỏ to bỏ sang giỏ nhỏ. Khi đó, giỏ to vẫn nhiều hơn giỏ nhỏ {d} củ. "
+          "Hỏi lúc đầu giỏ to nhiều hơn giỏ nhỏ bao nhiêu củ cà rốt?")
+    en = (f"A rabbit has a big and a small basket of carrots. It moves {m} carrots from the big basket to the small one. "
+          f"Now the big basket still has {d} more carrots than the small one. At first, how many more carrots did the big basket have?")
+    return make("arithmetic", vi, en, opts, idx, expl)
+
+
+def k_pouch(p, t):
+    """Bài tập 16: kangaroo con trong túi chỉ lộ đầu và 2 chân trước."""
+    A, B, T = p["adults"], p["babies"], p["tails"]
+    inside = A + B - T
+    if not 0 < inside < B:
+        raise BuildError("pouch")
+    ans = 4 * A + 4 * (B - inside) + 2 * inside
+    opts, idx = numeric(ans, t, mistakes=[4 * (A + B), 4 * A + 4 * (B - inside), ans + 2, ans - 4], step=2)
+    expl = [
+        f"Kangaroo trong túi không lộ đuôi. Có {A} + {B} = {A + B} con mà chỉ thấy {T} cái đuôi, nên có {A + B} − {T} = {inside} con đang ở trong túi.",
+        f"Thấy chân của {A} con mẹ: {A} × 4 = {4 * A}; của {B - inside} con đang chạy: {B - inside} × 4 = {4 * (B - inside)}; "
+        f"của {inside} con trong túi: {inside} × 2 = {2 * inside}.",
+        f"Tổng số chân nhìn thấy: {4 * A} + {4 * (B - inside)} + {2 * inside} = {ans}.",
+    ]
+    vi = (f"Bin nhìn thấy {A} con kangaroo mẹ và {B} con kangaroo con. Một số kangaroo con đang ở trong túi mẹ: Bin chỉ thấy đầu và 2 chân trước của chúng. "
+          f"Các kangaroo con còn lại đang chạy nhảy quanh mẹ. Bin thấy tất cả {T} cái đuôi. Hỏi Bin thấy tất cả bao nhiêu cái chân?")
+    en = (f"Bin sees {A} mother kangaroos and {B} baby kangaroos. Some babies are in their mothers' pouches, showing only the head and 2 front legs. "
+          f"The other babies hop around. Bin sees {T} tails in total. How many legs does Bin see?")
+    return make("arithmetic", vi, en, opts, idx, expl)
+
+
+def fold_cut_svg(folds, cut, at):
+    states = [(1.0, 1.0)]
+    for f in folds:
+        w, h = states[-1]
+        states.append((w / 2, h) if f == "V" else (w, h / 2))
+    slot = 600 / len(states)
+    bw, bh = min(slot - 50, 120), 150
+    body = []
+    for i, (w, h) in enumerate(states):
+        pw, ph = bw * w, bh * h
+        x = slot * i + (slot - 34 - pw) / 2 + 4
+        y = 22 + (bh - ph) / 2
+        body.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{pw:.1f}" height="{ph:.1f}" fill="#fef3c7" stroke="{INK}" stroke-width="2"/>')
+        if i < len(folds):
+            if folds[i] == "V":
+                body.append(line(x + pw / 2, y, x + pw / 2, y + ph, width=2, dash="6 5"))
+            else:
+                body.append(line(x, y + ph / 2, x + pw, y + ph / 2, width=2, dash="6 5"))
+            body.append(text(slot * (i + 1) - 16, 22 + bh / 2, "→", size=26))
+        elif cut == "V":
+            cx = x + pw * at
+            body.append(line(cx, y - 6, cx, y + ph + 6, width=3, color="#e63946", dash="7 4"))
+            body.append(scissors(cx, y - 18))
+        else:
+            cy = y + ph * at
+            body.append(line(x - 6, cy, x + pw + 6, cy, width=3, color="#e63946", dash="7 4"))
+            body.append(scissors(x + pw + 18, cy - 4))
+    return svg_doc(600, bh + 45, "".join(body))
+
+
+def k_fold_cut(p, t):
+    """Bài tập 26: gấp giấy nhiều lần rồi cắt một nhát thẳng."""
+    folds, cut, at = p["folds"], p["cut"], p["at"]
+    relevant = [f for f in folds if f == cut]
+    length, lines = 1.0, {at}
+    for _ in reversed(relevant):
+        lines |= {2 * length - x for x in lines}
+        length *= 2
+    ans = len(lines) + 1
+    opts, idx = numeric(ans, t, mistakes=[len(folds) + 2, 2 ** len(folds) + 1, ans + 1, ans - 1], lo=2)
+    word_vi = {"V": "theo đường dọc", "H": "theo đường ngang"}
+    word_en = {"V": "vertically", "H": "horizontally"}
+    other = len(folds) - len(relevant)
+    seq = " → ".join(str(2 ** k) for k in range(len(relevant) + 1))
+    expl = [
+        f"Đường cắt {'dọc' if cut == 'V' else 'ngang'} chỉ được “nhân đôi” khi mở một nếp gấp song song với nó; "
+        f"{'có ' + str(other) + ' nếp gấp vuông góc với đường cắt, chúng không làm tăng số đường cắt.' if other else 'mọi nếp gấp đều song song với đường cắt.'}",
+        f"Mở {len(relevant)} nếp gấp song song, số đường cắt trên tờ giấy là: {seq}.",
+        f"{len(lines)} đường cắt song song chạy suốt tờ giấy chia nó thành {len(lines)} + 1 = {ans} mảnh.",
+    ]
+    vi = (f"Na gấp đôi một tờ giấy hình chữ nhật {len(folds)} lần như hình vẽ ("
+          + ", rồi ".join(word_vi[f] for f in folds)
+          + "; nét đứt đen là đường gấp), sau đó cắt một nhát thẳng theo đường nét đứt đỏ ở hình cuối. Mở tờ giấy ra, Na được bao nhiêu mảnh giấy?")
+    en = (f"Na folds a rectangular sheet in half {len(folds)} times (" + ", then ".join(word_en[f] for f in folds)
+          + ") and makes one straight cut along the red dashed line. How many pieces of paper does she get after unfolding?")
+    return make("spatial", vi, en, opts, idx, expl, fold_cut_svg(folds, cut, at))
+
+
+def k_pinocchio(p, t):
+    """Bài tập 7: nói dối mũi dài thêm, nói thật mũi ngắn lại; tìm số lần nói dối."""
+    L0, n, g, s, Lf = p["start"], p["talks"], p["lie"], p["truth"], p["end"]
+    sols = [x for x in range(n + 1) if L0 + g * x - s * (n - x) == Lf]
+    if len(sols) != 1:
+        raise BuildError("pinocchio")
+    ans = sols[0]
+    one = L0 + g - s * (n - 1)
+    opts, idx = numeric(ans, t, mistakes=[n - ans, ans + 1, (Lf - L0) // g], lo=0)
+    expl = [
+        f"Nếu nói dối 1 lần và nói thật {n - 1} lần, mũi dài {L0} + {g} − {s} × {n - 1} = {one} cm.",
+        f"Mỗi lần đổi một câu nói thật thành nói dối, mũi dài thêm {g} + {s} = {g + s} cm.",
+        f"Từ {one} cm đến {Lf} cm cần thêm {Lf - one} cm, tức là {(Lf - one) // (g + s)} lần đổi. Vậy Pinocchio nói dối {ans} lần.",
+        f"Kiểm tra: {L0} + {g} × {ans} − {s} × {n - ans} = {Lf} cm.",
+    ]
+    vi = (f"Mỗi lần Pinocchio nói dối, mũi cậu dài thêm {g} cm; mỗi lần nói thật, mũi ngắn đi {s} cm. Lúc đầu mũi dài {L0} cm. "
+          f"Pinocchio nói {n} câu, mỗi câu là nói thật hoặc nói dối. Sau đó mũi dài {Lf} cm. Hỏi Pinocchio đã nói dối mấy lần?")
+    en = (f"Each lie makes Pinocchio's nose {g} cm longer and each true sentence makes it {s} cm shorter. At first the nose is {L0} cm. "
+          f"He says {n} sentences and then his nose is {Lf} cm long. How many times did he lie?")
+    return make("arithmetic", vi, en, opts, idx, expl)
+
+
+def k_predictions(p, t):
+    """Bài tập 10: đoán đúng được thưởng, đoán sai bị trừ; tổng thay đổi đã biết."""
+    n, g, l, net = p["days"], p["gain"], p["loss"], p["net"]
+    sols = [c for c in range(n + 1) if g * c - l * (n - c) == net]
+    if len(sols) != 1:
+        raise BuildError("predictions")
+    ans = sols[0]
+    opts, idx = numeric(ans, t, mistakes=[n - ans, ans + 1, ans - 1], lo=0)
+    def outcome(c):
+        v = g * c - l * (n - c)
+        return f"được thêm {v} nhãn" if v >= 0 else f"bị mất {-v} nhãn"
+
+    expl = [
+        f"Thử số lần đoán đúng: đúng {ans - 1} lần thì {g} × {ans - 1} − {l} × {n - ans + 1}, tức là {outcome(ans - 1)}.",
+        f"Đúng {ans} lần thì {g} × {ans} − {l} × {n - ans} = {net}: được thêm đúng {net} nhãn — khớp với đề bài.",
+        f"Mỗi lần đoán đúng thêm làm thay đổi {g} + {l} = {g + l} nhãn, nên chỉ có một đáp án: {ans} lần.",
+    ]
+    vi = (f"Mỗi buổi tối, Bo đoán ngày mai trời nắng hay mưa. Đoán đúng, Bo được thưởng {g} nhãn dán; đoán sai, Bo phải trả lại {l} nhãn dán. "
+          f"Sau {n} ngày, Bo có nhiều hơn lúc đầu đúng {net} nhãn dán. Hỏi Bo đã đoán đúng mấy lần?")
+    en = (f"Every evening Bo guesses whether tomorrow will be sunny or rainy. A right guess wins {g} stickers; a wrong one costs {l}. "
+          f"After {n} days Bo has exactly {net} more sticker(s) than at the start. How many right guesses did he make?")
+    return make("logic", vi, en, opts, idx, expl)
+
+
+def k_consecutive(p, t):
+    """Bài tập 14: cho bi làm đảo thứ tự, ba số liên tiếp."""
+    (A, B, C), T, k = p["names"], p["total"], p["give"]
+    if k != 2:
+        raise BuildError("consecutive: explanation assumes give=2")
+    sols = [(a, b, T - a - b) for a in range(1, T) for b in range(a + 1, T)
+            if T - a - b > b and (T - a - b) - k < b < a + k]
+    bs = {s[1] for s in sols}
+    if len(bs) != 1:
+        raise BuildError(f"consecutive {sols}")
+    a, b, c = sols[0]
+    opts, idx = numeric(b, t, mistakes=[T // 3 + 1 if T % 3 else T // 3 - 1, b + 2, b - 2])
+    expl = [
+        f"{A} chỉ được thêm {k} viên mà đã nhiều hơn {B}, nên lúc đầu {A} chỉ kém {B} đúng 1 viên.",
+        f"{C} chỉ bớt {k} viên mà đã ít hơn {B}, nên lúc đầu {C} chỉ hơn {B} đúng 1 viên.",
+        f"Ba số liên tiếp có tổng {T}: {a} + {b} + {c} = {T}. Vậy {B} có {b} viên bi.",
+    ]
+    vi = (f"{A}, {B} và {C} có tất cả {T} viên bi. {A} có ít bi hơn {B}, {B} có ít bi hơn {C}. Nếu {C} cho {A} {k} viên bi "
+          f"thì {C} có ít bi hơn {B} và {B} có ít bi hơn {A}. Hỏi {B} có bao nhiêu viên bi?")
+    en = (f"{A}, {B} and {C} have {T} marbles altogether. {A} has fewer than {B}, and {B} has fewer than {C}. If {C} gives {A} {k} marbles, "
+          f"then {C} has fewer than {B} and {B} has fewer than {A}. How many marbles does {B} have?")
+    return make("logic", vi, en, opts, idx, expl)
+
+
+def k_ratios(p, t):
+    """Bài tập 17: chuỗi so sánh “gấp … lần”."""
+    val = {p["rel"][0][2]: Fraction(1)}
+    for _ in range(len(p["rel"]) + 1):
+        for x, m, y in p["rel"]:
+            if y in val and x not in val:
+                val[x] = val[y] * m
+            if x in val and y not in val:
+                val[y] = val[x] / m
+    r = val[p["a"]] / val[p["b"]]
+    if r.denominator != 1:
+        raise BuildError("ratios not whole")
+    ans = int(r)
+    opts, idx = numeric(ans, t, mistakes=p["mistakes"])
+    vi = "Trong khu rừng vui vẻ: " + " ".join(f"{x} vui gấp {m} lần {y}." for x, m, y in p["rel"]) + f" Hỏi {p['a']} vui gấp mấy lần {p['b']}?"
+    en = "In the happy forest: " + " ".join(f"{x} is {m} times as happy as {y}." for x, m, y in p["rel"]) + f" How many times as happy as {p['b']} is {p['a']}?"
+    return make("logic", vi, en, opts, idx, p["expl"])
+
+
+def k_frogs(p, t):
+    """Bài tập 19: ba con chim nói về số ếch."""
+    (P, H, K), lo, hi = p["names"], p["at_least"], p["at_most"]
+    sols = [(a, b, c) for a in range(30) for b in range(30) for c in range(30) if a >= lo and a < b < c and c <= hi]
+    totals = {sum(s) for s in sols}
+    if len(totals) != 1:
+        raise BuildError("frogs")
+    a, b, c = sols[0]
+    ans = a + b + c
+    opts, idx = numeric(ans, t, mistakes=[lo + hi, ans - 1, ans + 1, 3 * hi])
+    bubbles = [
+        (P, ["Tớ bắt được", f"ít nhất {lo} con ếch."]),
+        (H, ["Tớ bắt được nhiều", f"ếch hơn {P} nhưng", f"ít hơn {K}."]),
+        (K, ["Tớ bắt được", f"nhiều nhất {hi} con ếch."]),
+    ]
+    body = []
+    for i, (name, lines_) in enumerate(bubbles):
+        cx = 100 + i * 200
+        body.append(f'<rect x="{cx - 88}" y="8" width="176" height="{24 + 20 * len(lines_)}" rx="20" fill="#ffffff" stroke="{INK}" stroke-width="2"/>')
+        body.append(poly([(cx - 10, 30 + 20 * len(lines_)), (cx + 12, 30 + 20 * len(lines_)), (cx + 2, 112)], "#ffffff", width=2))
+        for k, s in enumerate(lines_):
+            body.append(text(cx, 30 + k * 20, s, size=14, weight="normal"))
+        body.append(f'<ellipse cx="{cx - 8}" cy="160" rx="34" ry="20" fill="#e5e7eb" stroke="{INK}" stroke-width="2"/>')
+        body.append(f'<circle cx="{cx + 22}" cy="128" r="14" fill="#e5e7eb" stroke="{INK}" stroke-width="2"/>')
+        body.append(poly([(cx + 34, 122), (cx + 62, 130), (cx + 34, 136)], "#fbbf24", width=1.5))
+        body.append(f'<circle cx="{cx + 26}" cy="124" r="2.5" fill="{INK}"/>')
+        body.append(text(cx - 6, 196, name, size=15))
+    expl = [
+        f"{H} bắt được nhiều hơn {P} và ít hơn {K}, nên {P} < {H} < {K}.",
+        f"{P} bắt được ít nhất {lo} con, {K} bắt được nhiều nhất {hi} con; ba số khác nhau tăng dần chỉ có thể là {a}, {b}, {c}.",
+        f"Cả ba bắt được {a} + {b} + {c} = {ans} con ếch.",
+    ]
+    vi = f"Ba con chim {P}, {H} và {K} đi bắt ếch và nói như trong hình. Cả ba đều nói thật. Hỏi ba con chim bắt được tất cả bao nhiêu con ếch?"
+    en = (f"Three birds talk about the frogs they caught. {P}: “I caught at least {lo}.” {H}: “I caught more than {P} but fewer than {K}.” "
+          f"{K}: “I caught at most {hi}.” All tell the truth. How many frogs did they catch altogether?")
+    return make("logic", vi, en, opts, idx, expl, svg_doc(600, 210, "".join(body)))
+
+
+def k_class_size(p, t):
+    """Bài tập 21: sĩ số trong khoảng, nam gấp k lần nữ; tổng chữ số."""
+    lo, hi, r = p["lo"], p["hi"], p["ratio"]
+    sizes = [n for n in range(lo, hi + 1) if n % (r + 1) == 0]
+    sums = {n: sum(map(int, str(n))) for n in sizes}
+    hits = [o for o in p["options"] if o in sums.values()]
+    if len(hits) != 1:
+        raise BuildError(f"class_size hits {hits}")
+    ans = hits[0]
+    opts, idx = sorted_options(ans, p["options"])
+    expl = [
+        f"Số nam gấp {r} lần số nữ, nên cả lớp gấp {r + 1} lần số nữ: sĩ số chia hết cho {r + 1}.",
+        f"Từ {lo} đến {hi}, các số chia hết cho {r + 1} là: {', '.join(map(str, sizes))}.",
+        "Tổng các chữ số tương ứng: " + ", ".join(f"{n} → {sums[n]}" for n in sizes) + f". Trong các đáp án chỉ có {ans}.",
+    ]
+    vi = (f"Số học sinh của một lớp nằm trong khoảng từ {lo} đến {hi}. Số học sinh nam gấp {r} lần số học sinh nữ. "
+          "Hỏi tổng các chữ số của số học sinh cả lớp là bao nhiêu?")
+    en = (f"A class has between {lo} and {hi} pupils. There are {r} times as many boys as girls. "
+          "What is the sum of the digits of the number of pupils?")
+    return make("arithmetic", vi, en, opts, idx, expl)
+
+
+def k_squares_rect(p, t):
+    """Bài tập 30: hình chữ nhật ghép từ các hình vuông."""
+    mode = p["mode"]
+    if mode == "big":
+        Pb = p["perimeter"]
+        if Pb % 4 or (Pb // 4) % 3:
+            raise BuildError("squares big")
+        s = Pb // 4
+        a = s // 3
+        W, H = s + 2 * a, s
+        squares = [(0, 0, s, True), (s, 0, a, False), (s + a, 0, a, False), (s, a, 2 * a, False)]
+        vi = (f"Một hình chữ nhật được ghép từ 4 hình vuông như hình vẽ: một hình vuông lớn màu xám, hai hình vuông nhỏ bằng nhau và một hình vuông vừa. "
+              f"Chu vi hình vuông xám là {Pb} cm. Tính chu vi hình chữ nhật.")
+        en = (f"A rectangle is made of 4 squares as shown: a big grey square, two equal small squares and a medium square. "
+              f"The grey square has perimeter {Pb} cm. What is the perimeter of the rectangle?")
+        expl = [
+            f"Cạnh hình vuông xám: {Pb} : 4 = {s} cm.",
+            "Hai hình vuông nhỏ đặt cạnh nhau dài bằng cạnh hình vuông vừa, nên cạnh hình vuông vừa gấp đôi cạnh hình vuông nhỏ.",
+            f"Bên phải, một cạnh nhỏ + một cạnh vừa = 3 cạnh nhỏ = {s} cm, nên cạnh nhỏ là {s} : 3 = {a} cm, cạnh vừa là {2 * a} cm.",
+            f"Hình chữ nhật dài {s} + {2 * a} = {W} cm, rộng {H} cm; chu vi: ({W} + {H}) × 2 = {2 * (W + H)} cm.",
+        ]
+        mistakes = [4 * W, Pb + 4 * a, 2 * (W + H) - 4, 2 * (W + H) + 8]
+    else:
+        Ps = p["perimeter"]
+        if Ps % 4:
+            raise BuildError("squares small")
+        a = Ps // 4
+        s = 3 * a
+        W, H = s + a, s
+        squares = [(0, 0, s, False), (s, 0, a, True), (s, a, a, False), (s, 2 * a, a, False)]
+        vi = (f"Một hình chữ nhật được ghép từ một hình vuông lớn và 3 hình vuông nhỏ bằng nhau xếp thành một cột như hình vẽ. "
+              f"Chu vi hình vuông nhỏ màu xám là {Ps} cm. Tính chu vi hình chữ nhật.")
+        en = (f"A rectangle is made of one big square and a column of 3 equal small squares as shown. "
+              f"The grey small square has perimeter {Ps} cm. What is the perimeter of the rectangle?")
+        expl = [
+            f"Cạnh hình vuông nhỏ: {Ps} : 4 = {a} cm.",
+            f"Ba hình vuông nhỏ xếp chồng cao bằng cạnh hình vuông lớn: {a} × 3 = {s} cm.",
+            f"Hình chữ nhật dài {s} + {a} = {W} cm, rộng {H} cm; chu vi: ({W} + {H}) × 2 = {2 * (W + H)} cm.",
+        ]
+        mistakes = [4 * s, Ps * 4, 2 * (W + H) - 6, 2 * (W + H) + 6]
+    ans = 2 * (W + H)
+    opts, idx = numeric(ans, t, mistakes=mistakes, step=2, fmt=lambda v: f"{v} cm")
+    k = 200 / max(W, H)
+    x0 = (600 - W * k) / 2
+    body = []
+    for x, y, side, grey in squares:
+        body.append(f'<rect x="{x0 + x * k:.1f}" y="{10 + y * k:.1f}" width="{side * k:.1f}" height="{side * k:.1f}" '
+                    f'fill="{"#6b7280" if grey else "#ffffff"}" stroke="{INK}" stroke-width="2.5"/>')
+    return make("spatial", vi, en, opts, idx, expl, svg_doc(600, H * k + 20, "".join(body)))
+
+
+def pyramid_cells(rows):
+    return [(r, i) for r in range(rows) for i in range(r + 1)]
+
+
+def pyramid_touch(a, b):
+    (r1, i1), (r2, i2) = a, b
+    if r1 == r2:
+        return abs(i1 - i2) == 1
+    if r2 == r1 + 1:
+        return i2 in (i1, i1 + 1)
+    if r1 == r2 + 1:
+        return i1 in (i2, i2 + 1)
+    return False
+
+
+def k_pyramid(p, t):
+    """Ví dụ 5: tháp khối vuông, hai khối cùng màu không chạm nhau."""
+    rows, counts, pre, mark = p["rows"], dict(p["counts"]), dict(p["given"]), tuple(p["mark"])
+    cells = pyramid_cells(rows)
+    if sum(counts.values()) != len(cells):
+        raise BuildError("pyramid counts")
+    found = set()
+    assign = {}
+
+    def solve(k, left):
+        if k == len(cells):
+            found.add(assign[mark])
+            return
+        cell = cells[k]
+        for color in counts:
+            if left[color] == 0 or (cell in pre and pre[cell] != color):
+                continue
+            if any(pyramid_touch(cell, o) and assign.get(o) == color for o in cells[:k]):
+                continue
+            assign[cell] = color
+            left[color] -= 1
+            solve(k + 1, left)
+            left[color] += 1
+            del assign[cell]
+
+    solve(0, dict(counts))
+    if len(found) != 1:
+        raise BuildError(f"pyramid answers {found}")
+    ans = found.pop().capitalize()
+    options = [c.capitalize() for c in counts] + [UNKNOWN_VI]
+    size = 48
+    body = []
+    for r, i in cells:
+        x = 300 - (r + 1) * size / 2 + i * size
+        y = 12 + r * size
+        body.append(f'<rect x="{x:.1f}" y="{y}" width="{size}" height="{size}" fill="#f8fafc" stroke="{INK}" stroke-width="2.5"/>')
+        if (r, i) in pre:
+            body.append(text(x + size / 2, y + size / 2, p["given_label"], size=22))
+        if (r, i) == mark:
+            body.append(f'<circle cx="{x + size / 2:.1f}" cy="{y + size / 2}" r="10" fill="{INK}"/>')
+    count_txt = ", ".join(f"{n} khối {c}" for c, n in counts.items())
+    vi = (f"Mi có {len(cells)} khối vuông: {count_txt}. Mi xếp cả {len(cells)} khối thành tháp như hình vẽ sao cho không có hai khối cùng màu nào "
+          f"chạm nhau (đặt cạnh nhau trong một hàng, hoặc khối trên đặt lên khối dưới). Khối có chữ {p['given_label']} màu {next(iter(pre.values()))}. "
+          "Hỏi khối có dấu chấm màu gì?")
+    en = (f"Mi has {len(cells)} cubes: " + ", ".join(f"{n} {p['color_en'][c]}" for c, n in counts.items())
+          + ". She builds the tower shown so that no two cubes of the same colour touch (side by side, or one on top of another). "
+          f"The cube marked {p['given_label']} is {p['color_en'][next(iter(pre.values()))]}. What colour is the cube with the dot?")
+    return make("spatial", vi, en, options, options.index(ans), p["expl"], svg_doc(600, rows * size + 24, "".join(body)))
+
+
+def k_change(p, t):
+    """Bài tập 11: trả tiền, nhận tiền thừa, tính số món đã mua."""
+    n, v, c, q = p["notes"], p["note"], p["change"], p["price"]
+    paid = n * v - c
+    if paid % q:
+        raise BuildError("change")
+    ans = paid // q
+    opts, idx = numeric(ans, t, mistakes=[n * v // q, ans + 1, ans - 1, (n * v + c) // q])
+    expl = [
+        f"Lan đưa {n} × {fmt_money(v)} = {fmt_money(n * v)}.",
+        f"Được trả lại {fmt_money(c)}, nên tiền mua bút là {fmt_money(n * v)} − {fmt_money(c)} = {fmt_money(paid)}.",
+        f"Mỗi chiếc {fmt_money(q)}: cộng dần {', '.join(fmt_money(q * k) for k in range(1, ans + 1))}. Vậy Lan mua {ans} chiếc.",
+    ]
+    vi = (f"Lan đưa cho cô bán hàng {n} tờ {fmt_money(v)} và được trả lại {fmt_money(c)}. Mỗi chiếc bút chì giá {fmt_money(q)}. "
+          "Hỏi Lan đã mua bao nhiêu chiếc bút chì?")
+    en = (f"Lan pays with {n} notes of {v:,} dong and gets {c:,} dong change. Each pencil costs {q:,} dong. How many pencils did she buy?")
+    return make("measurement", vi, en, opts, idx, expl)
+
+
+def k_grid_neighbors(p, t):
+    """Bài tập 15: điền số vào bảng, tổng các ô kề với một số đã biết."""
+    R, C, pre, X, S, ask = p["rows"], p["cols"], dict(p["given"]), p["x"], p["sum"], tuple(p["ask"])
+    cells = [(r, c) for r in range(R) for c in range(C)]
+
+    def nb(cell):
+        r, c = cell
+        return [(r + dr, c + dc) for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= r + dr < R and 0 <= c + dc < C]
+
+    found = set()
+    for perm in itertools.permutations(range(1, R * C + 1)):
+        g = dict(zip(cells, perm))
+        if any(g[k] != v for k, v in pre.items()):
+            continue
+        at = next(k for k in cells if g[k] == X)
+        if sum(g[n] for n in nb(at)) == S:
+            found.add(g[ask])
+    if len(found) != 1:
+        raise BuildError(f"grid_neighbors {found}")
+    ans = found.pop()
+    free = [v for v in range(1, R * C + 1) if v not in pre.values()]
+    opts, idx = sorted_options(ans, free) if len(free) == 5 else numeric(ans, t, lo=2)
+    cell = 70
+    x0 = (600 - C * cell) / 2
+    body = []
+    for r, c in cells:
+        body.append(f'<rect x="{x0 + c * cell}" y="{10 + r * cell}" width="{cell}" height="{cell}" fill="#ffffff" stroke="{INK}" stroke-width="2.5"/>')
+        label_ = str(pre[(r, c)]) if (r, c) in pre else ("?" if (r, c) == ask else "")
+        if label_:
+            body.append(text(x0 + (c + 0.5) * cell, 10 + (r + 0.5) * cell, label_, size=28, fill="#e63946" if label_ == "?" else INK))
+    nums = ", ".join(map(str, range(1, R * C + 1)))
+    vi = (f"Tí điền các số {nums} vào {R * C} ô của bảng (mỗi ô một số, không lặp lại). Số {next(iter(pre.values()))} đã được điền sẵn như hình. "
+          f"Biết các số ở những ô kề (chung cạnh) với ô số {X} có tổng bằng {S}. Số nào được điền vào ô có dấu “?”?")
+    en = (f"Ti writes the numbers {nums} into the {R * C} cells of the table, one in each cell; one number is already given. "
+          f"The numbers in the cells sharing a side with the cell containing {X} add up to {S}. Which number goes in the cell with “?”?")
+    return make("logic", vi, en, opts, idx, p["expl"], svg_doc(600, R * cell + 20, "".join(body)))
+
+
+def k_bundle(p, t):
+    """Bài tập 18: mua lẻ và mua theo hộp, mua được nhiều nhất bao nhiêu."""
+    s, k, c, M = p["single"], p["pack"], p["pack_price"], p["money"]
+    best = max(((b * k + (M - b * c) // s), b) for b in range(M // c + 1))
+    ans, b = best
+    alt_b = b - 1
+    alt = alt_b * k + (M - alt_b * c) // s
+    opts, idx = numeric(ans, t, mistakes=[M // s, (M // c) * k, ans + 1, ans + 2])
+    expl = [
+        f"Mua theo hộp rẻ hơn: {c} nghìn đồng được {k} chiếc (mua lẻ {k} chiếc mất {k * s} nghìn đồng).",
+        f"Với {M} nghìn đồng mua {b} hộp hết {b * c} nghìn, được {b * k} chiếc; còn {M - b * c} nghìn mua thêm {(M - b * c) // s} chiếc lẻ.",
+        f"Tổng: {b * k} + {(M - b * c) // s} = {ans} chiếc (nếu chỉ mua {alt_b} hộp thì được {alt} chiếc, ít hơn).",
+    ]
+    vi = (f"Một chiếc bút chì giá {s} nghìn đồng, nhưng một hộp {k} chiếc chỉ giá {c} nghìn đồng. "
+          f"Với {M} nghìn đồng, Hà mua được nhiều nhất bao nhiêu chiếc bút chì?")
+    en = (f"One pencil costs {s} thousand dong, but a box of {k} pencils costs only {c} thousand dong. "
+          f"With {M} thousand dong, what is the largest number of pencils Ha can buy?")
+    return make("arithmetic", vi, en, opts, idx, expl)
+
+
+def k_jobs(p, t):
+    """Bài tập 20: ba anh chị em, ba nghề, so sánh tuổi."""
+    names, jobs = p["names"], p["jobs"]
+    sols = []
+    for jp in itertools.permutations(jobs):
+        job = dict(zip(names, jp))
+        for ap in itertools.permutations(range(len(names))):
+            s = SimpleNamespace(job=job, who={j: n for n, j in job.items()}, age=dict(zip(names, ap)))
+            if all(fn(s) for _, _, fn in p["clues"]):
+                sols.append(s)
+    assignments = {tuple(sorted(s.job.items())) for s in sols}
+    if len(assignments) != 1:
+        raise BuildError(f"jobs assignments {assignments}")
+    job = sols[0].job
+    truth = [fn(job) for _, _, fn in p["statements"]]
+    if sum(truth) != 1:
+        raise BuildError(f"jobs statements {truth}")
+    ans = next(s for (s, _, _), ok in zip(p["statements"], truth) if ok)
+    others = [s for (s, _, _), ok in zip(p["statements"], truth) if not ok]
+    opts, idx = place_last(ans, others, t, last="Không có câu nào đúng")
+    vi = p["intro_vi"] + " Biết: " + " ".join(c for c, _, _ in p["clues"]) + " Câu nào dưới đây đúng?"
+    en = p["intro_en"] + " " + " ".join(c for _, c, _ in p["clues"]) + " Which statement is true?"
+    return make("logic", vi, en, opts, idx, p["expl"])
+
+
+def k_bus(p, t):
+    """Bài tập 22: xe buýt, một nửa xuống, số người lên tăng dần."""
+    on, inc, k = p["first"], p["inc"], p["arrive"]
+    pas, board, rows = on, on, []
+    for stop in range(2, k):
+        if pas % 2:
+            raise BuildError("bus odd")
+        off = pas // 2
+        board += inc
+        rows.append(f"Trạm {stop}: có {pas} người, xuống {off}, còn {pas - off}; lên {board} → {pas - off + board} người.")
+        pas = pas - off + board
+    ans = pas
+    opts, idx = numeric(ans, t, mistakes=[on + (on + inc) + (on + 2 * inc), ans + 1, ans - 2])
+    expl = [f"Sau trạm 1 trên xe có {on} người.", *rows, f"Khi đến trạm {k}, trên xe có {ans} hành khách."]
+    vi = (f"Ở trạm đầu tiên có {on} người lên một chiếc xe buýt trống. Ở mỗi trạm tiếp theo, một nửa số hành khách trên xe xuống xe, "
+          f"rồi số người lên xe nhiều hơn số người lên ở trạm trước {inc} người. Hỏi khi xe vừa đến trạm thứ {k}, trên xe có bao nhiêu hành khách?")
+    en = (f"At the first stop {on} people get on an empty bus. At every following stop half of the passengers get off, then {inc} more people "
+          f"get on than at the previous stop. How many passengers are on the bus when it arrives at stop {k}?")
+    return make("arithmetic", vi, en, opts, idx, expl)
+
+
+def k_teams(p, t):
+    """Bài tập 23: đủ người cho các đội, cần tuyển thêm bao nhiêu."""
+    bt, gt, n, bR, gR = p["boys_team"], p["girls_team"], p["teams"], p["boys"], p["girls"]
+    nb_, ng = bt * n - bR, gt * n - gR
+    if nb_ < 0 or ng < 0:
+        raise BuildError("teams")
+    say = lambda b, g: f"{b} bạn nam và {g} bạn nữ"  # noqa: E731
+    others = [say(ng, nb_), say(nb_, 0), say(nb_ - 1, ng), say(nb_, ng + 1), say(nb_ + 1, ng - 1)]
+    last = f"Đã đủ người cho {n} đội"
+    opts, idx = place_last(say(nb_, ng), others, t, last=last)
+    expl = [
+        f"{n} đội cần {bt} × {n} = {bt * n} bạn nam và {gt} × {n} = {gt * n} bạn nữ.",
+        f"Cần tuyển thêm {bt * n} − {bR} = {nb_} bạn nam và {gt * n} − {gR} = {ng} bạn nữ.",
+    ]
+    vi = (f"Mỗi đội kéo co của trường gồm {bt} bạn nam và {gt} bạn nữ. Đã có {bR} bạn nam và {gR} bạn nữ đăng kí. "
+          f"Nhà trường cần tuyển thêm bao nhiêu bạn để đủ người cho {n} đội?")
+    en = (f"Each tug-of-war team has {bt} boys and {gt} girls. {bR} boys and {gR} girls have signed up. "
+          f"How many more boys and girls are needed for {n} teams?")
+    return make("arithmetic", vi, en, opts, idx, expl)
+
+
+def k_flowers(p, t):
+    """Bài tập 24: côn trùng đậu trên hoa, hơn một nửa số hoa trống."""
+    N, r = p["flowers"], p["ratio"]
+    group = r + 1
+    max_busy = N - (N // 2 + 1)
+    busy = [m for m in range(group, max_busy + 1, group)]
+    if len(busy) != 1:
+        raise BuildError(f"flowers {busy}")
+    occ = busy[0]
+    ans = occ // group * r
+    opts, idx = numeric(ans, t, mistakes=[occ, occ // group, ans + r], lo=1)
+    expl = [
+        f"Cứ 1 con ong thì có {r} con bướm, nên các con đậu chia được thành từng nhóm {group} con: tổng số con là {group}, {2 * group}, {3 * group}, …",
+        f"Hơn một nửa trong {N} bông không có con nào, tức ít nhất {N // 2 + 1} bông trống, nên nhiều nhất {max_busy} bông có con đậu.",
+        f"Chỉ có thể là {occ} con: {occ // group} con ong và {ans} con bướm.",
+    ]
+    vi = (f"Trên một khóm hoa có {N} bông hoa. Một số con bướm và ong đến đậu, mỗi bông hoa có nhiều nhất một con. "
+          f"Hơn một nửa số bông hoa không có con nào đậu. Số bướm gấp {r} lần số ong. Hỏi có bao nhiêu con bướm?")
+    en = (f"A bush has {N} flowers. Some butterflies and bees land on them, at most one insect per flower. More than half of the flowers "
+          f"have no insect. There are {r} times as many butterflies as bees. How many butterflies are there?")
+    return make("logic", vi, en, opts, idx, expl)
+
+
+def k_pair_sums(p, t):
+    """Bài tập 25: biết tổng tuổi từng cặp."""
+    (A, B, C), (ab, bc, ac) = p["names"], p["sums"]
+    if (ab + bc + ac) % 2:
+        raise BuildError("pair sums")
+    total = (ab + bc + ac) // 2
+    ages = {A: total - bc, B: total - ac, C: total - ab}
+    if len(set(ages.values())) != 3:
+        raise BuildError("pair ages")
+    who = min(ages, key=ages.get) if p["ask"] == "min" else max(ages, key=ages.get)
+    ans = ages[who]
+    opts, idx = numeric(ans, t, mistakes=[total, ans + 1, ans - 1, max(ages.values()) if p["ask"] == "min" else min(ages.values())])
+    expl = [
+        f"Cộng ba tổng: {ab} + {bc} + {ac} = {ab + bc + ac}. Trong tổng này tuổi mỗi bạn được cộng hai lần.",
+        f"Tổng tuổi ba bạn: {ab + bc + ac} : 2 = {total}.",
+        f"{A}: {total} − {bc} = {ages[A]}; {B}: {total} − {ac} = {ages[B]}; {C}: {total} − {ab} = {ages[C]}.",
+        f"Bạn {'nhỏ' if p['ask'] == 'min' else 'lớn'} tuổi nhất là {who}, {ans} tuổi.",
+    ]
+    word = "nhỏ tuổi nhất" if p["ask"] == "min" else "lớn tuổi nhất"
+    vi = (f"Tổng số tuổi của {A} và {B} là {ab}, của {B} và {C} là {bc}, của {A} và {C} là {ac}. "
+          f"Bạn {word} bao nhiêu tuổi?")
+    en = (f"The ages of {A} and {B} add up to {ab}, of {B} and {C} to {bc}, and of {A} and {C} to {ac}. "
+          f"How old is the {'youngest' if p['ask'] == 'min' else 'oldest'} of them?")
+    return make("arithmetic", vi, en, opts, idx, expl)
+
+
+def k_race(p, t):
+    """Bài tập 29: bốn bạn thi chạy, suy luận thứ hạng."""
+    names = p["names"]
+    sols = []
+    for order in itertools.permutations(names):
+        rank = {n: i + 1 for i, n in enumerate(order)}
+        if all(fn(rank) for _, _, fn in p["clues"]):
+            sols.append(order)
+    if len(sols) != 1:
+        raise BuildError(f"race {sols}")
+    ans = ", ".join(sols[0])
+    rng = random.Random(p.get("seed", 3))
+    wrong = [", ".join(reversed(sols[0]))]
+    for _ in range(300):
+        if len({w for w in wrong if w != ans}) >= 4:
+            break
+        perm = list(names)
+        rng.shuffle(perm)
+        wrong.append(", ".join(perm))
+    opts, idx = place(ans, wrong, t)
+    vi = (f"Bốn bạn {join_vi(names)} thi chạy, không có hai bạn nào về đích cùng lúc. Biết: " + " ".join(c for c, _, _ in p["clues"])
+          + " Thứ tự về đích từ người về nhất đến người về cuối là:")
+    en = (f"{', '.join(names)} run a race with no ties. " + " ".join(c for _, c, _ in p["clues"])
+          + " What is the order from first to last?")
+    return make("logic", vi, en, opts, idx, p["expl"])
+
+
+def k_descent(p, t):
+    """Bài tập 31: hạ độ cao đều đặn, tính thời gian."""
+    H, d, sec = p["height"], p["drop"], p["every"]
+    if H % d:
+        raise BuildError("descent")
+    total = H // d * sec
+    per_min = d * 60 // sec
+    opts, idx = numeric(total, t, mistakes=[total - 30, total + 30], step=30, lo=30, fmt=fmt_sec)
+    full, rest = divmod(H, per_min)
+    expl = [
+        f"Cứ {sec} giây xuống {d} m, nên 1 phút ({60 // sec} lần {sec} giây) xuống {60 // sec} × {d} = {per_min} m.",
+        f"{H} m = {' + '.join([str(per_min)] * full)}{f' + {rest}' if rest else ''} m: cần {full} phút"
+        + (f" và thêm {rest // d} lần {sec} giây nữa." if rest else "."),
+        f"Khinh khí cầu chạm đất sau {fmt_sec(total)}.",
+    ]
+    vi = (f"Một khinh khí cầu đang bay ở độ cao {H} m thì bắt đầu hạ xuống. Cứ {sec} giây, khinh khí cầu hạ xuống được {d} m. "
+          "Hỏi sau bao lâu thì khinh khí cầu chạm đất?")
+    en = (f"A hot-air balloon at a height of {H} m starts to come down, dropping {d} m every {sec} seconds. How long does it take to reach the ground?")
+    return make("measurement", vi, en, opts, idx, expl)
+
+
+def k_candy(p, t):
+    """Bài tập 4 (nâng cao): so sánh tổng, tìm một số hạng còn thiếu."""
+    a, b, more = p["nam"], p["viet_known"], p["more"]
+    total_a = sum(a)
+    total_b = total_a - more
+    ans = total_b - sum(b)
+    if ans <= 0:
+        raise BuildError("candy")
+    opts, idx = numeric(ans, t, mistakes=[total_a + more - sum(b), total_b, ans + 1, ans - more])
+    expl = [
+        f"Nam hứng được {' + '.join(map(str, a))} = {total_a} viên kẹo.",
+        f"Việt hứng ít hơn Nam {more} viên: {total_a} − {more} = {total_b} viên.",
+        f"Kẹo dâu và kẹo dừa của Việt: {' + '.join(map(str, b))} = {sum(b)} viên, nên kẹo nho là {total_b} − {sum(b)} = {ans} viên.",
+    ]
+    vi = (f"Trong cơn mưa kẹo, Nam hứng được {a[0]} viên kẹo dâu, {a[1]} viên kẹo dừa và {a[2]} viên kẹo nho. Việt hứng được {b[0]} viên kẹo dâu, "
+          f"{b[1]} viên kẹo dừa và một số viên kẹo nho. Biết Nam hứng được nhiều hơn Việt {more} viên kẹo. Hỏi Việt hứng được bao nhiêu viên kẹo nho?")
+    en = (f"In a candy rain Nam catches {a[0]} strawberry, {a[1]} coconut and {a[2]} grape candies. Viet catches {b[0]} strawberry, "
+          f"{b[1]} coconut and some grape candies. Nam has {more} more candies than Viet. How many grape candies does Viet have?")
+    return make("arithmetic", vi, en, opts, idx, expl)
+
+
 # ================================================================== plans
 
 def rule_vi(text_):
@@ -2402,17 +3421,16 @@ EXAMS.extend([
         (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (0, 2), (1, 1), (2, 1), (2, 2)])),
         (b_balance, dict(k1=2, k2=4, e=1)),
         (b_calendar, dict(start=0, day=17, month=8)),
-        # C · 5 điểm
-        (n_maze_shortest, dict(rows=5, cols=6, blocked=[(0, 1), (1, 1), (1, 4), (2, 3), (3, 1), (3, 4)])),
-        (n_fold_punches, dict(rows=4, cols=4, folds=["V", "H"], punch=(0, 1))),
-        (n_cube_layers, dict(heights=[[2, 3, 1], [4, 2, 3], [1, 3, 2]])),
-        (n_latin4, dict(symbols=[2, 4, 1, 3], offset=1, target=(1, 2))),
-        (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1), (2, 2), (3, 1)])),
-        (n_schedule, dict(day=4, start=21 * 60, duration=30 * 60)),
-        (c_flags, dict(mode="length", n=11, gap=4)),
-        (c_ratio_diff, dict(mult=3, diff=16, small_vi="mèo", big_vi="chó",
-                            vi="Một trại cứu hộ có số chó gấp 3 lần số mèo và có nhiều hơn 16 con chó so với mèo. Trại có tất cả bao nhiêu con?",
-                            en="A shelter has three times as many dogs as cats, and 16 more dogs than cats. How many animals are there?")),
+        # C · 5 điểm — biến thể từ Chuyên đề 12 (Một số bài toán nâng cao)
+        (k_known_kind, dict(where_vi="Trong một trang trại", where_en="On a farm", nA=14, a=2, b=4, F=48,
+                            a_vi="con gà", b_vi="con thỏ", feat_vi="cái chân", a_en="chickens", b_en="rabbits", feat_en="legs")),
+        (k_last_round, dict(names=["Mai", "Nam", "Hoa", "Tùng"], points=[3, 6, 1, 4], final=10, seed=61)),
+        (k_split_sums, dict(n=10, a=4, b=7)),
+        (k_mushrooms, dict(spots=[3, 5, 2, 4, 1], dwarfs=34)),
+        (k_jump_rest, dict(per_min=8, rest=2, steps=45)),
+        (k_window_sum, dict(rows=4, cols=6, more_than=77, options=[16, 17, 18, 22, 24])),
+        (k_short_money, dict(short_a=11, short_b=2, name_a="Tú", name_b="Na", options=[10, 11, 12, 13, 14])),
+        (k_lcs, dict(top="KANGAROO", bottom="GOARKONA")),
     ],
     # ---------------------------------------------------------------- Đề 7
     [
@@ -2434,17 +3452,35 @@ EXAMS.extend([
         (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (1, 0), (1, 1), (1, 2), (2, 2), (3, 2)])),
         (b_symbols, dict(mode="two", s1="star", n1=4, v1=3, s2="circle", n2=3, v2=5, ask=["star", "circle", "circle"])),
         (b_cookies, dict(cookies=29, kids=6)),
-        # C · 5 điểm
-        (n_maze_shortest, dict(rows=6, cols=5, blocked=[(0, 2), (1, 2), (2, 0), (2, 3), (3, 1), (4, 3)])),
-        (n_fold_punches, dict(rows=8, cols=4, folds=["H", "H"], punch=(1, 1))),
-        (n_cube_layers, dict(heights=[[4, 2, 3], [2, 4, 1], [3, 1, 4]])),
-        (n_latin4, dict(symbols=[4, 2, 3, 1], offset=0, target=(3, 3))),
-        (n_polyomino_perimeter, dict(cells=[(0, 1), (1, 0), (1, 1), (1, 2), (2, 0), (2, 2), (3, 0), (3, 1), (3, 2), (4, 1)])),
-        (n_schedule, dict(day=2, start=18 * 60 + 30, duration=55 * 60)),
-        (c_two_kinds, dict(n=14, total=38, a=2, b=4, ask="big", unit_vi="con", feat_vi="chân",
-                           vi="Trong sân có 14 con gà và chó, tổng cộng 38 chân. Có bao nhiêu con chó?",
-                           en="There are 14 chickens and dogs in a yard, with 38 legs altogether. How many dogs are there?")),
-        (c_snail, dict(H=17, up=5, down=2)),
+        # C · 5 điểm — biến thể từ Chuyên đề 12 (Một số bài toán nâng cao)
+        (k_row_puzzle, dict(
+            items=["mèo", "chó", "thỏ"], colors=["đỏ", "xanh", "vàng"], ask="thỏ", extra=["Trắng"],
+            intro_vi="Ba con vật mèo, chó và thỏ đứng thành một hàng ngang. Mỗi con đội một chiếc mũ: một mũ đỏ, một mũ xanh và một mũ vàng.",
+            intro_en="A cat, a dog and a rabbit stand in a row, each wearing one hat: red, blue or yellow.",
+            clues=[
+                ("Con vật đội mũ vàng đứng ngay bên trái con thỏ.", "The animal in the yellow hat stands just left of the rabbit.",
+                 lambda s: s.pos["thỏ"] == s.pos[s.who["vàng"]] + 1),
+                ("Con vật đội mũ vàng không đứng ở đầu hàng bên trái.", "The yellow hat is not at the left end.",
+                 lambda s: s.pos[s.who["vàng"]] != 0),
+                ("Con mèo đứng ngay bên phải con vật đội mũ đỏ.", "The cat stands just right of the animal in the red hat.",
+                 lambda s: s.pos["mèo"] == s.pos[s.who["đỏ"]] + 1),
+            ],
+            ask_vi="Hỏi con thỏ đội mũ màu gì?", ask_en="What colour is the rabbit's hat?",
+            expl=[
+                "Mũ vàng đứng ngay bên trái thỏ nên mũ vàng không ở đầu bên phải; mũ vàng cũng không ở đầu bên trái. Vậy mũ vàng ở giữa và thỏ ở đầu bên phải.",
+                "Mèo đứng ngay bên phải mũ đỏ nên mèo không ở đầu bên trái; đầu bên phải là thỏ, nên mèo ở giữa và đội mũ vàng.",
+                "Chó ở đầu bên trái, đội mũ đỏ. Còn lại mũ xanh là của thỏ.",
+            ],
+        )),
+        (k_months, dict(n=4, shortest=2, ask=0)),
+        (c_two_kinds, dict(n=10, total=68, a=6, b=8, ask="big", unit_vi="con vật", feat_vi="chân",
+                           vi="Trong một chiếc hộp có 10 con vật, gồm bọ cánh cứng (mỗi con 6 chân) và nhện (mỗi con 8 chân). Đếm được tất cả 68 cái chân. Có bao nhiêu con nhện?",
+                           en="A box holds 10 beetles (6 legs each) and spiders (8 legs each), with 68 legs altogether. How many spiders are there?")),
+        (k_round_trip, dict(n1=8, L1=5, n2=6, L2=3, L3=2)),
+        (k_chests, dict(a0=15, da=2, b0=3, db=5)),
+        (k_baskets, dict(move=4, diff_after=3)),
+        (k_pouch, dict(adults=6, babies=6, tails=9)),
+        (k_fold_cut, dict(folds=["V", "V"], cut="V", at=0.35)),
     ],
     # ---------------------------------------------------------------- Đề 8
     [
@@ -2466,15 +3502,29 @@ EXAMS.extend([
         (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (2, 0), (2, 1), (2, 2)])),
         (b_paint, dict(rows=6, cols=6, rows_painted=[1, 6], cols_painted=["B", "E"])),
         (b_digits, dict(lo=30, hi=80, digits=[3, 5, 7])),
-        # C · 5 điểm
-        (n_maze_shortest, dict(rows=5, cols=7, blocked=[(0, 3), (1, 1), (1, 5), (2, 3), (3, 1), (3, 5)])),
-        (n_fold_punches, dict(rows=4, cols=8, folds=["V", "V"], punch=(2, 0))),
-        (n_cube_layers, dict(heights=[[1, 3, 5], [4, 2, 3], [2, 4, 1]])),
-        (n_latin4, dict(symbols=[1, 3, 2, 4], offset=1, target=(1, 0))),
-        (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 2), (3, 0), (3, 1), (3, 2)])),
-        (n_schedule, dict(day=0, start=6 * 60 + 45, duration=73 * 60)),
-        (c_grid_paths, dict(rows=4, cols=5, blocked=[(1, 1), (2, 3)])),
-        (c_erase, dict(N=13, S=35)),
+        # C · 5 điểm — biến thể từ Chuyên đề 12 (Một số bài toán nâng cao)
+        (k_pyramid, dict(
+            rows=4, counts={"đỏ": 4, "xanh": 3, "vàng": 2, "nâu": 1}, given={(1, 0): "vàng"}, given_label="V", mark=(3, 2),
+            color_en={"đỏ": "red", "xanh": "blue", "vàng": "yellow", "nâu": "brown"},
+            expl=[
+                "4 khối đỏ phải đôi một không chạm nhau. Cách duy nhất là: khối trên cùng, khối giữa của hàng thứ ba và hai khối ở hai đầu hàng dưới cùng.",
+                "6 khối còn lại chạm nhau thành một vòng: hai khối hàng thứ hai → khối bên phải hàng thứ ba → hai khối giữa hàng dưới cùng → khối bên trái hàng thứ ba → quay lại.",
+                "3 khối xanh không chạm nhau nên phải đặt cách một khối trên vòng đó; khối V màu vàng nên 3 khối xanh là: khối bên phải hàng thứ hai, khối bên trái hàng thứ ba và khối thứ ba của hàng dưới cùng.",
+                "Khối có dấu chấm (khối thứ ba của hàng dưới cùng) màu xanh.",
+            ],
+        )),
+        (k_pinocchio, dict(start=9, talks=5, lie=6, truth=2, end=15)),
+        (k_predictions, dict(days=8, gain=2, loss=3, net=1)),
+        (k_consecutive, dict(names=["An", "Bình", "Chi"], total=33, give=2)),
+        (k_ratios, dict(rel=[("Mèo", 6, "Chuột"), ("Mèo", 3, "Chó"), ("Chó", 4, "Gà")], a="Chuột", b="Gà", mistakes=[3, 4, 6, 8],
+                        expl=[
+                            "Mèo vui bằng 6 lần Chuột và cũng bằng 3 lần Chó, nên 3 lần Chó bằng 6 lần Chuột: Chó vui gấp 2 lần Chuột.",
+                            "Chó lại vui gấp 4 lần Gà, nên 2 lần Chuột bằng 4 lần Gà.",
+                            "Vậy Chuột vui gấp 2 lần Gà.",
+                        ])),
+        (k_frogs, dict(names=["Bồ Nông", "Cò", "Diệc"], at_least=3, at_most=5)),
+        (k_class_size, dict(lo=25, hi=35, ratio=3, options=[4, 5, 6, 7, 8])),
+        (k_squares_rect, dict(mode="big", perimeter=48)),
     ],
     # ---------------------------------------------------------------- Đề 9
     [
@@ -2496,15 +3546,43 @@ EXAMS.extend([
         (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (1, 1), (1, 2), (2, 2), (2, 3), (3, 3), (3, 4), (4, 4)])),
         (b_half_grid, dict(rows=6, cols=8, colored=[(0, 0), (0, 4), (1, 2), (2, 5), (3, 1), (4, 3), (5, 6)])),
         (b_time, dict(h=8, m=30, delta=270)),
-        # C · 5 điểm
-        (n_maze_shortest, dict(rows=7, cols=5, blocked=[(0, 2), (1, 2), (2, 0), (2, 3), (3, 3), (4, 1), (5, 1)])),
-        (n_fold_punches, dict(rows=8, cols=8, folds=["H", "V"], punch=(1, 2))),
-        (n_cube_layers, dict(heights=[[5, 2, 4], [3, 5, 1], [2, 3, 4]])),
-        (n_latin4, dict(symbols=[3, 4, 2, 1], offset=0, target=(3, 1))),
-        (n_polyomino_perimeter, dict(cells=[(0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (1, 3), (2, 0), (2, 3), (3, 0), (3, 1), (3, 2), (3, 3)])),
-        (n_schedule, dict(day=6, start=14 * 60, duration=82 * 60 + 30)),
-        (c_cross, dict(nums=[2, 3, 5, 8, 9])),
-        (c_candy, dict(end_a=16, end_b=12, ask="b", name_a="Lan", name_b="Minh")),
+        # C · 5 điểm — biến thể từ Chuyên đề 12 (Một số bài toán nâng cao)
+        (k_change, dict(notes=2, note=10000, change=5000, price=2500)),
+        (k_grid_neighbors, dict(
+            rows=2, cols=3, given={(0, 0): 1}, x=4, sum=12, ask=(0, 1),
+            expl=[
+                "Ô ở góc chỉ có 2 ô kề; hai số lớn nhất là 5 + 6 = 11, nhỏ hơn 12. Vậy số 4 nằm ở một trong hai ô giữa (mỗi ô có 3 ô kề).",
+                "Nếu số 4 ở ô giữa hàng dưới, ba ô kề lấy ba số trong 2, 3, 5, 6 (ô số 1 không kề): tổng chỉ có thể là 10, 11, 13 hoặc 14, không bằng 12.",
+                "Vậy số 4 ở ô giữa hàng trên — chính là ô có dấu “?”. Ba ô kề là 1 và hai số có tổng 11, tức 5 và 6.",
+            ],
+        )),
+        (k_bundle, dict(single=2, pack=5, pack_price=8, money=30)),
+        (k_jobs, dict(
+            names=["Hà", "Linh", "Minh"], jobs=["bác sĩ", "giáo viên", "đầu bếp"],
+            intro_vi="Ba chị em Hà, Linh và Minh làm ba nghề khác nhau: bác sĩ, giáo viên và đầu bếp.",
+            intro_en="Sisters Ha, Linh and Minh are a doctor, a teacher and a cook, in some order.",
+            clues=[
+                ("Linh ít tuổi hơn bác sĩ.", "Linh is younger than the doctor.", lambda s: s.age["Linh"] < s.age[s.who["bác sĩ"]]),
+                ("Hà không phải giáo viên.", "Ha is not the teacher.", lambda s: s.job["Hà"] != "giáo viên"),
+                ("Giáo viên lớn tuổi hơn Hà.", "The teacher is older than Ha.", lambda s: s.age[s.who["giáo viên"]] > s.age["Hà"]),
+                ("Bác sĩ là người lớn tuổi nhất.", "The doctor is the oldest.", lambda s: s.age[s.who["bác sĩ"]] == 2),
+            ],
+            statements=[
+                ("Hà là bác sĩ", "Ha is the doctor", lambda j: j["Hà"] == "bác sĩ"),
+                ("Minh là giáo viên", "Minh is the teacher", lambda j: j["Minh"] == "giáo viên"),
+                ("Linh là đầu bếp", "Linh is the cook", lambda j: j["Linh"] == "đầu bếp"),
+                ("Linh là giáo viên", "Linh is the teacher", lambda j: j["Linh"] == "giáo viên"),
+            ],
+            expl=[
+                "Linh ít tuổi hơn bác sĩ nên Linh không phải bác sĩ. Hà không phải giáo viên.",
+                "Nếu Hà là bác sĩ thì Hà lớn tuổi nhất, trái với “giáo viên lớn tuổi hơn Hà”. Vậy Hà là đầu bếp.",
+                "Linh không phải bác sĩ nên Minh là bác sĩ và Linh là giáo viên. Câu đúng: “Linh là giáo viên”.",
+            ],
+        )),
+        (k_bus, dict(first=8, inc=2, arrive=4)),
+        (k_teams, dict(boys_team=3, girls_team=5, teams=7, boys=17, girls=30)),
+        (k_flowers, dict(flowers=15, ratio=3)),
+        (k_pair_sums, dict(names=["Khoa", "Long", "Minh"], sums=[19, 25, 22], ask="min")),
     ],
     # ---------------------------------------------------------------- Đề 10
     [
@@ -2526,15 +3604,47 @@ EXAMS.extend([
         (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (0, 2), (1, 2), (2, 0), (2, 1), (2, 2), (3, 0), (4, 0), (4, 1), (4, 2), (4, 3), (3, 3)])),
         (b_glue, dict(cells=[(0, 0), (0, 1), (1, 0), (1, 1), (1, 2), (2, 2), (2, 3), (3, 3)])),
         (b_calendar, dict(start=4, day=29, month=11)),
-        # C · 5 điểm
-        (n_maze_shortest, dict(rows=6, cols=8, blocked=[(0, 3), (1, 1), (1, 6), (2, 3), (3, 0), (3, 5), (4, 2), (4, 6)])),
-        (n_fold_punches, dict(rows=8, cols=8, folds=["V", "H", "V"], punch=(2, 0))),
-        (n_cube_layers, dict(heights=[[4, 5, 2], [3, 2, 5], [1, 4, 3], [2, 1, 4]])),
-        (n_latin4, dict(symbols=[1, 4, 3, 2], offset=3, target=(2, 3))),
-        (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 3), (2, 0), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (4, 1), (4, 2)])),
-        (n_schedule, dict(day=3, start=17 * 60 + 15, duration=103 * 60)),
-        (c_flags, dict(mode="trees", n=0, gap=4, length=40, sides=2)),
-        (c_digits, dict(digits=[2, 3, 6, 8])),
+        # C · 5 điểm — biến thể từ Chuyên đề 12 (Một số bài toán nâng cao)
+        (k_race, dict(
+            names=["Na", "Bo", "Tí", "Su"], seed=101,
+            clues=[
+                ("Na về đích thứ hai hoặc thứ ba.", "Na finishes 2nd or 3rd.", lambda r: r["Na"] in (2, 3)),
+                ("Bo không về nhất và cũng không về cuối.", "Bo is neither first nor last.", lambda r: r["Bo"] not in (1, 4)),
+                ("Tí về đích ngay sau Na.", "Ti finishes right after Na.", lambda r: r["Tí"] == r["Na"] + 1),
+                ("Su về đích trước Bo.", "Su finishes before Bo.", lambda r: r["Su"] < r["Bo"]),
+            ],
+            expl=[
+                "Tí về ngay sau Na. Nếu Na về thứ hai thì Tí về thứ ba; khi đó Bo (không nhất, không cuối) không còn chỗ — vô lí.",
+                "Vậy Na về thứ ba, Tí về thứ tư. Bo không về nhất nên Bo về thứ hai, Su về nhất (đúng với “Su về trước Bo”).",
+                "Thứ tự từ nhất đến cuối: Su, Bo, Na, Tí.",
+            ],
+        )),
+        (k_descent, dict(height=1440, drop=80, every=10)),
+        (k_candy, dict(nam=[14, 9, 6], viet_known=[7, 8], more=3)),
+        (k_lcs, dict(top="TOANHOC", bottom="HOCTOAN")),
+        (k_fold_cut, dict(folds=["H", "H", "V"], cut="V", at=0.4)),
+        (k_row_puzzle, dict(
+            items=["tam giác", "tròn", "vuông", "ngôi sao"], colors=["đỏ", "xanh", "vàng", "tím"], ask="ngôi sao", extra=["Trắng"],
+            intro_vi="Bốn hình tam giác, tròn, vuông và ngôi sao xếp thành một hàng ngang; mỗi hình tô một màu khác nhau: đỏ, xanh, vàng, tím.",
+            intro_en="A triangle, a circle, a square and a star lie in a row, coloured red, blue, yellow and purple (all different).",
+            clues=[
+                ("Hình tròn ở đầu hàng bên trái.", "The circle is at the left end.", lambda s: s.pos["tròn"] == 0),
+                ("Hình màu xanh ở ngay bên phải hình tròn.", "The blue shape is just right of the circle.",
+                 lambda s: s.pos[s.who["xanh"]] == s.pos["tròn"] + 1),
+                ("Hình ngôi sao ở ngay bên phải hình màu xanh.", "The star is just right of the blue shape.",
+                 lambda s: s.pos["ngôi sao"] == s.pos[s.who["xanh"]] + 1),
+                ("Hình vuông màu vàng.", "The square is yellow.", lambda s: s.col["vuông"] == "vàng"),
+                ("Hình tròn không có màu tím.", "The circle is not purple.", lambda s: s.col["tròn"] != "tím"),
+            ],
+            ask_vi="Hỏi hình ngôi sao màu gì?", ask_en="What colour is the star?",
+            expl=[
+                "Hình tròn đứng đầu, hình màu xanh đứng thứ hai, ngôi sao đứng thứ ba. Vị trí thứ hai và thứ tư là tam giác và vuông.",
+                "Hình vuông màu vàng nên không thể là hình xanh ở vị trí thứ hai: vuông đứng thứ tư, tam giác đứng thứ hai và màu xanh.",
+                "Còn màu đỏ và tím cho hình tròn và ngôi sao. Hình tròn không tím nên hình tròn đỏ, ngôi sao màu tím.",
+            ],
+        )),
+        (k_last_round, dict(names=["Lan", "Quân", "Vy", "Đức", "Hải"], points=[5, 2, 7, 4, 6], final=12, seed=107)),
+        (k_squares_rect, dict(mode="small", perimeter=12)),
     ],
 ])
 
@@ -2557,6 +3667,8 @@ def build():
         rng.shuffle(targets)
         out_dir = IMG_ROOT / f"e{e}"
         out_dir.mkdir(parents=True, exist_ok=True)
+        for stale in out_dir.glob("q*.svg"):
+            stale.unlink()
         ids = []
         topics = {}
         for i, (fn, params) in enumerate(plan, start=1):
@@ -2575,7 +3687,9 @@ def build():
             image_url = None
             if q["svg"]:
                 (out_dir / f"q{i:02d}.svg").write_text(q["svg"], encoding="utf-8")
-                image_url = f"/question-images/ai/e{e}/q{i:02d}.svg"
+                # Content hash busts the 30-day immutable cache when a figure changes.
+                digest = hashlib.sha256(q["svg"].encode("utf-8")).hexdigest()[:10]
+                image_url = f"/question-images/ai/e{e}/q{i:02d}.svg?v={digest}"
             letter = LETTERS[q["answer"]]
             letter_stats.setdefault(e, {}).setdefault(letter, 0)
             letter_stats[e][letter] += 1
@@ -2597,7 +3711,11 @@ def build():
                 "explanation": q["expl"],
                 "status": "published",
                 "answer_verified": True,
-                "answer_source": f"AI generate: đáp án tính bằng code ({fn.__name__}), đã kiểm tra lại bằng lời giải độc lập",
+                "answer_source": (
+                    f"AI generate: biến thể từ Chuyên đề 12 – Các chuyên đề chọn lọc Cấp độ 1; đáp án tính bằng code ({fn.__name__})"
+                    if fn.__name__.startswith("k_") or (e >= 6 and i > 16)
+                    else f"AI generate: đáp án tính bằng code ({fn.__name__}), đã kiểm tra lại bằng lời giải độc lập"
+                ),
                 "origin": "ai",
                 "options": [
                     {"key": LETTERS[k], "text": opts[k], "image_url": None, "sort_order": k + 1}

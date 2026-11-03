@@ -33,7 +33,8 @@ let cache: Promise<ExamLibraryIndex> | undefined;
 /** Tải một lần và lưu cache chỉ mục văn bản/OCR của toàn bộ tài liệu. */
 export function loadExamLibrary(): Promise<ExamLibraryIndex> {
   if (!cache) {
-    cache = fetch('/exams/index.json').then(async (response) => {
+    // no-cache: revalidate with the server (cheap 304) so newly added documents appear immediately.
+    cache = fetch('/exams/index.json', { cache: 'no-cache' }).then(async (response) => {
       if (!response.ok) throw new Error(`Không tải được thư viện đề (${response.status})`);
       return (await response.json()) as ExamLibraryIndex;
     });
