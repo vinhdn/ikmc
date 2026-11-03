@@ -9,7 +9,7 @@
   "kind": "practice",
   "source_pdf_url": "",
   "page_count": 1,
-  "question_count": 120,
+  "question_count": 240,
   "review_status": "reviewed"
  },
  "templates": [
@@ -176,6 +176,171 @@
     "ai-e5-q22",
     "ai-e5-q23",
     "ai-e5-q24"
+   ]
+  },
+  {
+   "id": "tpl-ai-06",
+   "slug": "de-ai-6",
+   "title": "Đề AI số 6",
+   "position": 106,
+   "tag": "ai_generated",
+   "question_ids": [
+    "ai-e6-q01",
+    "ai-e6-q02",
+    "ai-e6-q03",
+    "ai-e6-q04",
+    "ai-e6-q05",
+    "ai-e6-q06",
+    "ai-e6-q07",
+    "ai-e6-q08",
+    "ai-e6-q09",
+    "ai-e6-q10",
+    "ai-e6-q11",
+    "ai-e6-q12",
+    "ai-e6-q13",
+    "ai-e6-q14",
+    "ai-e6-q15",
+    "ai-e6-q16",
+    "ai-e6-q17",
+    "ai-e6-q18",
+    "ai-e6-q19",
+    "ai-e6-q20",
+    "ai-e6-q21",
+    "ai-e6-q22",
+    "ai-e6-q23",
+    "ai-e6-q24"
+   ]
+  },
+  {
+   "id": "tpl-ai-07",
+   "slug": "de-ai-7",
+   "title": "Đề AI số 7",
+   "position": 107,
+   "tag": "ai_generated",
+   "question_ids": [
+    "ai-e7-q01",
+    "ai-e7-q02",
+    "ai-e7-q03",
+    "ai-e7-q04",
+    "ai-e7-q05",
+    "ai-e7-q06",
+    "ai-e7-q07",
+    "ai-e7-q08",
+    "ai-e7-q09",
+    "ai-e7-q10",
+    "ai-e7-q11",
+    "ai-e7-q12",
+    "ai-e7-q13",
+    "ai-e7-q14",
+    "ai-e7-q15",
+    "ai-e7-q16",
+    "ai-e7-q17",
+    "ai-e7-q18",
+    "ai-e7-q19",
+    "ai-e7-q20",
+    "ai-e7-q21",
+    "ai-e7-q22",
+    "ai-e7-q23",
+    "ai-e7-q24"
+   ]
+  },
+  {
+   "id": "tpl-ai-08",
+   "slug": "de-ai-8",
+   "title": "Đề AI số 8",
+   "position": 108,
+   "tag": "ai_generated",
+   "question_ids": [
+    "ai-e8-q01",
+    "ai-e8-q02",
+    "ai-e8-q03",
+    "ai-e8-q04",
+    "ai-e8-q05",
+    "ai-e8-q06",
+    "ai-e8-q07",
+    "ai-e8-q08",
+    "ai-e8-q09",
+    "ai-e8-q10",
+    "ai-e8-q11",
+    "ai-e8-q12",
+    "ai-e8-q13",
+    "ai-e8-q14",
+    "ai-e8-q15",
+    "ai-e8-q16",
+    "ai-e8-q17",
+    "ai-e8-q18",
+    "ai-e8-q19",
+    "ai-e8-q20",
+    "ai-e8-q21",
+    "ai-e8-q22",
+    "ai-e8-q23",
+    "ai-e8-q24"
+   ]
+  },
+  {
+   "id": "tpl-ai-09",
+   "slug": "de-ai-9",
+   "title": "Đề AI số 9",
+   "position": 109,
+   "tag": "ai_generated",
+   "question_ids": [
+    "ai-e9-q01",
+    "ai-e9-q02",
+    "ai-e9-q03",
+    "ai-e9-q04",
+    "ai-e9-q05",
+    "ai-e9-q06",
+    "ai-e9-q07",
+    "ai-e9-q08",
+    "ai-e9-q09",
+    "ai-e9-q10",
+    "ai-e9-q11",
+    "ai-e9-q12",
+    "ai-e9-q13",
+    "ai-e9-q14",
+    "ai-e9-q15",
+    "ai-e9-q16",
+    "ai-e9-q17",
+    "ai-e9-q18",
+    "ai-e9-q19",
+    "ai-e9-q20",
+    "ai-e9-q21",
+    "ai-e9-q22",
+    "ai-e9-q23",
+    "ai-e9-q24"
+   ]
+  },
+  {
+   "id": "tpl-ai-10",
+   "slug": "de-ai-10",
+   "title": "Đề AI số 10",
+   "position": 110,
+   "tag": "ai_generated",
+   "question_ids": [
+    "ai-e10-q01",
+    "ai-e10-q02",
+    "ai-e10-q03",
+    "ai-e10-q04",
+    "ai-e10-q05",
+    "ai-e10-q06",
+    "ai-e10-q07",
+    "ai-e10-q08",
+    "ai-e10-q09",
+    "ai-e10-q10",
+    "ai-e10-q11",
+    "ai-e10-q12",
+    "ai-e10-q13",
+    "ai-e10-q14",
+    "ai-e10-q15",
+    "ai-e10-q16",
+    "ai-e10-q17",
+    "ai-e10-q18",
+    "ai-e10-q19",
+    "ai-e10-q20",
+    "ai-e10-q21",
+    "ai-e10-q22",
+    "ai-e10-q23",
+    "ai-e10-q24"
    ]
   }
  ],
@@ -6933,6 +7098,6719 @@
     {
      "key": "E",
      "text": "36",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q01",
+   "canonical_hash": "ai-e6-q01",
+   "source_id": "src-ai-v1",
+   "source_question_number": 121,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "arithmetic",
+   "stem": "How many dots are there on all 5 dominoes in the picture?",
+   "stem_vi": "Tất cả 5 quân domino trong hình có bao nhiêu chấm?",
+   "image_url": "/question-images/ai/e6/q01.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Đếm hai nửa của từng quân domino: 2 + 5 = 7; 4 + 1 = 5; 3 + 6 = 9; 0 + 3 = 3; 1 + 2 = 3.",
+    "Cộng các quân lại: 7 + 5 + 9 + 3 + 3 = 27 chấm.",
+    "Có thể ghép các tổng thành cặp tròn chục để kiểm tra lại."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_domino_total), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "17",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "25",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "26",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "27",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q02",
+   "canonical_hash": "ai-e6-q02",
+   "source_id": "src-ai-v1",
+   "source_question_number": 122,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "measurement",
+   "stem": "What is the total value of the 5 coins in the picture?",
+   "stem_vi": "5 đồng xu trong hình có tổng giá trị bao nhiêu?",
+   "image_url": "/question-images/ai/e6/q02.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Đọc giá trị từng đồng xu: 1 nghìn, 2 nghìn, 2 nghìn, 5 nghìn, 10 nghìn.",
+    "Cộng lại: 1 + 2 + 2 + 5 + 10 = 20 nghìn đồng."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_coin_total), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "10 nghìn đồng",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "18 nghìn đồng",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "19 nghìn đồng",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "20 nghìn đồng",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "21 nghìn đồng",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q03",
+   "canonical_hash": "ai-e6-q03",
+   "source_id": "src-ai-v1",
+   "source_question_number": 123,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "logic",
+   "stem": "The number sequence follows a repeating rule. Which number replaces the question mark?",
+   "stem_vi": "Dãy số trong hình tuân theo một quy luật lặp lại. Số nào thay cho dấu hỏi?",
+   "image_url": "/question-images/ai/e6/q03.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Các bước tăng lặp lại theo thứ tự +2, +3.",
+    "Đi lần lượt: 2 → 4 → 7 → 9 → 12 → 14 → 17, nên số cần điền là 17."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_number_pattern), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "14",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "15",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "16",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "17",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "18",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q04",
+   "canonical_hash": "ai-e6-q04",
+   "source_id": "src-ai-v1",
+   "source_question_number": 124,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "logic",
+   "stem": "12 children stand in a row. Mai is 5th from the left. What is Mai's position from the right?",
+   "stem_vi": "Có 12 bạn đứng thành một hàng. Mai đứng thứ 5 tính từ trái. Mai đứng thứ mấy tính từ phải?",
+   "image_url": "/question-images/ai/e6/q04.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Có 12 bạn. Mai đứng thứ 5 từ trái nên bên phải Mai có 12 − 5 = 7 bạn.",
+    "Tính từ phải, đếm 7 bạn đó rồi đến Mai: 7 + 1 = thứ 8."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_position_from_right), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q05",
+   "canonical_hash": "ai-e6-q05",
+   "source_id": "src-ai-v1",
+   "source_question_number": 125,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "measurement",
+   "stem": "Tomorrow will be Tuesday. What day was it yesterday?",
+   "stem_vi": "Ngày mai là Thứ Ba. Hỏi hôm qua là thứ mấy?",
+   "image_url": null,
+   "correct_option": "E",
+   "explanation": [
+    "Ngày mai là Thứ Ba nên hôm nay là Thứ Hai.",
+    "Hôm qua là ngày trước hôm nay: Chủ Nhật."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_day), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thứ Bảy",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Thứ Hai",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Thứ Ba",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Thứ Sáu",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Chủ Nhật",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q06",
+   "canonical_hash": "ai-e6-q06",
+   "source_id": "src-ai-v1",
+   "source_question_number": 126,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "measurement",
+   "stem": "The clock shows the time. What time will it be 1 hour later?",
+   "stem_vi": "Đồng hồ chỉ giờ như hình. Sau 1 giờ nữa thì đồng hồ chỉ mấy giờ?",
+   "image_url": "/question-images/ai/e6/q06.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Kim ngắn chỉ giờ, kim dài (màu đỏ) chỉ phút: đồng hồ đang chỉ 7 giờ 30 phút.",
+    "Thêm 1 giờ: 7 giờ 30 phút + 1 giờ = 8 giờ 30 phút.",
+    "Mẹo: kim dài chỉ số 6 là 30 phút (rưỡi), chỉ số 12 là giờ đúng."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_clock), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "7 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "8 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "9 giờ",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "9 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "10 giờ",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q07",
+   "canonical_hash": "ai-e6-q07",
+   "source_id": "src-ai-v1",
+   "source_question_number": 127,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "spatial",
+   "stem": "A big square was made of 16 small squares (4 rows of 4). Some squares fell out. How many squares are missing?",
+   "stem_vi": "Một hình vuông lớn được ghép từ 16 ô vuông nhỏ (4 hàng, mỗi hàng 4 ô). Một số ô đã bị rơi mất, để lại các chỗ trống (ô viền nét đứt). Có bao nhiêu ô bị mất?",
+   "image_url": "/question-images/ai/e6/q07.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Hình vuông lớn có 4 hàng, mỗi hàng 4 ô, tất cả 4 × 4 = 16 ô.",
+    "Đếm số ô còn lại theo từng hàng: 3 + 2 + 3 + 2 = 10 ô.",
+    "Số ô bị mất: 16 − 10 = 6 ô."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_grid_missing), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q08",
+   "canonical_hash": "ai-e6-q08",
+   "source_id": "src-ai-v1",
+   "source_question_number": 128,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "arithmetic",
+   "stem": "Linh has 9 nuts and Nam has 21. How many nuts must Nam give Linh so they have the same number?",
+   "stem_vi": "Linh có 9 hạt dẻ, Nam có 21 hạt dẻ. Nam cần cho Linh bao nhiêu hạt dẻ để hai bạn có số hạt dẻ bằng nhau?",
+   "image_url": null,
+   "correct_option": "A",
+   "explanation": [
+    "Hai bạn có tất cả 9 + 21 = 30 hạt dẻ.",
+    "Chia đều thì mỗi bạn có 30 : 2 = 15 hạt dẻ.",
+    "Nam có 21, cần đưa cho Linh: 21 − 15 = 6 hạt dẻ.",
+    "Chú ý: không phải 21 − 9 = 12, vì khi Nam đưa đi thì Nam cũng bị bớt."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_equalize), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "15",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q09",
+   "canonical_hash": "ai-e6-q09",
+   "source_id": "src-ai-v1",
+   "source_question_number": 129,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "In the 4-by-5 maze, move from S to Đ one side-sharing square per step without entering a grey square. What is the fewest number of steps?",
+   "stem_vi": "Đi trong mê cung 4 hàng, 5 cột từ ô S đến ô Đ, mỗi bước sang một ô chung cạnh và không đi vào ô xám. Ít nhất cần bao nhiêu bước?",
+   "image_url": "/question-images/ai/e6/q09.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Từ ô S, đánh số 1 cho các ô đi được trong một bước, rồi tiếp tục đánh số 2, 3...; không đi vào ô xám.",
+    "Một đường ngắn nhất đi qua các ô: (1,1) → (2,1) → (2,2) → (3,2) → (4,2) → (4,3) → (4,4) → (4,5).",
+    "Đường này có 8 ô nên có 8 − 1 = 7 bước; cách đánh số theo lớp cho thấy không có đường ngắn hơn."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_maze_shortest), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q10",
+   "canonical_hash": "ai-e6-q10",
+   "source_id": "src-ai-v1",
+   "source_question_number": 130,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "A 4-by-4 square-grid paper is folded vertically in half. One red hole is punched. How many holes appear after unfolding?",
+   "stem_vi": "Một tờ giấy 4 × 4 ô được gấp đôi theo đường dọc. Bé đục một lỗ đỏ như hình. Mở giấy ra có bao nhiêu lỗ?",
+   "image_url": "/question-images/ai/e6/q10.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Mỗi lần mở một nếp gấp, mọi lỗ được phản chiếu sang nửa giấy đối diện. Có 1 nếp gấp.",
+    "Số lỗ sau từng lần mở: 1 → 2; cuối cùng có 2 lỗ.",
+    "Các lỗ nằm đối xứng qua những đường gấp nét đứt."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_fold_punches), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q11",
+   "canonical_hash": "ai-e6-q11",
+   "source_id": "src-ai-v1",
+   "source_question_number": 131,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "The solid is built from equal cubes. How many cubes are there altogether?",
+   "stem_vi": "Hình được ghép từ các khối lập phương bằng nhau. Có tất cả bao nhiêu khối?",
+   "image_url": "/question-images/ai/e6/q11.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Đếm theo tầng từ dưới lên: tầng 1 có 6 khối, tầng 2 có 3 khối, tầng 3 có 1 khối.",
+    "Cộng các tầng: 6 + 3 + 1 = 10 khối lập phương.",
+    "Đếm theo cột cũng cho cùng kết quả: 1 + 2 + 1 + 2 + 3 + 1 = 10."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_cube_layers), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q12",
+   "canonical_hash": "ai-e6-q12",
+   "source_id": "src-ai-v1",
+   "source_question_number": 132,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "logic",
+   "stem": "In the 4-by-4 grid, row 1, column 2 is hidden. Fill 1, 2, 3 and 4 so every row and column contains each number once. Which number replaces the question mark?",
+   "stem_vi": "Trong bảng 4 × 4, ô hàng 1, cột 2 bị che. Điền các số 1, 2, 3, 4 sao cho mỗi hàng và mỗi cột có đủ bốn số, không lặp. Số nào thay dấu hỏi?",
+   "image_url": "/question-images/ai/e6/q12.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Mỗi hàng và mỗi cột phải có đủ các số 1, 2, 3, 4 đúng một lần.",
+    "Hàng chứa dấu hỏi đã có 1, 3, 4; số còn thiếu trong bộ 1, 2, 3, 4 là 2.",
+    "Kiểm tra cột chứa dấu hỏi cũng thiếu đúng số 2."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_latin4), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q13",
+   "canonical_hash": "ai-e6-q13",
+   "source_id": "src-ai-v1",
+   "source_question_number": 133,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "measurement",
+   "stem": "An activity starts on Tuesday at 10:30 and lasts 3 hours. When does it finish?",
+   "stem_vi": "Một hoạt động bắt đầu vào Thứ Ba lúc 10 giờ 30 phút và kéo dài 3 giờ. Hoạt động kết thúc khi nào?",
+   "image_url": "/question-images/ai/e6/q13.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Bắt đầu vào Thứ Ba lúc 10 giờ 30 phút. Cộng 3 giờ.",
+    "Tổng thời gian trong ngày là 10 giờ 30 phút + 3 giờ; đi qua 1 lần nửa đêm và còn 1 giờ 30 phút.",
+    "Tiến 1 ngày từ Thứ Ba đến Thứ Tư. Kết thúc vào Thứ Tư, 1 giờ 30 phút."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_schedule), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thứ Tư, 12 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Thứ Tư, 1 giờ",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Thứ Tư, 1 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Thứ Tư, 2 giờ",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Thứ Tư, 2 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q14",
+   "canonical_hash": "ai-e6-q14",
+   "source_id": "src-ai-v1",
+   "source_question_number": 134,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "The shape is made from 6 unit squares. What is its perimeter?",
+   "stem_vi": "Hình được ghép từ 6 ô vuông cạnh 1 đơn vị. Chu vi của hình là bao nhiêu đơn vị?",
+   "image_url": "/question-images/ai/e6/q14.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Nếu 6 ô rời nhau thì có 6 × 4 = 24 cạnh.",
+    "Có 5 cặp ô chung cạnh. Mỗi cạnh chung nằm bên trong làm mất 2 cạnh ngoài.",
+    "Chu vi: 24 − 2 × 5 = 14 đơn vị."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_polyomino_perimeter), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "13",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "14",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "24",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q15",
+   "canonical_hash": "ai-e6-q15",
+   "source_id": "src-ai-v1",
+   "source_question_number": 135,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "measurement",
+   "stem": "Scales 1 and 2 are balanced. How many circles must go on the right pan so that scale 3 balances too?",
+   "stem_vi": "Cân 1 và cân 2 đang thăng bằng. Cần đặt bao nhiêu hình tròn lên đĩa bên phải để cân 3 cũng thăng bằng?",
+   "image_url": "/question-images/ai/e6/q15.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Cân 1: 1 hình vuông nặng bằng 2 hình tròn.",
+    "Cân 2: 1 hình tam giác nặng bằng 4 hình vuông và 1 hình tròn.",
+    "Đổi mỗi hình vuông thành 2 hình tròn: 4 hình vuông = 4 × 2 = 8 hình tròn.",
+    "Vậy 1 hình tam giác nặng bằng 8 + 1 = 9 hình tròn.",
+    "Mẹo: thay dần các hình nặng hơn bằng các hình nhỏ nhất."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (b_balance), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q16",
+   "canonical_hash": "ai-e6-q16",
+   "source_id": "src-ai-v1",
+   "source_question_number": 136,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "measurement",
+   "stem": "August 1 is a Monday. What day of the week is August 17?",
+   "stem_vi": "Ngày 1 tháng 8 là Thứ Hai. Hỏi ngày 17 tháng 8 là thứ mấy?",
+   "image_url": null,
+   "correct_option": "E",
+   "explanation": [
+    "Cứ 7 ngày thì thứ lặp lại. Các ngày 1, 8, 15, 22, 29 tháng 8 đều là Thứ Hai.",
+    "Ngày 15 là Thứ Hai; ngày 17 sau đó 2 ngày.",
+    "Đếm tiếp 2 ngày từ Thứ Hai: ngày 17 là Thứ Tư."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (b_calendar), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thứ Năm",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Thứ Ba",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Thứ Sáu",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Thứ Hai",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Thứ Tư",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q17",
+   "canonical_hash": "ai-e6-q17",
+   "source_id": "src-ai-v1",
+   "source_question_number": 137,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "In the 5-by-6 maze, move from S to Đ one side-sharing square per step without entering a grey square. What is the fewest number of steps?",
+   "stem_vi": "Đi trong mê cung 5 hàng, 6 cột từ ô S đến ô Đ, mỗi bước sang một ô chung cạnh và không đi vào ô xám. Ít nhất cần bao nhiêu bước?",
+   "image_url": "/question-images/ai/e6/q17.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Từ ô S, đánh số 1 cho các ô đi được trong một bước, rồi tiếp tục đánh số 2, 3...; không đi vào ô xám.",
+    "Một đường ngắn nhất đi qua các ô: (1,1) → (2,1) → (3,1) → (4,1) → (5,1) → (5,2) → (5,3) → (5,4) → (5,5) → (5,6).",
+    "Đường này có 10 ô nên có 10 − 1 = 9 bước; cách đánh số theo lớp cho thấy không có đường ngắn hơn."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_maze_shortest), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "13",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q18",
+   "canonical_hash": "ai-e6-q18",
+   "source_id": "src-ai-v1",
+   "source_question_number": 138,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "A 4-by-4 square-grid paper is folded vertically in half, then horizontally in half. One red hole is punched. How many holes appear after unfolding?",
+   "stem_vi": "Một tờ giấy 4 × 4 ô được gấp đôi theo đường dọc rồi gấp đôi theo đường ngang. Bé đục một lỗ đỏ như hình. Mở giấy ra có bao nhiêu lỗ?",
+   "image_url": "/question-images/ai/e6/q18.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Mỗi lần mở một nếp gấp, mọi lỗ được phản chiếu sang nửa giấy đối diện. Có 2 nếp gấp.",
+    "Số lỗ sau từng lần mở: 1 → 2 → 4; cuối cùng có 4 lỗ.",
+    "Các lỗ nằm đối xứng qua những đường gấp nét đứt."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_fold_punches), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q19",
+   "canonical_hash": "ai-e6-q19",
+   "source_id": "src-ai-v1",
+   "source_question_number": 139,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "The solid is built from equal cubes. How many cubes are there altogether?",
+   "stem_vi": "Hình được ghép từ các khối lập phương bằng nhau. Có tất cả bao nhiêu khối?",
+   "image_url": "/question-images/ai/e6/q19.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Đếm theo tầng từ dưới lên: tầng 1 có 9 khối, tầng 2 có 7 khối, tầng 3 có 4 khối, tầng 4 có 1 khối.",
+    "Cộng các tầng: 9 + 7 + 4 + 1 = 21 khối lập phương.",
+    "Đếm theo cột cũng cho cùng kết quả: 2 + 3 + 1 + 4 + 2 + 3 + 1 + 3 + 2 = 21."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_cube_layers), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "17",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "20",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "21",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "22",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q20",
+   "canonical_hash": "ai-e6-q20",
+   "source_id": "src-ai-v1",
+   "source_question_number": 140,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "logic",
+   "stem": "In the 4-by-4 grid, row 2, column 3 is hidden. Fill 1, 2, 3 and 4 so every row and column contains each number once. Which number replaces the question mark?",
+   "stem_vi": "Trong bảng 4 × 4, ô hàng 2, cột 3 bị che. Điền các số 1, 2, 3, 4 sao cho mỗi hàng và mỗi cột có đủ bốn số, không lặp. Số nào thay dấu hỏi?",
+   "image_url": "/question-images/ai/e6/q20.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Mỗi hàng và mỗi cột phải có đủ các số 1, 2, 3, 4 đúng một lần.",
+    "Hàng chứa dấu hỏi đã có 1, 3, 4; số còn thiếu trong bộ 1, 2, 3, 4 là 2.",
+    "Kiểm tra cột chứa dấu hỏi cũng thiếu đúng số 2."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_latin4), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q21",
+   "canonical_hash": "ai-e6-q21",
+   "source_id": "src-ai-v1",
+   "source_question_number": 141,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "The shape is made from 9 unit squares. What is its perimeter?",
+   "stem_vi": "Hình được ghép từ 9 ô vuông cạnh 1 đơn vị. Chu vi của hình là bao nhiêu đơn vị?",
+   "image_url": "/question-images/ai/e6/q21.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Nếu 9 ô rời nhau thì có 9 × 4 = 36 cạnh.",
+    "Có 9 cặp ô chung cạnh. Mỗi cạnh chung nằm bên trong làm mất 2 cạnh ngoài.",
+    "Chu vi: 36 − 2 × 9 = 18 đơn vị."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_polyomino_perimeter), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "18",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "19",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "20",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "21",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "36",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q22",
+   "canonical_hash": "ai-e6-q22",
+   "source_id": "src-ai-v1",
+   "source_question_number": 142,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "measurement",
+   "stem": "An activity starts on Friday at 9:00 and lasts 30 hours. When does it finish?",
+   "stem_vi": "Một hoạt động bắt đầu vào Thứ Sáu lúc 9 giờ và kéo dài 30 giờ. Hoạt động kết thúc khi nào?",
+   "image_url": "/question-images/ai/e6/q22.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Bắt đầu vào Thứ Sáu lúc 9 giờ. Cộng 30 giờ.",
+    "Tổng thời gian trong ngày là 9 giờ + 30 giờ; đi qua 2 lần nửa đêm và còn 3 giờ.",
+    "Tiến 2 ngày từ Thứ Sáu đến Chủ Nhật. Kết thúc vào Chủ Nhật, 3 giờ."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_schedule), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Chủ Nhật, 2 giờ",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Chủ Nhật, 2 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Chủ Nhật, 3 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Chủ Nhật, 4 giờ",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Chủ Nhật, 3 giờ",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q23",
+   "canonical_hash": "ai-e6-q23",
+   "source_id": "src-ai-v1",
+   "source_question_number": 143,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "logic",
+   "stem": "11 flags stand along a straight track, the first at the start and the last at the finish. Neighbouring flags are 4 m apart. How long is the track?",
+   "stem_vi": "Có 11 lá cờ cắm trên một đường chạy thẳng. Lá cờ đầu tiên ở vạch xuất phát, lá cuối cùng ở vạch đích. Hai lá cờ liền nhau cách nhau 4 m. Đường chạy dài bao nhiêu mét?",
+   "image_url": null,
+   "correct_option": "C",
+   "explanation": [
+    "Có 11 lá cờ thì có 11 − 1 = 10 khoảng cách giữa hai lá liền nhau.",
+    "Độ dài đường chạy: 10 × 4 = 40 m.",
+    "Chú ý: số khoảng cách ít hơn số lá cờ 1 (không phải 11 × 4)."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (c_flags), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "36 m",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "38 m",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "40 m",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "44 m",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "48 m",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e6-q24",
+   "canonical_hash": "ai-e6-q24",
+   "source_id": "src-ai-v1",
+   "source_question_number": 144,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "arithmetic",
+   "stem": "A shelter has three times as many dogs as cats, and 16 more dogs than cats. How many animals are there?",
+   "stem_vi": "Một trại cứu hộ có số chó gấp 3 lần số mèo và có nhiều hơn 16 con chó so với mèo. Trại có tất cả bao nhiêu con?",
+   "image_url": null,
+   "correct_option": "B",
+   "explanation": [
+    "Nếu mèo là 1 phần thì chó là 3 phần; chó nhiều hơn 3 − 1 = 2 phần.",
+    "2 phần bằng 16 con, nên 1 phần là 16 : 2 = 8 con.",
+    "Mèo: 8 con, chó: 24 con. Tất cả: 8 + 24 = 32 con."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (c_ratio_diff), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "24",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "32",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "33",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "34",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "48",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q01",
+   "canonical_hash": "ai-e7-q01",
+   "source_id": "src-ai-v1",
+   "source_question_number": 145,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "arithmetic",
+   "stem": "How many dots are there on all 4 dominoes in the picture?",
+   "stem_vi": "Tất cả 4 quân domino trong hình có bao nhiêu chấm?",
+   "image_url": "/question-images/ai/e7/q01.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Đếm hai nửa của từng quân domino: 6 + 1 = 7; 2 + 2 = 4; 5 + 3 = 8; 4 + 0 = 4.",
+    "Cộng các quân lại: 7 + 4 + 8 + 4 = 23 chấm.",
+    "Có thể ghép các tổng thành cặp tròn chục để kiểm tra lại."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_domino_total), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "17",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "23",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "24",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "25",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q02",
+   "canonical_hash": "ai-e7-q02",
+   "source_id": "src-ai-v1",
+   "source_question_number": 146,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "measurement",
+   "stem": "What is the total value of the 6 coins in the picture?",
+   "stem_vi": "6 đồng xu trong hình có tổng giá trị bao nhiêu?",
+   "image_url": "/question-images/ai/e7/q02.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Đọc giá trị từng đồng xu: 1 nghìn, 1 nghìn, 2 nghìn, 5 nghìn, 5 nghìn, 10 nghìn.",
+    "Cộng lại: 1 + 1 + 2 + 5 + 5 + 10 = 24 nghìn đồng."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_coin_total), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "14 nghìn đồng",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "23 nghìn đồng",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "24 nghìn đồng",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "25 nghìn đồng",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "26 nghìn đồng",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q03",
+   "canonical_hash": "ai-e7-q03",
+   "source_id": "src-ai-v1",
+   "source_question_number": 147,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "logic",
+   "stem": "The number sequence follows a repeating rule. Which number replaces the question mark?",
+   "stem_vi": "Dãy số trong hình tuân theo một quy luật lặp lại. Số nào thay cho dấu hỏi?",
+   "image_url": "/question-images/ai/e7/q03.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Các bước tăng lặp lại theo thứ tự +1, +4, +2.",
+    "Đi lần lượt: 5 → 6 → 10 → 12 → 13 → 17 → 19 → 20, nên số cần điền là 20."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_number_pattern), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "17",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "18",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "19",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "20",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "21",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q04",
+   "canonical_hash": "ai-e7-q04",
+   "source_id": "src-ai-v1",
+   "source_question_number": 148,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "logic",
+   "stem": "15 children stand in a row. Bình is 9th from the left. What is Bình's position from the right?",
+   "stem_vi": "Có 15 bạn đứng thành một hàng. Bình đứng thứ 9 tính từ trái. Bình đứng thứ mấy tính từ phải?",
+   "image_url": "/question-images/ai/e7/q04.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Có 15 bạn. Bình đứng thứ 9 từ trái nên bên phải Bình có 15 − 9 = 6 bạn.",
+    "Tính từ phải, đếm 6 bạn đó rồi đến Bình: 6 + 1 = thứ 7."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_position_from_right), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q05",
+   "canonical_hash": "ai-e7-q05",
+   "source_id": "src-ai-v1",
+   "source_question_number": 149,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "measurement",
+   "stem": "This is Aunt's birthday cake. A big candle stands for 10 years and a small one for 1 year. How old is Aunt?",
+   "stem_vi": "Đây là bánh sinh nhật của cô. Mỗi cây nến to là 10 tuổi, mỗi cây nến nhỏ là 1 tuổi. Cô bao nhiêu tuổi?",
+   "image_url": "/question-images/ai/e7/q05.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Có 5 cây nến to (mỗi cây 10 tuổi) → 5 × 10 = 50 tuổi.",
+    "Có 8 cây nến nhỏ (mỗi cây 1 tuổi) → 8 tuổi.",
+    "Cô có 50 + 8 = 58 tuổi.",
+    "Chú ý: đếm riêng nến to và nến nhỏ, đừng đảo hàng chục với hàng đơn vị."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_cake), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "58",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "59",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "60",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "68",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "85",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q06",
+   "canonical_hash": "ai-e7-q06",
+   "source_id": "src-ai-v1",
+   "source_question_number": 150,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "arithmetic",
+   "stem": "Which number is exactly halfway between 16 and 38?",
+   "stem_vi": "Số nào nằm chính giữa hai số 16 và 38 trên tia số?",
+   "image_url": null,
+   "correct_option": "A",
+   "explanation": [
+    "Khoảng cách từ 16 đến 38 là 38 − 16 = 22.",
+    "Số chính giữa cách mỗi đầu một nửa khoảng đó: 22 : 2 = 11.",
+    "Số cần tìm: 16 + 11 = 27 (kiểm tra: 27 + 11 = 38)."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_midpoint), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "27",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "28",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "29",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "30",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "31",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q07",
+   "canonical_hash": "ai-e7-q07",
+   "source_id": "src-ai-v1",
+   "source_question_number": 151,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "spatial",
+   "stem": "How many hearts are in the picture?",
+   "stem_vi": "Trong hình có bao nhiêu hình trái tim?",
+   "image_url": "/question-images/ai/e7/q07.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Đếm hình trái tim theo từng hàng để không bỏ sót: hàng 1 có 4, hàng 2 có 1, hàng 3 có 2.",
+    "Cộng lại: 4 + 1 + 2 = 7.",
+    "Mẹo: hình trái tim dù bị xoay nghiêng hay lộn ngược vẫn là hình trái tim."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_count_shapes), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q08",
+   "canonical_hash": "ai-e7-q08",
+   "source_id": "src-ai-v1",
+   "source_question_number": 152,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "measurement",
+   "stem": "A mother deer and her baby weigh 42 kg together. The mother weighs 29 kg. How much does the baby weigh?",
+   "stem_vi": "Hươu mẹ và hươu con cùng nặng 42 kg. Riêng hươu mẹ nặng 29 kg. Hươu con nặng bao nhiêu ki-lô-gam?",
+   "image_url": null,
+   "correct_option": "D",
+   "explanation": [
+    "Cả hai cùng nặng 42 kg, riêng hươu mẹ nặng 29 kg.",
+    "Hươu con nặng: 42 − 29 = 13 kg.",
+    "Kiểm tra: 29 + 13 = 42 kg."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_weight), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "10 kg",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "11 kg",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "12 kg",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "13 kg",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "71 kg",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q09",
+   "canonical_hash": "ai-e7-q09",
+   "source_id": "src-ai-v1",
+   "source_question_number": 153,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "In the 5-by-5 maze, move from S to Đ one side-sharing square per step without entering a grey square. What is the fewest number of steps?",
+   "stem_vi": "Đi trong mê cung 5 hàng, 5 cột từ ô S đến ô Đ, mỗi bước sang một ô chung cạnh và không đi vào ô xám. Ít nhất cần bao nhiêu bước?",
+   "image_url": "/question-images/ai/e7/q09.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Từ ô S, đánh số 1 cho các ô đi được trong một bước, rồi tiếp tục đánh số 2, 3...; không đi vào ô xám.",
+    "Một đường ngắn nhất đi qua các ô: (1,1) → (2,1) → (3,1) → (4,1) → (5,1) → (5,2) → (5,3) → (5,4) → (5,5).",
+    "Đường này có 9 ô nên có 9 − 1 = 8 bước; cách đánh số theo lớp cho thấy không có đường ngắn hơn."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_maze_shortest), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q10",
+   "canonical_hash": "ai-e7-q10",
+   "source_id": "src-ai-v1",
+   "source_question_number": 154,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "A 8-by-4 square-grid paper is folded horizontally in half. One red hole is punched. How many holes appear after unfolding?",
+   "stem_vi": "Một tờ giấy 8 × 4 ô được gấp đôi theo đường ngang. Bé đục một lỗ đỏ như hình. Mở giấy ra có bao nhiêu lỗ?",
+   "image_url": "/question-images/ai/e7/q10.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Mỗi lần mở một nếp gấp, mọi lỗ được phản chiếu sang nửa giấy đối diện. Có 1 nếp gấp.",
+    "Số lỗ sau từng lần mở: 1 → 2; cuối cùng có 2 lỗ.",
+    "Các lỗ nằm đối xứng qua những đường gấp nét đứt."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_fold_punches), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q11",
+   "canonical_hash": "ai-e7-q11",
+   "source_id": "src-ai-v1",
+   "source_question_number": 155,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "The solid is built from equal cubes. How many cubes are there altogether?",
+   "stem_vi": "Hình được ghép từ các khối lập phương bằng nhau. Có tất cả bao nhiêu khối?",
+   "image_url": "/question-images/ai/e7/q11.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Đếm theo tầng từ dưới lên: tầng 1 có 6 khối, tầng 2 có 4 khối, tầng 3 có 1 khối.",
+    "Cộng các tầng: 6 + 4 + 1 = 11 khối lập phương.",
+    "Đếm theo cột cũng cho cùng kết quả: 3 + 1 + 2 + 1 + 2 + 2 = 11."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_cube_layers), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q12",
+   "canonical_hash": "ai-e7-q12",
+   "source_id": "src-ai-v1",
+   "source_question_number": 156,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "logic",
+   "stem": "In the 4-by-4 grid, row 3, column 1 is hidden. Fill 1, 2, 3 and 4 so every row and column contains each number once. Which number replaces the question mark?",
+   "stem_vi": "Trong bảng 4 × 4, ô hàng 3, cột 1 bị che. Điền các số 1, 2, 3, 4 sao cho mỗi hàng và mỗi cột có đủ bốn số, không lặp. Số nào thay dấu hỏi?",
+   "image_url": "/question-images/ai/e7/q12.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Mỗi hàng và mỗi cột phải có đủ các số 1, 2, 3, 4 đúng một lần.",
+    "Hàng chứa dấu hỏi đã có 1, 4, 2; số còn thiếu trong bộ 1, 2, 3, 4 là 3.",
+    "Kiểm tra cột chứa dấu hỏi cũng thiếu đúng số 3."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_latin4), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q13",
+   "canonical_hash": "ai-e7-q13",
+   "source_id": "src-ai-v1",
+   "source_question_number": 157,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "measurement",
+   "stem": "An activity starts on Sunday at 11:00 and lasts 2 hours 30 minutes. When does it finish?",
+   "stem_vi": "Một hoạt động bắt đầu vào Chủ Nhật lúc 11 giờ và kéo dài 2 giờ 30 phút. Hoạt động kết thúc khi nào?",
+   "image_url": "/question-images/ai/e7/q13.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Bắt đầu vào Chủ Nhật lúc 11 giờ. Cộng 2 giờ 30 phút.",
+    "Tổng thời gian trong ngày là 11 giờ + 2 giờ 30 phút; đi qua 1 lần nửa đêm và còn 1 giờ 30 phút.",
+    "Tiến 1 ngày từ Chủ Nhật đến Thứ Hai. Kết thúc vào Thứ Hai, 1 giờ 30 phút."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_schedule), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thứ Hai, 12 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Thứ Hai, 1 giờ",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Thứ Hai, 2 giờ",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Thứ Hai, 2 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Thứ Hai, 1 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q14",
+   "canonical_hash": "ai-e7-q14",
+   "source_id": "src-ai-v1",
+   "source_question_number": 158,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "The shape is made from 7 unit squares. What is its perimeter?",
+   "stem_vi": "Hình được ghép từ 7 ô vuông cạnh 1 đơn vị. Chu vi của hình là bao nhiêu đơn vị?",
+   "image_url": "/question-images/ai/e7/q14.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Nếu 7 ô rời nhau thì có 7 × 4 = 28 cạnh.",
+    "Có 7 cặp ô chung cạnh. Mỗi cạnh chung nằm bên trong làm mất 2 cạnh ngoài.",
+    "Chu vi: 28 − 2 × 7 = 14 đơn vị."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_polyomino_perimeter), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "14",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "15",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "16",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "28",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q15",
+   "canonical_hash": "ai-e7-q15",
+   "source_id": "src-ai-v1",
+   "source_question_number": 159,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "logic",
+   "stem": "Each shape stands for a number; equal shapes are equal numbers. Which number replaces the “?”?",
+   "stem_vi": "Mỗi hình tượng trưng cho một số; các hình giống nhau là cùng một số. Số nào thay cho dấu “?”?",
+   "image_url": "/question-images/ai/e7/q15.svg",
+   "correct_option": "D",
+   "explanation": [
+    "4 ngôi sao bằng 12, nên 1 ngôi sao = 12 : 4 = 3.",
+    "3 hình tròn bằng 15, nên 1 hình tròn = 15 : 3 = 5.",
+    "Thay vào dòng cuối: 3 + 5 + 5 = 13."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (b_symbols), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "13",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "14",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q16",
+   "canonical_hash": "ai-e7-q16",
+   "source_id": "src-ai-v1",
+   "source_question_number": 160,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "arithmetic",
+   "stem": "Grandma baked 29 cookies. She wants to share all of them equally among 6 grandchildren. At least how many more must she bake?",
+   "stem_vi": "Bà vừa nướng 29 chiếc bánh quy. Bà muốn chia hết số bánh cho 6 đứa cháu, mỗi cháu được số bánh như nhau. Bà cần nướng thêm ít nhất bao nhiêu chiếc?",
+   "image_url": null,
+   "correct_option": "A",
+   "explanation": [
+    "Muốn chia đều cho 6 bạn thì số bánh phải chia hết cho 6.",
+    "Các số chia hết cho 6 gần 29: ... 24, 30, ... Số nhỏ nhất không ít hơn 29 là 30.",
+    "Cần nướng thêm: 30 − 29 = 1 chiếc (mỗi bạn được 5 chiếc)."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (b_cookies), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q17",
+   "canonical_hash": "ai-e7-q17",
+   "source_id": "src-ai-v1",
+   "source_question_number": 161,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "In the 6-by-5 maze, move from S to Đ one side-sharing square per step without entering a grey square. What is the fewest number of steps?",
+   "stem_vi": "Đi trong mê cung 6 hàng, 5 cột từ ô S đến ô Đ, mỗi bước sang một ô chung cạnh và không đi vào ô xám. Ít nhất cần bao nhiêu bước?",
+   "image_url": "/question-images/ai/e7/q17.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Từ ô S, đánh số 1 cho các ô đi được trong một bước, rồi tiếp tục đánh số 2, 3...; không đi vào ô xám.",
+    "Một đường ngắn nhất đi qua các ô: (1,1) → (2,1) → (2,2) → (3,2) → (3,3) → (4,3) → (5,3) → (6,3) → (6,4) → (6,5).",
+    "Đường này có 10 ô nên có 10 − 1 = 9 bước; cách đánh số theo lớp cho thấy không có đường ngắn hơn."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_maze_shortest), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q18",
+   "canonical_hash": "ai-e7-q18",
+   "source_id": "src-ai-v1",
+   "source_question_number": 162,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "A 8-by-4 square-grid paper is folded horizontally in half, then horizontally in half. One red hole is punched. How many holes appear after unfolding?",
+   "stem_vi": "Một tờ giấy 8 × 4 ô được gấp đôi theo đường ngang rồi gấp đôi theo đường ngang. Bé đục một lỗ đỏ như hình. Mở giấy ra có bao nhiêu lỗ?",
+   "image_url": "/question-images/ai/e7/q18.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Mỗi lần mở một nếp gấp, mọi lỗ được phản chiếu sang nửa giấy đối diện. Có 2 nếp gấp.",
+    "Số lỗ sau từng lần mở: 1 → 2 → 4; cuối cùng có 4 lỗ.",
+    "Các lỗ nằm đối xứng qua những đường gấp nét đứt."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_fold_punches), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q19",
+   "canonical_hash": "ai-e7-q19",
+   "source_id": "src-ai-v1",
+   "source_question_number": 163,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "The solid is built from equal cubes. How many cubes are there altogether?",
+   "stem_vi": "Hình được ghép từ các khối lập phương bằng nhau. Có tất cả bao nhiêu khối?",
+   "image_url": "/question-images/ai/e7/q19.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Đếm theo tầng từ dưới lên: tầng 1 có 9 khối, tầng 2 có 7 khối, tầng 3 có 5 khối, tầng 4 có 3 khối.",
+    "Cộng các tầng: 9 + 7 + 5 + 3 = 24 khối lập phương.",
+    "Đếm theo cột cũng cho cùng kết quả: 4 + 2 + 3 + 2 + 4 + 1 + 3 + 1 + 4 = 24."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_cube_layers), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "21",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "24",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "25",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "26",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "27",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q20",
+   "canonical_hash": "ai-e7-q20",
+   "source_id": "src-ai-v1",
+   "source_question_number": 164,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "logic",
+   "stem": "In the 4-by-4 grid, row 4, column 4 is hidden. Fill 1, 2, 3 and 4 so every row and column contains each number once. Which number replaces the question mark?",
+   "stem_vi": "Trong bảng 4 × 4, ô hàng 4, cột 4 bị che. Điền các số 1, 2, 3, 4 sao cho mỗi hàng và mỗi cột có đủ bốn số, không lặp. Số nào thay dấu hỏi?",
+   "image_url": "/question-images/ai/e7/q20.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Mỗi hàng và mỗi cột phải có đủ các số 1, 2, 3, 4 đúng một lần.",
+    "Hàng chứa dấu hỏi đã có 1, 4, 2; số còn thiếu trong bộ 1, 2, 3, 4 là 3.",
+    "Kiểm tra cột chứa dấu hỏi cũng thiếu đúng số 3."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_latin4), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q21",
+   "canonical_hash": "ai-e7-q21",
+   "source_id": "src-ai-v1",
+   "source_question_number": 165,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "The shape is made from 10 unit squares. What is its perimeter?",
+   "stem_vi": "Hình được ghép từ 10 ô vuông cạnh 1 đơn vị. Chu vi của hình là bao nhiêu đơn vị?",
+   "image_url": "/question-images/ai/e7/q21.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Nếu 10 ô rời nhau thì có 10 × 4 = 40 cạnh.",
+    "Có 10 cặp ô chung cạnh. Mỗi cạnh chung nằm bên trong làm mất 2 cạnh ngoài.",
+    "Chu vi: 40 − 2 × 10 = 20 đơn vị."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_polyomino_perimeter), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "18",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "19",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "20",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "22",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "40",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q22",
+   "canonical_hash": "ai-e7-q22",
+   "source_id": "src-ai-v1",
+   "source_question_number": 166,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "measurement",
+   "stem": "An activity starts on Wednesday at 6:30 and lasts 55 hours. When does it finish?",
+   "stem_vi": "Một hoạt động bắt đầu vào Thứ Tư lúc 6 giờ 30 phút và kéo dài 55 giờ. Hoạt động kết thúc khi nào?",
+   "image_url": "/question-images/ai/e7/q22.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Bắt đầu vào Thứ Tư lúc 6 giờ 30 phút. Cộng 55 giờ.",
+    "Tổng thời gian trong ngày là 6 giờ 30 phút + 55 giờ; đi qua 3 lần nửa đêm và còn 1 giờ 30 phút.",
+    "Tiến 3 ngày từ Thứ Tư đến Thứ Bảy. Kết thúc vào Thứ Bảy, 1 giờ 30 phút."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_schedule), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thứ Bảy, 12 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Thứ Bảy, 1 giờ",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Thứ Bảy, 2 giờ",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Thứ Bảy, 2 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Thứ Bảy, 1 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q23",
+   "canonical_hash": "ai-e7-q23",
+   "source_id": "src-ai-v1",
+   "source_question_number": 167,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "arithmetic",
+   "stem": "There are 14 chickens and dogs in a yard, with 38 legs altogether. How many dogs are there?",
+   "stem_vi": "Trong sân có 14 con gà và chó, tổng cộng 38 chân. Có bao nhiêu con chó?",
+   "image_url": null,
+   "correct_option": "A",
+   "explanation": [
+    "Giả sử cả 14 con đều là loại có 2 chân: khi đó có 2 × 14 = 28 chân.",
+    "Thực tế có 38 chân, thừa ra 38 − 28 = 10.",
+    "Mỗi con loại 4 chân làm thừa thêm 2, nên có 10 : 2 = 5 con loại 4 chân.",
+    "Đáp số: 5."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (c_two_kinds), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "24",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e7-q24",
+   "canonical_hash": "ai-e7-q24",
+   "source_id": "src-ai-v1",
+   "source_question_number": 168,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "measurement",
+   "stem": "A snail climbs a 17 m wall: up 5 m each day, down 2 m each night. Starting at the bottom on the morning of day 1, on which day does it reach the top?",
+   "stem_vi": "Một con ốc sên bò lên một bức tường cao 17 m. Ban ngày ốc bò lên được 5 m, ban đêm ốc tụt xuống 2 m. Bắt đầu từ chân tường vào sáng ngày thứ nhất, ốc lên tới đỉnh tường vào ngày thứ mấy?",
+   "image_url": null,
+   "correct_option": "E",
+   "explanation": [
+    "Mỗi ngày ốc lên 5 m, mỗi đêm tụt 2 m. Nhưng ngày cuối cùng chạm đỉnh là xong, không tụt nữa.",
+    "Theo dõi từng ngày: ngày 1: lên 5 m, đêm tụt còn 3 m; ngày 2: lên 8 m, đêm tụt còn 6 m; ngày 3: lên 11 m, đêm tụt còn 9 m; ngày 4: lên 14 m, đêm tụt còn 12 m; ngày 5: bò lên tới 17 m, chạm đỉnh.",
+    "Ốc lên tới đỉnh vào ngày thứ 5 (không phải 17 : 3 = 6)."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (c_snail), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q01",
+   "canonical_hash": "ai-e8-q01",
+   "source_id": "src-ai-v1",
+   "source_question_number": 169,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "arithmetic",
+   "stem": "How many dots are there on all 6 dominoes in the picture?",
+   "stem_vi": "Tất cả 6 quân domino trong hình có bao nhiêu chấm?",
+   "image_url": "/question-images/ai/e8/q01.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Đếm hai nửa của từng quân domino: 1 + 4 = 5; 3 + 3 = 6; 6 + 2 = 8; 5 + 0 = 5; 2 + 1 = 3; 4 + 2 = 6.",
+    "Cộng các quân lại: 5 + 6 + 8 + 5 + 3 + 6 = 33 chấm.",
+    "Có thể ghép các tổng thành cặp tròn chục để kiểm tra lại."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_domino_total), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "21",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "31",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "32",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "33",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q02",
+   "canonical_hash": "ai-e8-q02",
+   "source_id": "src-ai-v1",
+   "source_question_number": 170,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "measurement",
+   "stem": "What is the total value of the 6 coins in the picture?",
+   "stem_vi": "6 đồng xu trong hình có tổng giá trị bao nhiêu?",
+   "image_url": "/question-images/ai/e8/q02.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Đọc giá trị từng đồng xu: 2 nghìn, 2 nghìn, 5 nghìn, 5 nghìn, 10 nghìn, 10 nghìn.",
+    "Cộng lại: 2 + 2 + 5 + 5 + 10 + 10 = 34 nghìn đồng."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_coin_total), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "24 nghìn đồng",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "32 nghìn đồng",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "33 nghìn đồng",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "34 nghìn đồng",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "36 nghìn đồng",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q03",
+   "canonical_hash": "ai-e8-q03",
+   "source_id": "src-ai-v1",
+   "source_question_number": 171,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "logic",
+   "stem": "The number sequence follows a repeating rule. Which number replaces the question mark?",
+   "stem_vi": "Dãy số trong hình tuân theo một quy luật lặp lại. Số nào thay cho dấu hỏi?",
+   "image_url": "/question-images/ai/e8/q03.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Các bước tăng lặp lại theo thứ tự +5, +2.",
+    "Đi lần lượt: 3 → 8 → 10 → 15 → 17 → 22 → 24 → 29 → 31, nên số cần điền là 31."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_number_pattern), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "29",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "30",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "31",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "32",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "34",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q04",
+   "canonical_hash": "ai-e8-q04",
+   "source_id": "src-ai-v1",
+   "source_question_number": 172,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "logic",
+   "stem": "11 children stand in a row. An is 7th from the left. What is An's position from the right?",
+   "stem_vi": "Có 11 bạn đứng thành một hàng. An đứng thứ 7 tính từ trái. An đứng thứ mấy tính từ phải?",
+   "image_url": "/question-images/ai/e8/q04.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Có 11 bạn. An đứng thứ 7 từ trái nên bên phải An có 11 − 7 = 4 bạn.",
+    "Tính từ phải, đếm 4 bạn đó rồi đến An: 4 + 1 = thứ 5."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_position_from_right), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q05",
+   "canonical_hash": "ai-e8-q05",
+   "source_id": "src-ai-v1",
+   "source_question_number": 173,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "logic",
+   "stem": "Na arranges shapes in a repeating pattern as shown. What is the 26th shape?",
+   "stem_vi": "Bạn Na xếp các hình theo một quy luật lặp lại như hình vẽ. Hình thứ 26 là hình gì?",
+   "image_url": "/question-images/ai/e8/q05.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Nhóm hình lặp lại gồm 4 hình: hình tam giác, hình tròn, hình tròn, ngôi sao.",
+    "26 = 4 × 6 + 2, nên hình thứ 26 giống hình thứ 2 trong nhóm: hình tròn.",
+    "Mẹo: tìm nhóm lặp lại trước, rồi chia vị trí cần tìm cho số hình trong nhóm."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_pattern), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Hình tam giác",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Hình vuông",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Ngôi sao",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Trái tim",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Hình tròn",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q06",
+   "canonical_hash": "ai-e8-q06",
+   "source_id": "src-ai-v1",
+   "source_question_number": 174,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "measurement",
+   "stem": "The clock shows the time. What time will it be 2 hours later?",
+   "stem_vi": "Đồng hồ chỉ giờ như hình. Sau 2 giờ nữa thì đồng hồ chỉ mấy giờ?",
+   "image_url": "/question-images/ai/e8/q06.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Kim ngắn chỉ giờ, kim dài (màu đỏ) chỉ phút: đồng hồ đang chỉ 2 giờ 30 phút.",
+    "Thêm 2 giờ: 2 giờ 30 phút + 2 giờ = 4 giờ 30 phút.",
+    "Mẹo: kim dài chỉ số 6 là 30 phút (rưỡi), chỉ số 12 là giờ đúng."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_clock), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "2 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "4 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "5 giờ",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "5 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "6 giờ",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q07",
+   "canonical_hash": "ai-e8-q07",
+   "source_id": "src-ai-v1",
+   "source_question_number": 175,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "arithmetic",
+   "stem": "Which ladybird must fly away so that the others have 15 dots altogether?",
+   "stem_vi": "Bọ rùa nào phải bay đi để những chú còn lại có tổng cộng 15 chấm?",
+   "image_url": "/question-images/ai/e8/q07.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Tổng số chấm của cả 5 chú: 1 + 3 + 5 + 6 + 2 = 17.",
+    "Muốn còn lại 15 chấm thì chú bay đi phải có 17 − 15 = 2 chấm.",
+    "Chỉ có bọ rùa E có 2 chấm."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_ladybug_fly), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Bọ rùa A",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Bọ rùa B",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Bọ rùa C",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Bọ rùa D",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Bọ rùa E",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q08",
+   "canonical_hash": "ai-e8-q08",
+   "source_id": "src-ai-v1",
+   "source_question_number": 176,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "measurement",
+   "stem": "Na is 7 years old. Her brother is 4 years older. What is the sum of their ages?",
+   "stem_vi": "Na năm nay 7 tuổi. Anh trai của Na hơn Na 4 tuổi. Tổng số tuổi của hai anh em là bao nhiêu?",
+   "image_url": null,
+   "correct_option": "A",
+   "explanation": [
+    "Na 7 tuổi, anh trai hơn 4 tuổi nên anh 7 + 4 = 11 tuổi.",
+    "Tổng số tuổi hai anh em: 7 + 11 = 18 tuổi.",
+    "Chú ý: 11 là tuổi của anh, chưa phải tổng."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_ages), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "18",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "19",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "20",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "21",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "22",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q09",
+   "canonical_hash": "ai-e8-q09",
+   "source_id": "src-ai-v1",
+   "source_question_number": 177,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "In the 4-by-6 maze, move from S to Đ one side-sharing square per step without entering a grey square. What is the fewest number of steps?",
+   "stem_vi": "Đi trong mê cung 4 hàng, 6 cột từ ô S đến ô Đ, mỗi bước sang một ô chung cạnh và không đi vào ô xám. Ít nhất cần bao nhiêu bước?",
+   "image_url": "/question-images/ai/e8/q09.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Từ ô S, đánh số 1 cho các ô đi được trong một bước, rồi tiếp tục đánh số 2, 3...; không đi vào ô xám.",
+    "Một đường ngắn nhất đi qua các ô: (1,1) → (2,1) → (3,1) → (4,1) → (4,2) → (4,3) → (4,4) → (4,5) → (4,6).",
+    "Đường này có 9 ô nên có 9 − 1 = 8 bước; cách đánh số theo lớp cho thấy không có đường ngắn hơn."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_maze_shortest), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q10",
+   "canonical_hash": "ai-e8-q10",
+   "source_id": "src-ai-v1",
+   "source_question_number": 178,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "A 4-by-8 square-grid paper is folded vertically in half. One red hole is punched. How many holes appear after unfolding?",
+   "stem_vi": "Một tờ giấy 4 × 8 ô được gấp đôi theo đường dọc. Bé đục một lỗ đỏ như hình. Mở giấy ra có bao nhiêu lỗ?",
+   "image_url": "/question-images/ai/e8/q10.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Mỗi lần mở một nếp gấp, mọi lỗ được phản chiếu sang nửa giấy đối diện. Có 1 nếp gấp.",
+    "Số lỗ sau từng lần mở: 1 → 2; cuối cùng có 2 lỗ.",
+    "Các lỗ nằm đối xứng qua những đường gấp nét đứt."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_fold_punches), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q11",
+   "canonical_hash": "ai-e8-q11",
+   "source_id": "src-ai-v1",
+   "source_question_number": 179,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "The solid is built from equal cubes. How many cubes are there altogether?",
+   "stem_vi": "Hình được ghép từ các khối lập phương bằng nhau. Có tất cả bao nhiêu khối?",
+   "image_url": "/question-images/ai/e8/q11.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Đếm theo tầng từ dưới lên: tầng 1 có 8 khối, tầng 2 có 5 khối, tầng 3 có 2 khối.",
+    "Cộng các tầng: 8 + 5 + 2 = 15 khối lập phương.",
+    "Đếm theo cột cũng cho cùng kết quả: 2 + 2 + 1 + 3 + 1 + 3 + 2 + 1 = 15."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_cube_layers), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "13",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "15",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "16",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "17",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q12",
+   "canonical_hash": "ai-e8-q12",
+   "source_id": "src-ai-v1",
+   "source_question_number": 180,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "logic",
+   "stem": "In the 4-by-4 grid, row 1, column 4 is hidden. Fill 1, 2, 3 and 4 so every row and column contains each number once. Which number replaces the question mark?",
+   "stem_vi": "Trong bảng 4 × 4, ô hàng 1, cột 4 bị che. Điền các số 1, 2, 3, 4 sao cho mỗi hàng và mỗi cột có đủ bốn số, không lặp. Số nào thay dấu hỏi?",
+   "image_url": "/question-images/ai/e8/q12.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Mỗi hàng và mỗi cột phải có đủ các số 1, 2, 3, 4 đúng một lần.",
+    "Hàng chứa dấu hỏi đã có 3, 2, 1; số còn thiếu trong bộ 1, 2, 3, 4 là 4.",
+    "Kiểm tra cột chứa dấu hỏi cũng thiếu đúng số 4."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_latin4), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q13",
+   "canonical_hash": "ai-e8-q13",
+   "source_id": "src-ai-v1",
+   "source_question_number": 181,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "measurement",
+   "stem": "An activity starts on Thursday at 8:15 and lasts 5 hours 45 minutes. When does it finish?",
+   "stem_vi": "Một hoạt động bắt đầu vào Thứ Năm lúc 8 giờ 15 phút và kéo dài 5 giờ 45 phút. Hoạt động kết thúc khi nào?",
+   "image_url": "/question-images/ai/e8/q13.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Bắt đầu vào Thứ Năm lúc 8 giờ 15 phút. Cộng 5 giờ 45 phút.",
+    "Tổng thời gian trong ngày là 8 giờ 15 phút + 5 giờ 45 phút; đi qua 1 lần nửa đêm và còn 2 giờ.",
+    "Tiến 1 ngày từ Thứ Năm đến Thứ Sáu. Kết thúc vào Thứ Sáu, 2 giờ."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_schedule), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thứ Sáu, 2 giờ",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Thứ Sáu, 1 giờ",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Thứ Sáu, 1 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Thứ Sáu, 2 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Thứ Sáu, 3 giờ",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q14",
+   "canonical_hash": "ai-e8-q14",
+   "source_id": "src-ai-v1",
+   "source_question_number": 182,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "The shape is made from 8 unit squares. What is its perimeter?",
+   "stem_vi": "Hình được ghép từ 8 ô vuông cạnh 1 đơn vị. Chu vi của hình là bao nhiêu đơn vị?",
+   "image_url": "/question-images/ai/e8/q14.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Nếu 8 ô rời nhau thì có 8 × 4 = 32 cạnh.",
+    "Có 7 cặp ô chung cạnh. Mỗi cạnh chung nằm bên trong làm mất 2 cạnh ngoài.",
+    "Chu vi: 32 − 2 × 7 = 18 đơn vị."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_polyomino_perimeter), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "15",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "16",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "18",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "20",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "32",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q15",
+   "canonical_hash": "ai-e8-q15",
+   "source_id": "src-ai-v1",
+   "source_question_number": 183,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "The table has 36 boxes (6 rows, 6 columns). After painting every box in row 1, row 6 and column B, column E, how many boxes are not painted?",
+   "stem_vi": "Bảng có 36 ô (6 hàng, 6 cột). Sau khi tô màu tất cả các ô ở hàng 1 và hàng 6 cùng với cột B và cột E, có bao nhiêu ô không được tô màu?",
+   "image_url": "/question-images/ai/e8/q15.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Các ô không bị tô phải nằm ở hàng không tô và cột không tô.",
+    "Số hàng không tô: 6 − 2 = 4; số cột không tô: 6 − 2 = 4.",
+    "Số ô không tô: 4 × 4 = 16.",
+    "Chú ý: ô nằm ở chỗ giao nhau của hàng và cột được tô chỉ tính một lần."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (b_paint), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "14",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "15",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "16",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "18",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q16",
+   "canonical_hash": "ai-e8-q16",
+   "source_id": "src-ai-v1",
+   "source_question_number": 184,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "arithmetic",
+   "stem": "How many numbers from 30 to 80 are written using only the digits 3, 5, 7? (Digits may repeat.)",
+   "stem_vi": "Có bao nhiêu số từ 30 đến 80 chỉ được viết bằng các chữ số 3, 5, 7? (Mỗi chữ số có thể dùng nhiều lần.)",
+   "image_url": null,
+   "correct_option": "A",
+   "explanation": [
+    "Liệt kê các số từ 30 đến 80 chỉ dùng chữ số 3, 5, 7: 33, 35, 37, 53, 55, 57, 73, 75, 77.",
+    "Đếm được 9 số.",
+    "Mẹo: liệt kê theo hàng chục (chục 1, chục 2, ...) để không bỏ sót."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (b_digits), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "13",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q17",
+   "canonical_hash": "ai-e8-q17",
+   "source_id": "src-ai-v1",
+   "source_question_number": 185,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "In the 5-by-7 maze, move from S to Đ one side-sharing square per step without entering a grey square. What is the fewest number of steps?",
+   "stem_vi": "Đi trong mê cung 5 hàng, 7 cột từ ô S đến ô Đ, mỗi bước sang một ô chung cạnh và không đi vào ô xám. Ít nhất cần bao nhiêu bước?",
+   "image_url": "/question-images/ai/e8/q17.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Từ ô S, đánh số 1 cho các ô đi được trong một bước, rồi tiếp tục đánh số 2, 3...; không đi vào ô xám.",
+    "Một đường ngắn nhất đi qua các ô: (1,1) → (2,1) → (3,1) → (4,1) → (5,1) → (5,2) → (5,3) → (5,4) → (5,5) → (5,6) → (5,7).",
+    "Đường này có 11 ô nên có 11 − 1 = 10 bước; cách đánh số theo lớp cho thấy không có đường ngắn hơn."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_maze_shortest), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "13",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q18",
+   "canonical_hash": "ai-e8-q18",
+   "source_id": "src-ai-v1",
+   "source_question_number": 186,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "A 4-by-8 square-grid paper is folded vertically in half, then vertically in half. One red hole is punched. How many holes appear after unfolding?",
+   "stem_vi": "Một tờ giấy 4 × 8 ô được gấp đôi theo đường dọc rồi gấp đôi theo đường dọc. Bé đục một lỗ đỏ như hình. Mở giấy ra có bao nhiêu lỗ?",
+   "image_url": "/question-images/ai/e8/q18.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Mỗi lần mở một nếp gấp, mọi lỗ được phản chiếu sang nửa giấy đối diện. Có 2 nếp gấp.",
+    "Số lỗ sau từng lần mở: 1 → 2 → 4; cuối cùng có 4 lỗ.",
+    "Các lỗ nằm đối xứng qua những đường gấp nét đứt."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_fold_punches), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q19",
+   "canonical_hash": "ai-e8-q19",
+   "source_id": "src-ai-v1",
+   "source_question_number": 187,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "The solid is built from equal cubes. How many cubes are there altogether?",
+   "stem_vi": "Hình được ghép từ các khối lập phương bằng nhau. Có tất cả bao nhiêu khối?",
+   "image_url": "/question-images/ai/e8/q19.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Đếm theo tầng từ dưới lên: tầng 1 có 9 khối, tầng 2 có 7 khối, tầng 3 có 5 khối, tầng 4 có 3 khối, tầng 5 có 1 khối.",
+    "Cộng các tầng: 9 + 7 + 5 + 3 + 1 = 25 khối lập phương.",
+    "Đếm theo cột cũng cho cùng kết quả: 1 + 3 + 5 + 4 + 2 + 3 + 2 + 4 + 1 = 25."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_cube_layers), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "20",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "23",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "24",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "25",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q20",
+   "canonical_hash": "ai-e8-q20",
+   "source_id": "src-ai-v1",
+   "source_question_number": 188,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "logic",
+   "stem": "In the 4-by-4 grid, row 2, column 1 is hidden. Fill 1, 2, 3 and 4 so every row and column contains each number once. Which number replaces the question mark?",
+   "stem_vi": "Trong bảng 4 × 4, ô hàng 2, cột 1 bị che. Điền các số 1, 2, 3, 4 sao cho mỗi hàng và mỗi cột có đủ bốn số, không lặp. Số nào thay dấu hỏi?",
+   "image_url": "/question-images/ai/e8/q20.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Mỗi hàng và mỗi cột phải có đủ các số 1, 2, 3, 4 đúng một lần.",
+    "Hàng chứa dấu hỏi đã có 4, 1, 3; số còn thiếu trong bộ 1, 2, 3, 4 là 2.",
+    "Kiểm tra cột chứa dấu hỏi cũng thiếu đúng số 2."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_latin4), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q21",
+   "canonical_hash": "ai-e8-q21",
+   "source_id": "src-ai-v1",
+   "source_question_number": 189,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "The shape is made from 11 unit squares. What is its perimeter?",
+   "stem_vi": "Hình được ghép từ 11 ô vuông cạnh 1 đơn vị. Chu vi của hình là bao nhiêu đơn vị?",
+   "image_url": "/question-images/ai/e8/q21.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Nếu 11 ô rời nhau thì có 11 × 4 = 44 cạnh.",
+    "Có 13 cặp ô chung cạnh. Mỗi cạnh chung nằm bên trong làm mất 2 cạnh ngoài.",
+    "Chu vi: 44 − 2 × 13 = 18 đơn vị."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_polyomino_perimeter), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "15",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "16",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "17",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "18",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "44",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q22",
+   "canonical_hash": "ai-e8-q22",
+   "source_id": "src-ai-v1",
+   "source_question_number": 190,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "measurement",
+   "stem": "An activity starts on Monday at 6:45 and lasts 73 hours. When does it finish?",
+   "stem_vi": "Một hoạt động bắt đầu vào Thứ Hai lúc 6 giờ 45 phút và kéo dài 73 giờ. Hoạt động kết thúc khi nào?",
+   "image_url": "/question-images/ai/e8/q22.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Bắt đầu vào Thứ Hai lúc 6 giờ 45 phút. Cộng 73 giờ.",
+    "Tổng thời gian trong ngày là 6 giờ 45 phút + 73 giờ; đi qua 3 lần nửa đêm và còn 7 giờ 45 phút.",
+    "Tiến 3 ngày từ Thứ Hai đến Thứ Năm. Kết thúc vào Thứ Năm, 7 giờ 45 phút."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_schedule), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thứ Năm, 6 giờ 45 phút",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Thứ Năm, 7 giờ 15 phút",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Thứ Năm, 7 giờ 45 phút",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Thứ Năm, 8 giờ 15 phút",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Thứ Năm, 8 giờ 45 phút",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q23",
+   "canonical_hash": "ai-e8-q23",
+   "source_id": "src-ai-v1",
+   "source_question_number": 191,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "A mouse goes from S to Đ, each step moving one square right or down, never onto a grey rock. How many different routes are there?",
+   "stem_vi": "Chú chuột đi từ ô S đến ô Đ. Mỗi bước chú chỉ được đi sang phải hoặc đi xuống một ô, và không được đi vào ô có đá (màu xám). Có bao nhiêu đường đi khác nhau?",
+   "image_url": "/question-images/ai/e8/q23.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Vì chỉ được đi sang phải hoặc đi xuống, số cách đến một ô = số cách đến ô bên trái + số cách đến ô bên trên.",
+    "Ô có đá ghi 0 cách. Điền dần từ ô S: 1 1 1 1 1 | 1 x 1 2 3 | 1 1 2 x 3 | 1 2 4 4 7 (mỗi hàng cách nhau bởi |, x là ô đá).",
+    "Ô Đ có 7 cách."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (c_grid_paths), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "14",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e8-q24",
+   "canonical_hash": "ai-e8-q24",
+   "source_id": "src-ai-v1",
+   "source_question_number": 192,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "arithmetic",
+   "stem": "Nam writes the numbers 1 to 13 on the board, erases some, and adds the rest to get 35. At most how many numbers are left?",
+   "stem_vi": "Nam viết các số từ 1 đến 13 lên bảng. Nam xóa đi một số số rồi cộng các số còn lại, được tổng bằng 35. Trên bảng còn lại nhiều nhất bao nhiêu số?",
+   "image_url": null,
+   "correct_option": "E",
+   "explanation": [
+    "Muốn còn lại nhiều số nhất thì phải giữ các số nhỏ nhất.",
+    "Nếu giữ 8 số thì tổng nhỏ nhất là 1 + 2 + ... + 8 = 36 > 35, không được.",
+    "Giữ 7 số được: ví dụ 1 + 2 + 3 + 4 + 5 + 7 + 13 = 35.",
+    "Vậy còn lại nhiều nhất 7 số."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (c_erase), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q01",
+   "canonical_hash": "ai-e9-q01",
+   "source_id": "src-ai-v1",
+   "source_question_number": 193,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "arithmetic",
+   "stem": "How many dots are there on all 5 dominoes in the picture?",
+   "stem_vi": "Tất cả 5 quân domino trong hình có bao nhiêu chấm?",
+   "image_url": "/question-images/ai/e9/q01.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Đếm hai nửa của từng quân domino: 0 + 6 = 6; 2 + 4 = 6; 1 + 5 = 6; 3 + 2 = 5; 6 + 3 = 9.",
+    "Cộng các quân lại: 6 + 6 + 6 + 5 + 9 = 32 chấm.",
+    "Có thể ghép các tổng thành cặp tròn chục để kiểm tra lại."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_domino_total), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "32",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "33",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "34",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "35",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "36",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q02",
+   "canonical_hash": "ai-e9-q02",
+   "source_id": "src-ai-v1",
+   "source_question_number": 194,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "measurement",
+   "stem": "What is the total value of the 6 coins in the picture?",
+   "stem_vi": "6 đồng xu trong hình có tổng giá trị bao nhiêu?",
+   "image_url": "/question-images/ai/e9/q02.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Đọc giá trị từng đồng xu: 1 nghìn, 2 nghìn, 5 nghìn, 10 nghìn, 10 nghìn, 10 nghìn.",
+    "Cộng lại: 1 + 2 + 5 + 10 + 10 + 10 = 38 nghìn đồng."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_coin_total), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "28 nghìn đồng",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "36 nghìn đồng",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "37 nghìn đồng",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "38 nghìn đồng",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "39 nghìn đồng",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q03",
+   "canonical_hash": "ai-e9-q03",
+   "source_id": "src-ai-v1",
+   "source_question_number": 195,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "logic",
+   "stem": "The number sequence follows a repeating rule. Which number replaces the question mark?",
+   "stem_vi": "Dãy số trong hình tuân theo một quy luật lặp lại. Số nào thay cho dấu hỏi?",
+   "image_url": "/question-images/ai/e9/q03.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Các bước tăng lặp lại theo thứ tự +3, +1, +2.",
+    "Đi lần lượt: 10 → 13 → 14 → 16 → 19 → 20 → 22 → 25 → 26, nên số cần điền là 26."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_number_pattern), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "22",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "23",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "24",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "25",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "26",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q04",
+   "canonical_hash": "ai-e9-q04",
+   "source_id": "src-ai-v1",
+   "source_question_number": 196,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "logic",
+   "stem": "16 children stand in a row. Hoa is 6th from the left. What is Hoa's position from the right?",
+   "stem_vi": "Có 16 bạn đứng thành một hàng. Hoa đứng thứ 6 tính từ trái. Hoa đứng thứ mấy tính từ phải?",
+   "image_url": "/question-images/ai/e9/q04.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Có 16 bạn. Hoa đứng thứ 6 từ trái nên bên phải Hoa có 16 − 6 = 10 bạn.",
+    "Tính từ phải, đếm 10 bạn đó rồi đến Hoa: 10 + 1 = thứ 11."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_position_from_right), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "13",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "14",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q05",
+   "canonical_hash": "ai-e9-q05",
+   "source_id": "src-ai-v1",
+   "source_question_number": 197,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "spatial",
+   "stem": "Which box has the most stars?",
+   "stem_vi": "Hộp nào có nhiều ngôi sao nhất?",
+   "image_url": "/question-images/ai/e9/q05.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Đếm ngôi sao trong từng hộp: hộp A có 3, hộp B có 5, hộp C có 8, hộp D có 4, hộp E có 6.",
+    "Hộp C có nhiều ngôi sao nhất (8).",
+    "Mẹo: chỉ đếm đúng loại hình được hỏi, bỏ qua các hình khác."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_most_shape), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Hộp A",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Hộp B",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Hộp C",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Hộp D",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Hộp E",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q06",
+   "canonical_hash": "ai-e9-q06",
+   "source_id": "src-ai-v1",
+   "source_question_number": 198,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "measurement",
+   "stem": "Yesterday was Saturday. What day will it be tomorrow?",
+   "stem_vi": "Hôm qua là Thứ Bảy. Hỏi ngày mai là thứ mấy?",
+   "image_url": null,
+   "correct_option": "E",
+   "explanation": [
+    "Hôm qua là Thứ Bảy nên hôm nay là Chủ Nhật.",
+    "Ngày mai là ngày sau hôm nay: Thứ Hai.",
+    "Mẹo: vẽ một hàng các ngày trong tuần rồi đánh dấu hôm qua – hôm nay – ngày mai."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_day), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Chủ Nhật",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Thứ Ba",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Thứ Tư",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Thứ Bảy",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Thứ Hai",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q07",
+   "canonical_hash": "ai-e9-q07",
+   "source_id": "src-ai-v1",
+   "source_question_number": 199,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "measurement",
+   "stem": "Stairs are numbered 0 to 18. The kangaroo (K) is on step 0 and the rabbit (T) on step 18. Each turn the kangaroo goes up 4 steps while the rabbit goes down 2. On which step do they meet?",
+   "stem_vi": "Cầu thang có các bậc được đánh số từ 0 đến 18. Chuột túi (K) đứng ở bậc 0, thỏ (T) đứng ở bậc 18. Mỗi lượt, chuột túi đi lên 4 bậc và cùng lúc thỏ đi xuống 2 bậc. Hai bạn gặp nhau ở bậc nào?",
+   "image_url": "/question-images/ai/e9/q07.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Mỗi lượt hai bạn lại gần nhau thêm 4 + 2 = 6 bậc.",
+    "Theo dõi từng lượt: lượt 1: chuột túi ở bậc 4, thỏ ở bậc 16; lượt 2: chuột túi ở bậc 8, thỏ ở bậc 14; lượt 3: chuột túi ở bậc 12, thỏ ở bậc 12.",
+    "Sau 3 lượt cả hai cùng ở bậc 12."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_stairs), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "16",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q08",
+   "canonical_hash": "ai-e9-q08",
+   "source_id": "src-ai-v1",
+   "source_question_number": 200,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "arithmetic",
+   "stem": "Tú has 14 puzzle pieces and Vy has 32. How many puzzle pieces must Vy give Tú so they have the same number?",
+   "stem_vi": "Tú có 14 mảnh ghép, Vy có 32 mảnh ghép. Vy cần cho Tú bao nhiêu mảnh ghép để hai bạn có số mảnh ghép bằng nhau?",
+   "image_url": null,
+   "correct_option": "C",
+   "explanation": [
+    "Hai bạn có tất cả 14 + 32 = 46 mảnh ghép.",
+    "Chia đều thì mỗi bạn có 46 : 2 = 23 mảnh ghép.",
+    "Vy có 32, cần đưa cho Tú: 32 − 23 = 9 mảnh ghép.",
+    "Chú ý: không phải 32 − 14 = 18, vì khi Vy đưa đi thì Vy cũng bị bớt."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_equalize), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "18",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q09",
+   "canonical_hash": "ai-e9-q09",
+   "source_id": "src-ai-v1",
+   "source_question_number": 201,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "In the 6-by-4 maze, move from S to Đ one side-sharing square per step without entering a grey square. What is the fewest number of steps?",
+   "stem_vi": "Đi trong mê cung 6 hàng, 4 cột từ ô S đến ô Đ, mỗi bước sang một ô chung cạnh và không đi vào ô xám. Ít nhất cần bao nhiêu bước?",
+   "image_url": "/question-images/ai/e9/q09.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Từ ô S, đánh số 1 cho các ô đi được trong một bước, rồi tiếp tục đánh số 2, 3...; không đi vào ô xám.",
+    "Một đường ngắn nhất đi qua các ô: (1,1) → (1,2) → (1,3) → (1,4) → (2,4) → (3,4) → (4,4) → (5,4) → (6,4).",
+    "Đường này có 9 ô nên có 9 − 1 = 8 bước; cách đánh số theo lớp cho thấy không có đường ngắn hơn."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_maze_shortest), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q10",
+   "canonical_hash": "ai-e9-q10",
+   "source_id": "src-ai-v1",
+   "source_question_number": 202,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "A 8-by-8 square-grid paper is folded horizontally in half. One red hole is punched. How many holes appear after unfolding?",
+   "stem_vi": "Một tờ giấy 8 × 8 ô được gấp đôi theo đường ngang. Bé đục một lỗ đỏ như hình. Mở giấy ra có bao nhiêu lỗ?",
+   "image_url": "/question-images/ai/e9/q10.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Mỗi lần mở một nếp gấp, mọi lỗ được phản chiếu sang nửa giấy đối diện. Có 1 nếp gấp.",
+    "Số lỗ sau từng lần mở: 1 → 2; cuối cùng có 2 lỗ.",
+    "Các lỗ nằm đối xứng qua những đường gấp nét đứt."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_fold_punches), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q11",
+   "canonical_hash": "ai-e9-q11",
+   "source_id": "src-ai-v1",
+   "source_question_number": 203,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "The solid is built from equal cubes. How many cubes are there altogether?",
+   "stem_vi": "Hình được ghép từ các khối lập phương bằng nhau. Có tất cả bao nhiêu khối?",
+   "image_url": "/question-images/ai/e9/q11.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Đếm theo tầng từ dưới lên: tầng 1 có 9 khối, tầng 2 có 5 khối, tầng 3 có 2 khối, tầng 4 có 1 khối.",
+    "Cộng các tầng: 9 + 5 + 2 + 1 = 17 khối lập phương.",
+    "Đếm theo cột cũng cho cùng kết quả: 1 + 4 + 2 + 2 + 1 + 3 + 1 + 2 + 1 = 17."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_cube_layers), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "16",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "17",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "18",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "19",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "20",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q12",
+   "canonical_hash": "ai-e9-q12",
+   "source_id": "src-ai-v1",
+   "source_question_number": 204,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "logic",
+   "stem": "In the 4-by-4 grid, row 3, column 3 is hidden. Fill 1, 2, 3 and 4 so every row and column contains each number once. Which number replaces the question mark?",
+   "stem_vi": "Trong bảng 4 × 4, ô hàng 3, cột 3 bị che. Điền các số 1, 2, 3, 4 sao cho mỗi hàng và mỗi cột có đủ bốn số, không lặp. Số nào thay dấu hỏi?",
+   "image_url": "/question-images/ai/e9/q12.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Mỗi hàng và mỗi cột phải có đủ các số 1, 2, 3, 4 đúng một lần.",
+    "Hàng chứa dấu hỏi đã có 4, 1, 3; số còn thiếu trong bộ 1, 2, 3, 4 là 2.",
+    "Kiểm tra cột chứa dấu hỏi cũng thiếu đúng số 2."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_latin4), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q13",
+   "canonical_hash": "ai-e9-q13",
+   "source_id": "src-ai-v1",
+   "source_question_number": 205,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "measurement",
+   "stem": "An activity starts on Saturday at 9:30 and lasts 16 hours. When does it finish?",
+   "stem_vi": "Một hoạt động bắt đầu vào Thứ Bảy lúc 9 giờ 30 phút và kéo dài 16 giờ. Hoạt động kết thúc khi nào?",
+   "image_url": "/question-images/ai/e9/q13.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Bắt đầu vào Thứ Bảy lúc 9 giờ 30 phút. Cộng 16 giờ.",
+    "Tổng thời gian trong ngày là 9 giờ 30 phút + 16 giờ; đi qua 1 lần nửa đêm và còn 1 giờ 30 phút.",
+    "Tiến 1 ngày từ Thứ Bảy đến Chủ Nhật. Kết thúc vào Chủ Nhật, 1 giờ 30 phút."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_schedule), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Chủ Nhật, 12 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Chủ Nhật, 1 giờ",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Chủ Nhật, 2 giờ",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Chủ Nhật, 1 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Chủ Nhật, 2 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q14",
+   "canonical_hash": "ai-e9-q14",
+   "source_id": "src-ai-v1",
+   "source_question_number": 206,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "The shape is made from 9 unit squares. What is its perimeter?",
+   "stem_vi": "Hình được ghép từ 9 ô vuông cạnh 1 đơn vị. Chu vi của hình là bao nhiêu đơn vị?",
+   "image_url": "/question-images/ai/e9/q14.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Nếu 9 ô rời nhau thì có 9 × 4 = 36 cạnh.",
+    "Có 8 cặp ô chung cạnh. Mỗi cạnh chung nằm bên trong làm mất 2 cạnh ngoài.",
+    "Chu vi: 36 − 2 × 8 = 20 đơn vị."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_polyomino_perimeter), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "18",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "20",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "21",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "22",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "36",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q15",
+   "canonical_hash": "ai-e9-q15",
+   "source_id": "src-ai-v1",
+   "source_question_number": 207,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "The picture has 48 squares. Mai has coloured some of them. How many more must she colour so that exactly half are coloured?",
+   "stem_vi": "Hình có 48 ô vuông. Bạn Mai đã tô màu một số ô. Cần tô thêm bao nhiêu ô nữa để đúng một nửa số ô được tô màu?",
+   "image_url": "/question-images/ai/e9/q15.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Hình có 6 × 8 = 48 ô, một nửa là 48 : 2 = 24 ô.",
+    "Đã tô màu 7 ô.",
+    "Cần tô thêm: 24 − 7 = 17 ô."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (b_half_grid), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "13",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "14",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "15",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "16",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "17",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q16",
+   "canonical_hash": "ai-e9-q16",
+   "source_id": "src-ai-v1",
+   "source_question_number": 208,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "measurement",
+   "stem": "It is now 8:30. What time will it be 4 hours 30 minutes later?",
+   "stem_vi": "Bây giờ là 8 giờ 30 phút. Sau 4 giờ 30 phút nữa là mấy giờ?",
+   "image_url": null,
+   "correct_option": "B",
+   "explanation": [
+    "Thêm 4 giờ: 8 giờ 30 phút → 12 giờ 30 phút.",
+    "Thêm tiếp 30 phút: 12 giờ 30 phút → 1 giờ.",
+    "Chú ý: sau 12 giờ đồng hồ quay lại 1 giờ."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (b_time), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "4 giờ",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "1 giờ",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "1 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "2 giờ",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "2 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q17",
+   "canonical_hash": "ai-e9-q17",
+   "source_id": "src-ai-v1",
+   "source_question_number": 209,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "In the 7-by-5 maze, move from S to Đ one side-sharing square per step without entering a grey square. What is the fewest number of steps?",
+   "stem_vi": "Đi trong mê cung 7 hàng, 5 cột từ ô S đến ô Đ, mỗi bước sang một ô chung cạnh và không đi vào ô xám. Ít nhất cần bao nhiêu bước?",
+   "image_url": "/question-images/ai/e9/q17.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Từ ô S, đánh số 1 cho các ô đi được trong một bước, rồi tiếp tục đánh số 2, 3...; không đi vào ô xám.",
+    "Một đường ngắn nhất đi qua các ô: (1,1) → (2,1) → (2,2) → (3,2) → (4,2) → (4,3) → (5,3) → (6,3) → (7,3) → (7,4) → (7,5).",
+    "Đường này có 11 ô nên có 11 − 1 = 10 bước; cách đánh số theo lớp cho thấy không có đường ngắn hơn."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_maze_shortest), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q18",
+   "canonical_hash": "ai-e9-q18",
+   "source_id": "src-ai-v1",
+   "source_question_number": 210,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "A 8-by-8 square-grid paper is folded horizontally in half, then vertically in half. One red hole is punched. How many holes appear after unfolding?",
+   "stem_vi": "Một tờ giấy 8 × 8 ô được gấp đôi theo đường ngang rồi gấp đôi theo đường dọc. Bé đục một lỗ đỏ như hình. Mở giấy ra có bao nhiêu lỗ?",
+   "image_url": "/question-images/ai/e9/q18.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Mỗi lần mở một nếp gấp, mọi lỗ được phản chiếu sang nửa giấy đối diện. Có 2 nếp gấp.",
+    "Số lỗ sau từng lần mở: 1 → 2 → 4; cuối cùng có 4 lỗ.",
+    "Các lỗ nằm đối xứng qua những đường gấp nét đứt."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_fold_punches), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q19",
+   "canonical_hash": "ai-e9-q19",
+   "source_id": "src-ai-v1",
+   "source_question_number": 211,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "The solid is built from equal cubes. How many cubes are there altogether?",
+   "stem_vi": "Hình được ghép từ các khối lập phương bằng nhau. Có tất cả bao nhiêu khối?",
+   "image_url": "/question-images/ai/e9/q19.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Đếm theo tầng từ dưới lên: tầng 1 có 9 khối, tầng 2 có 8 khối, tầng 3 có 6 khối, tầng 4 có 4 khối, tầng 5 có 2 khối.",
+    "Cộng các tầng: 9 + 8 + 6 + 4 + 2 = 29 khối lập phương.",
+    "Đếm theo cột cũng cho cùng kết quả: 5 + 2 + 4 + 3 + 5 + 1 + 2 + 3 + 4 = 29."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_cube_layers), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "24",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "27",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "28",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "29",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q20",
+   "canonical_hash": "ai-e9-q20",
+   "source_id": "src-ai-v1",
+   "source_question_number": 212,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "logic",
+   "stem": "In the 4-by-4 grid, row 4, column 2 is hidden. Fill 1, 2, 3 and 4 so every row and column contains each number once. Which number replaces the question mark?",
+   "stem_vi": "Trong bảng 4 × 4, ô hàng 4, cột 2 bị che. Điền các số 1, 2, 3, 4 sao cho mỗi hàng và mỗi cột có đủ bốn số, không lặp. Số nào thay dấu hỏi?",
+   "image_url": "/question-images/ai/e9/q20.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Mỗi hàng và mỗi cột phải có đủ các số 1, 2, 3, 4 đúng một lần.",
+    "Hàng chứa dấu hỏi đã có 1, 4, 2; số còn thiếu trong bộ 1, 2, 3, 4 là 3.",
+    "Kiểm tra cột chứa dấu hỏi cũng thiếu đúng số 3."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_latin4), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q21",
+   "canonical_hash": "ai-e9-q21",
+   "source_id": "src-ai-v1",
+   "source_question_number": 213,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "The shape is made from 12 unit squares. What is its perimeter?",
+   "stem_vi": "Hình được ghép từ 12 ô vuông cạnh 1 đơn vị. Chu vi của hình là bao nhiêu đơn vị?",
+   "image_url": "/question-images/ai/e9/q21.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Nếu 12 ô rời nhau thì có 12 × 4 = 48 cạnh.",
+    "Có 13 cặp ô chung cạnh. Mỗi cạnh chung nằm bên trong làm mất 2 cạnh ngoài.",
+    "Chu vi: 48 − 2 × 13 = 22 đơn vị."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_polyomino_perimeter), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "20",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "22",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "24",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "25",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "48",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q22",
+   "canonical_hash": "ai-e9-q22",
+   "source_id": "src-ai-v1",
+   "source_question_number": 214,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "measurement",
+   "stem": "An activity starts on Sunday at 2:00 and lasts 82 hours 30 minutes. When does it finish?",
+   "stem_vi": "Một hoạt động bắt đầu vào Chủ Nhật lúc 2 giờ và kéo dài 82 giờ 30 phút. Hoạt động kết thúc khi nào?",
+   "image_url": "/question-images/ai/e9/q22.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Bắt đầu vào Chủ Nhật lúc 2 giờ. Cộng 82 giờ 30 phút.",
+    "Tổng thời gian trong ngày là 2 giờ + 82 giờ 30 phút; đi qua 4 lần nửa đêm và còn 12 giờ 30 phút.",
+    "Tiến 4 ngày từ Chủ Nhật đến Thứ Năm. Kết thúc vào Thứ Năm, 12 giờ 30 phút."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_schedule), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thứ Tư, 11 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Thứ Năm, 12 giờ",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Thứ Năm, 12 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Thứ Năm, 1 giờ",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Thứ Năm, 1 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q23",
+   "canonical_hash": "ai-e9-q23",
+   "source_id": "src-ai-v1",
+   "source_question_number": 215,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "Kien writes each of 2, 3, 5, 8, 9 in a circle so that the row and the column have the same sum. Which number is in the middle circle?",
+   "stem_vi": "Bạn Kiên viết mỗi số 2, 3, 5, 8, 9 vào một hình tròn sao cho tổng ba số ở hàng ngang bằng tổng ba số ở hàng dọc. Số nào được viết ở hình tròn chính giữa?",
+   "image_url": "/question-images/ai/e9/q23.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Hàng ngang và hàng dọc dùng chung số ở giữa, nên 4 số còn lại phải chia thành 2 cặp có tổng bằng nhau.",
+    "Thử từng số ở giữa: giữa là 2: còn 3, 5, 8, 9 → không chia được thành hai cặp bằng nhau; giữa là 3: còn 2, 5, 8, 9 → không chia được thành hai cặp bằng nhau; giữa là 5: còn 2, 3, 8, 9 → chia được; giữa là 8: còn 2, 3, 5, 9 → không chia được thành hai cặp bằng nhau; giữa là 9: còn 2, 3, 5, 8 → không chia được thành hai cặp bằng nhau.",
+    "Chỉ khi số giữa là 5: 2 + 9 = 3 + 8 = 11."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (c_cross), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e9-q24",
+   "canonical_hash": "ai-e9-q24",
+   "source_id": "src-ai-v1",
+   "source_question_number": 216,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "arithmetic",
+   "stem": "Lan and Minh swap sweets. First Lan gives Minh as many sweets as Minh has. Then Minh gives Lan as many as Lan has. In the end Lan has 16 and Minh has 12. How many sweets did Minh have at the start?",
+   "stem_vi": "Lan và Minh trao đổi kẹo. Đầu tiên Lan cho Minh số kẹo bằng số kẹo Minh đang có. Sau đó Minh cho Lan số kẹo bằng số kẹo Lan đang có. Cuối cùng Lan có 16 viên và Minh có 12 viên. Lúc đầu Minh có bao nhiêu viên kẹo?",
+   "image_url": null,
+   "correct_option": "A",
+   "explanation": [
+    "Đi ngược từ cuối lên đầu.",
+    "Lần 2: Minh cho Lan số kẹo bằng số kẹo Lan đang có, tức là Lan được gấp đôi. Trước lần 2: Lan có 16 : 2 = 8, Minh có 12 + 8 = 20.",
+    "Lần 1: Lan cho Minh số kẹo bằng số kẹo Minh đang có, tức là Minh được gấp đôi. Trước lần 1: Minh có 20 : 2 = 10, Lan có 8 + 10 = 18.",
+    "Lúc đầu Lan có 18 viên, Minh có 10 viên. Kiểm tra lại theo chiều xuôi là đúng."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (c_candy), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "16",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "20",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q01",
+   "canonical_hash": "ai-e10-q01",
+   "source_id": "src-ai-v1",
+   "source_question_number": 217,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "arithmetic",
+   "stem": "How many dots are there on all 6 dominoes in the picture?",
+   "stem_vi": "Tất cả 6 quân domino trong hình có bao nhiêu chấm?",
+   "image_url": "/question-images/ai/e10/q01.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Đếm hai nửa của từng quân domino: 5 + 5 = 10; 4 + 3 = 7; 2 + 6 = 8; 1 + 1 = 2; 0 + 4 = 4; 3 + 1 = 4.",
+    "Cộng các quân lại: 10 + 7 + 8 + 2 + 4 + 4 = 35 chấm.",
+    "Có thể ghép các tổng thành cặp tròn chục để kiểm tra lại."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_domino_total), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "35",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "36",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "37",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "38",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "39",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q02",
+   "canonical_hash": "ai-e10-q02",
+   "source_id": "src-ai-v1",
+   "source_question_number": 218,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "measurement",
+   "stem": "What is the total value of the 8 coins in the picture?",
+   "stem_vi": "8 đồng xu trong hình có tổng giá trị bao nhiêu?",
+   "image_url": "/question-images/ai/e10/q02.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Đọc giá trị từng đồng xu: 1 nghìn, 1 nghìn, 2 nghìn, 2 nghìn, 5 nghìn, 10 nghìn, 10 nghìn, 10 nghìn.",
+    "Cộng lại: 1 + 1 + 2 + 2 + 5 + 10 + 10 + 10 = 41 nghìn đồng."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_coin_total), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "31 nghìn đồng",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "38 nghìn đồng",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "39 nghìn đồng",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "40 nghìn đồng",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "41 nghìn đồng",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q03",
+   "canonical_hash": "ai-e10-q03",
+   "source_id": "src-ai-v1",
+   "source_question_number": 219,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "logic",
+   "stem": "The number sequence follows a repeating rule. Which number replaces the question mark?",
+   "stem_vi": "Dãy số trong hình tuân theo một quy luật lặp lại. Số nào thay cho dấu hỏi?",
+   "image_url": "/question-images/ai/e10/q03.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Các bước tăng lặp lại theo thứ tự +2, +4, +3.",
+    "Đi lần lượt: 1 → 3 → 7 → 10 → 12 → 16 → 19 → 21 → 25 → 28, nên số cần điền là 28."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_number_pattern), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "26",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "27",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "28",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "29",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "31",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q04",
+   "canonical_hash": "ai-e10-q04",
+   "source_id": "src-ai-v1",
+   "source_question_number": 220,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "logic",
+   "stem": "18 children stand in a row. Minh is 13th from the left. What is Minh's position from the right?",
+   "stem_vi": "Có 18 bạn đứng thành một hàng. Minh đứng thứ 13 tính từ trái. Minh đứng thứ mấy tính từ phải?",
+   "image_url": "/question-images/ai/e10/q04.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Có 18 bạn. Minh đứng thứ 13 từ trái nên bên phải Minh có 18 − 13 = 5 bạn.",
+    "Tính từ phải, đếm 5 bạn đó rồi đến Minh: 5 + 1 = thứ 6."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_position_from_right), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "6",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "13",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q05",
+   "canonical_hash": "ai-e10-q05",
+   "source_id": "src-ai-v1",
+   "source_question_number": 221,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "spatial",
+   "stem": "A big square was made of 36 small squares (6 rows of 6). Some squares fell out. How many squares are missing?",
+   "stem_vi": "Một hình vuông lớn được ghép từ 36 ô vuông nhỏ (6 hàng, mỗi hàng 6 ô). Một số ô đã bị rơi mất, để lại các chỗ trống (ô viền nét đứt). Có bao nhiêu ô bị mất?",
+   "image_url": "/question-images/ai/e10/q05.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Hình vuông lớn có 6 hàng, mỗi hàng 6 ô, tất cả 6 × 6 = 36 ô.",
+    "Đếm số ô còn lại theo từng hàng: 4 + 5 + 5 + 5 + 5 + 4 = 28 ô.",
+    "Số ô bị mất: 36 − 28 = 8 ô."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_grid_missing), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "28",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q06",
+   "canonical_hash": "ai-e10-q06",
+   "source_id": "src-ai-v1",
+   "source_question_number": 222,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "measurement",
+   "stem": "The clock shows the time. What time will it be 2 hours 30 minutes later?",
+   "stem_vi": "Đồng hồ chỉ giờ như hình. Sau 2 giờ 30 phút nữa thì đồng hồ chỉ mấy giờ?",
+   "image_url": "/question-images/ai/e10/q06.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Kim ngắn chỉ giờ, kim dài (màu đỏ) chỉ phút: đồng hồ đang chỉ 5 giờ.",
+    "Thêm 2 giờ 30 phút: 5 giờ + 2 giờ 30 phút = 7 giờ 30 phút.",
+    "Mẹo: kim dài chỉ số 6 là 30 phút (rưỡi), chỉ số 12 là giờ đúng."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_clock), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "7 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "8 giờ",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "8 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "9 giờ",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "9 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q07",
+   "canonical_hash": "ai-e10-q07",
+   "source_id": "src-ai-v1",
+   "source_question_number": 223,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "arithmetic",
+   "stem": "Which calculation gives the largest result that is still smaller than 50?",
+   "stem_vi": "Phép tính nào cho kết quả lớn nhất nhưng vẫn nhỏ hơn 50?",
+   "image_url": null,
+   "correct_option": "A",
+   "explanation": [
+    "Tính từng phép: 35 + 14 = 49; 28 + 20 = 48; 61 − 10 = 51; 70 − 20 = 50; 30 + 17 = 47.",
+    "Loại các kết quả không nhỏ hơn 50.",
+    "Trong các kết quả còn lại, lớn nhất là 49 (phép tính 35 + 14)."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_largest_below), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "35 + 14",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "28 + 20",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "61 − 10",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "70 − 20",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "30 + 17",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q08",
+   "canonical_hash": "ai-e10-q08",
+   "source_id": "src-ai-v1",
+   "source_question_number": 224,
+   "source_page": 1,
+   "year": null,
+   "section": "A",
+   "points": 3,
+   "topic": "measurement",
+   "stem": "A mother seal and her baby weigh 68 kg together. The mother weighs 49 kg. How much does the baby weigh?",
+   "stem_vi": "Hải cẩu mẹ và hải cẩu con cùng nặng 68 kg. Riêng hải cẩu mẹ nặng 49 kg. Hải cẩu con nặng bao nhiêu ki-lô-gam?",
+   "image_url": null,
+   "correct_option": "B",
+   "explanation": [
+    "Cả hai cùng nặng 68 kg, riêng hải cẩu mẹ nặng 49 kg.",
+    "Hải cẩu con nặng: 68 − 49 = 19 kg.",
+    "Kiểm tra: 49 + 19 = 68 kg."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (a_weight), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "18 kg",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "19 kg",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "20 kg",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "30 kg",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "117 kg",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q09",
+   "canonical_hash": "ai-e10-q09",
+   "source_id": "src-ai-v1",
+   "source_question_number": 225,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "In the 5-by-8 maze, move from S to Đ one side-sharing square per step without entering a grey square. What is the fewest number of steps?",
+   "stem_vi": "Đi trong mê cung 5 hàng, 8 cột từ ô S đến ô Đ, mỗi bước sang một ô chung cạnh và không đi vào ô xám. Ít nhất cần bao nhiêu bước?",
+   "image_url": "/question-images/ai/e10/q09.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Từ ô S, đánh số 1 cho các ô đi được trong một bước, rồi tiếp tục đánh số 2, 3...; không đi vào ô xám.",
+    "Một đường ngắn nhất đi qua các ô: (1,1) → (2,1) → (3,1) → (4,1) → (5,1) → (5,2) → (5,3) → (5,4) → (5,5) → (5,6) → (5,7) → (5,8).",
+    "Đường này có 12 ô nên có 12 − 1 = 11 bước; cách đánh số theo lớp cho thấy không có đường ngắn hơn."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_maze_shortest), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q10",
+   "canonical_hash": "ai-e10-q10",
+   "source_id": "src-ai-v1",
+   "source_question_number": 226,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "A 8-by-4 square-grid paper is folded horizontally in half. One red hole is punched. How many holes appear after unfolding?",
+   "stem_vi": "Một tờ giấy 8 × 4 ô được gấp đôi theo đường ngang. Bé đục một lỗ đỏ như hình. Mở giấy ra có bao nhiêu lỗ?",
+   "image_url": "/question-images/ai/e10/q10.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Mỗi lần mở một nếp gấp, mọi lỗ được phản chiếu sang nửa giấy đối diện. Có 1 nếp gấp.",
+    "Số lỗ sau từng lần mở: 1 → 2; cuối cùng có 2 lỗ.",
+    "Các lỗ nằm đối xứng qua những đường gấp nét đứt."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_fold_punches), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q11",
+   "canonical_hash": "ai-e10-q11",
+   "source_id": "src-ai-v1",
+   "source_question_number": 227,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "The solid is built from equal cubes. How many cubes are there altogether?",
+   "stem_vi": "Hình được ghép từ các khối lập phương bằng nhau. Có tất cả bao nhiêu khối?",
+   "image_url": "/question-images/ai/e10/q11.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Đếm theo tầng từ dưới lên: tầng 1 có 9 khối, tầng 2 có 6 khối, tầng 3 có 3 khối, tầng 4 có 1 khối.",
+    "Cộng các tầng: 9 + 6 + 3 + 1 = 19 khối lập phương.",
+    "Đếm theo cột cũng cho cùng kết quả: 3 + 2 + 4 + 2 + 3 + 1 + 1 + 1 + 2 = 19."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_cube_layers), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "18",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "19",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "20",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "21",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "22",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q12",
+   "canonical_hash": "ai-e10-q12",
+   "source_id": "src-ai-v1",
+   "source_question_number": 228,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "logic",
+   "stem": "In the 4-by-4 grid, row 1, column 1 is hidden. Fill 1, 2, 3 and 4 so every row and column contains each number once. Which number replaces the question mark?",
+   "stem_vi": "Trong bảng 4 × 4, ô hàng 1, cột 1 bị che. Điền các số 1, 2, 3, 4 sao cho mỗi hàng và mỗi cột có đủ bốn số, không lặp. Số nào thay dấu hỏi?",
+   "image_url": "/question-images/ai/e10/q12.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Mỗi hàng và mỗi cột phải có đủ các số 1, 2, 3, 4 đúng một lần.",
+    "Hàng chứa dấu hỏi đã có 4, 1, 2; số còn thiếu trong bộ 1, 2, 3, 4 là 3.",
+    "Kiểm tra cột chứa dấu hỏi cũng thiếu đúng số 3."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_latin4), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q13",
+   "canonical_hash": "ai-e10-q13",
+   "source_id": "src-ai-v1",
+   "source_question_number": 229,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "measurement",
+   "stem": "An activity starts on Monday at 11:00 and lasts 38 hours. When does it finish?",
+   "stem_vi": "Một hoạt động bắt đầu vào Thứ Hai lúc 11 giờ và kéo dài 38 giờ. Hoạt động kết thúc khi nào?",
+   "image_url": "/question-images/ai/e10/q13.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Bắt đầu vào Thứ Hai lúc 11 giờ. Cộng 38 giờ.",
+    "Tổng thời gian trong ngày là 11 giờ + 38 giờ; đi qua 2 lần nửa đêm và còn 1 giờ.",
+    "Tiến 2 ngày từ Thứ Hai đến Thứ Tư. Kết thúc vào Thứ Tư, 1 giờ."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_schedule), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thứ Tư, 12 giờ",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Thứ Tư, 1 giờ",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Thứ Tư, 12 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Thứ Tư, 1 giờ 30 phút",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Thứ Tư, 2 giờ",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q14",
+   "canonical_hash": "ai-e10-q14",
+   "source_id": "src-ai-v1",
+   "source_question_number": 230,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "The shape is made from 13 unit squares. What is its perimeter?",
+   "stem_vi": "Hình được ghép từ 13 ô vuông cạnh 1 đơn vị. Chu vi của hình là bao nhiêu đơn vị?",
+   "image_url": "/question-images/ai/e10/q14.svg",
+   "correct_option": "E",
+   "explanation": [
+    "Nếu 13 ô rời nhau thì có 13 × 4 = 52 cạnh.",
+    "Có 12 cặp ô chung cạnh. Mỗi cạnh chung nằm bên trong làm mất 2 cạnh ngoài.",
+    "Chu vi: 52 − 2 × 12 = 28 đơn vị."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_polyomino_perimeter), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "24",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "25",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "26",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "27",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "28",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q15",
+   "canonical_hash": "ai-e10-q15",
+   "source_id": "src-ai-v1",
+   "source_question_number": 231,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "spatial",
+   "stem": "Ha puts 8 square cards together as shown. Wherever two cards share a whole side she uses one piece of tape. How many pieces of tape does she need?",
+   "stem_vi": "Bạn Hà ghép 8 tấm bìa hình vuông như hình. Ở mỗi chỗ hai tấm bìa chạm nhau bằng cả một cạnh, Hà dán một miếng băng dính. Hà cần bao nhiêu miếng băng dính?",
+   "image_url": "/question-images/ai/e10/q15.svg",
+   "correct_option": "B",
+   "explanation": [
+    "Mỗi chỗ hai tấm bìa chạm nhau bằng một cạnh cần một miếng băng dính.",
+    "Đếm các cạnh chung nằm dọc (giữa hai tấm cạnh nhau theo hàng ngang): 4; các cạnh chung nằm ngang (giữa hai tấm trên – dưới): 4.",
+    "Tổng: 4 + 4 = 8 miếng."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (b_glue), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "10",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "32",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q16",
+   "canonical_hash": "ai-e10-q16",
+   "source_id": "src-ai-v1",
+   "source_question_number": 232,
+   "source_page": 1,
+   "year": null,
+   "section": "B",
+   "points": 4,
+   "topic": "measurement",
+   "stem": "November 1 is a Friday. What day of the week is November 29?",
+   "stem_vi": "Ngày 1 tháng 11 là Thứ Sáu. Hỏi ngày 29 tháng 11 là thứ mấy?",
+   "image_url": null,
+   "correct_option": "E",
+   "explanation": [
+    "Cứ 7 ngày thì thứ lặp lại. Các ngày 1, 8, 15, 22, 29 tháng 11 đều là Thứ Sáu.",
+    "Ngày 29 là Thứ Sáu; ngày 29 sau đó 0 ngày.",
+    "Đếm tiếp 0 ngày từ Thứ Sáu: ngày 29 là Thứ Sáu."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (b_calendar), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thứ Bảy",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Thứ Năm",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Chủ Nhật",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Thứ Tư",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Thứ Sáu",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q17",
+   "canonical_hash": "ai-e10-q17",
+   "source_id": "src-ai-v1",
+   "source_question_number": 233,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "In the 6-by-8 maze, move from S to Đ one side-sharing square per step without entering a grey square. What is the fewest number of steps?",
+   "stem_vi": "Đi trong mê cung 6 hàng, 8 cột từ ô S đến ô Đ, mỗi bước sang một ô chung cạnh và không đi vào ô xám. Ít nhất cần bao nhiêu bước?",
+   "image_url": "/question-images/ai/e10/q17.svg",
+   "correct_option": "A",
+   "explanation": [
+    "Từ ô S, đánh số 1 cho các ô đi được trong một bước, rồi tiếp tục đánh số 2, 3...; không đi vào ô xám.",
+    "Một đường ngắn nhất đi qua các ô: (1,1) → (2,1) → (3,1) → (3,2) → (4,2) → (5,2) → (6,2) → (6,3) → (6,4) → (6,5) → (6,6) → (6,7) → (6,8).",
+    "Đường này có 13 ô nên có 13 − 1 = 12 bước; cách đánh số theo lớp cho thấy không có đường ngắn hơn."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_maze_shortest), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "13",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "14",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "15",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "16",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q18",
+   "canonical_hash": "ai-e10-q18",
+   "source_id": "src-ai-v1",
+   "source_question_number": 234,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "A 8-by-8 square-grid paper is folded vertically in half, then horizontally in half, then vertically in half. One red hole is punched. How many holes appear after unfolding?",
+   "stem_vi": "Một tờ giấy 8 × 8 ô được gấp đôi theo đường dọc rồi gấp đôi theo đường ngang rồi gấp đôi theo đường dọc. Bé đục một lỗ đỏ như hình. Mở giấy ra có bao nhiêu lỗ?",
+   "image_url": "/question-images/ai/e10/q18.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Mỗi lần mở một nếp gấp, mọi lỗ được phản chiếu sang nửa giấy đối diện. Có 3 nếp gấp.",
+    "Số lỗ sau từng lần mở: 1 → 2 → 4 → 8; cuối cùng có 8 lỗ.",
+    "Các lỗ nằm đối xứng qua những đường gấp nét đứt."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_fold_punches), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "7",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "8",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "9",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q19",
+   "canonical_hash": "ai-e10-q19",
+   "source_id": "src-ai-v1",
+   "source_question_number": 235,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "The solid is built from equal cubes. How many cubes are there altogether?",
+   "stem_vi": "Hình được ghép từ các khối lập phương bằng nhau. Có tất cả bao nhiêu khối?",
+   "image_url": "/question-images/ai/e10/q19.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Đếm theo tầng từ dưới lên: tầng 1 có 12 khối, tầng 2 có 10 khối, tầng 3 có 7 khối, tầng 4 có 5 khối, tầng 5 có 2 khối.",
+    "Cộng các tầng: 12 + 10 + 7 + 5 + 2 = 36 khối lập phương.",
+    "Đếm theo cột cũng cho cùng kết quả: 4 + 5 + 2 + 3 + 2 + 5 + 1 + 4 + 3 + 2 + 1 + 4 = 36."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_cube_layers), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "12",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "31",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "34",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "36",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "37",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q20",
+   "canonical_hash": "ai-e10-q20",
+   "source_id": "src-ai-v1",
+   "source_question_number": 236,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "logic",
+   "stem": "In the 4-by-4 grid, row 3, column 4 is hidden. Fill 1, 2, 3 and 4 so every row and column contains each number once. Which number replaces the question mark?",
+   "stem_vi": "Trong bảng 4 × 4, ô hàng 3, cột 4 bị che. Điền các số 1, 2, 3, 4 sao cho mỗi hàng và mỗi cột có đủ bốn số, không lặp. Số nào thay dấu hỏi?",
+   "image_url": "/question-images/ai/e10/q20.svg",
+   "correct_option": "D",
+   "explanation": [
+    "Mỗi hàng và mỗi cột phải có đủ các số 1, 2, 3, 4 đúng một lần.",
+    "Hàng chứa dấu hỏi đã có 4, 3, 2; số còn thiếu trong bộ 1, 2, 3, 4 là 1.",
+    "Kiểm tra cột chứa dấu hỏi cũng thiếu đúng số 1."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_latin4), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "2",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "3",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "4",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "1",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "5",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q21",
+   "canonical_hash": "ai-e10-q21",
+   "source_id": "src-ai-v1",
+   "source_question_number": 237,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "spatial",
+   "stem": "The shape is made from 14 unit squares. What is its perimeter?",
+   "stem_vi": "Hình được ghép từ 14 ô vuông cạnh 1 đơn vị. Chu vi của hình là bao nhiêu đơn vị?",
+   "image_url": "/question-images/ai/e10/q21.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Nếu 14 ô rời nhau thì có 14 × 4 = 56 cạnh.",
+    "Có 16 cặp ô chung cạnh. Mỗi cạnh chung nằm bên trong làm mất 2 cạnh ngoài.",
+    "Chu vi: 56 − 2 × 16 = 24 đơn vị."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_polyomino_perimeter), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "22",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "23",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "24",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "26",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "56",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q22",
+   "canonical_hash": "ai-e10-q22",
+   "source_id": "src-ai-v1",
+   "source_question_number": 238,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "measurement",
+   "stem": "An activity starts on Thursday at 5:15 and lasts 103 hours. When does it finish?",
+   "stem_vi": "Một hoạt động bắt đầu vào Thứ Năm lúc 5 giờ 15 phút và kéo dài 103 giờ. Hoạt động kết thúc khi nào?",
+   "image_url": "/question-images/ai/e10/q22.svg",
+   "correct_option": "C",
+   "explanation": [
+    "Bắt đầu vào Thứ Năm lúc 5 giờ 15 phút. Cộng 103 giờ.",
+    "Tổng thời gian trong ngày là 5 giờ 15 phút + 103 giờ; đi qua 5 lần nửa đêm và còn 12 giờ 15 phút.",
+    "Tiến 5 ngày từ Thứ Năm đến Thứ Ba. Kết thúc vào Thứ Ba, 12 giờ 15 phút."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (n_schedule), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thứ Hai, 11 giờ 15 phút",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "Thứ Hai, 11 giờ 45 phút",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "Thứ Ba, 12 giờ 15 phút",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "Thứ Ba, 12 giờ 45 phút",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "Thứ Ba, 1 giờ 15 phút",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q23",
+   "canonical_hash": "ai-e10-q23",
+   "source_id": "src-ai-v1",
+   "source_question_number": 239,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "logic",
+   "stem": "Trees are planted along both sides of a 40 m road, 4 m apart, with a tree at both ends on each side. How many trees are there?",
+   "stem_vi": "Dọc hai bên một con đường dài 40 m, người ta trồng cây cách đều nhau 4 m. Ở cả hai đầu đường, mỗi bên đều có một cây. Có tất cả bao nhiêu cây?",
+   "image_url": null,
+   "correct_option": "C",
+   "explanation": [
+    "Mỗi bên đường dài 40 m, chia thành 40 : 4 = 10 khoảng.",
+    "Hai đầu đều có cây nên mỗi bên có 10 + 1 = 11 cây.",
+    "Hai bên đường: 11 × 2 = 22 cây."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (c_flags), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "11",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "20",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "22",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "23",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "24",
+     "image_url": null,
+     "sort_order": 5
+    }
+   ]
+  },
+  {
+   "id": "ai-e10-q24",
+   "canonical_hash": "ai-e10-q24",
+   "source_id": "src-ai-v1",
+   "source_question_number": 240,
+   "source_page": 1,
+   "year": null,
+   "section": "C",
+   "points": 5,
+   "topic": "arithmetic",
+   "stem": "Put each of the digits 2, 3, 6, 8 in a box of □□ + □□ to make the largest sum. What is it?",
+   "stem_vi": "Đặt mỗi chữ số 2, 3, 6, 8 vào một ô trong phép tính □□ + □□ sao cho tổng lớn nhất. Tổng lớn nhất là bao nhiêu?",
+   "image_url": null,
+   "correct_option": "E",
+   "explanation": [
+    "Chữ số ở hàng chục có giá trị gấp 10 lần, nên đặt hai chữ số lớn nhất ở hàng chục.",
+    "Hàng chục: 8 và 6; hàng đơn vị: 3 và 2.",
+    "Ví dụ: 62 + 83 = 145 (đổi chỗ hai chữ số đơn vị tổng vẫn như vậy)."
+   ],
+   "status": "published",
+   "answer_verified": true,
+   "answer_source": "AI generate: đáp án tính bằng code (c_digits), đã kiểm tra lại bằng lời giải độc lập",
+   "origin": "ai",
+   "options": [
+    {
+     "key": "A",
+     "text": "118",
+     "image_url": null,
+     "sort_order": 1
+    },
+    {
+     "key": "B",
+     "text": "127",
+     "image_url": null,
+     "sort_order": 2
+    },
+    {
+     "key": "C",
+     "text": "136",
+     "image_url": null,
+     "sort_order": 3
+    },
+    {
+     "key": "D",
+     "text": "144",
+     "image_url": null,
+     "sort_order": 4
+    },
+    {
+     "key": "E",
+     "text": "145",
      "image_url": null,
      "sort_order": 5
     }

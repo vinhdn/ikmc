@@ -114,12 +114,12 @@ test('10 pre-built exam templates are seeded with 24 questions each', () => {
   }
 });
 
-test('exam-templates endpoint lists all 10 templates', async () => {
+test('exam-templates endpoint lists 10 official and 10 AI templates', async () => {
   const response = await fetch(`${baseUrl}/api/v1/exam-templates`);
   assert.equal(response.status, 200);
   const body = await response.json();
   assert.equal(body.items.filter((item) => !item.tag).length, 10);
-  assert.equal(body.items.filter((item) => item.tag === 'ai_generated').length, 5);
+  assert.equal(body.items.filter((item) => item.tag === 'ai_generated').length, 10);
   assert.equal(body.items[0].title, 'Đề luyện tập số 1');
 });
 
@@ -259,9 +259,9 @@ test('a logged-in user can mint a fresh resume token for their own in-progress a
   assert.equal(resumedWithNewToken.status, 200);
 });
 
-test('AI generate exams: 5 tagged templates with 24 questions split 8/8/8 by difficulty', () => {
+test('AI generate exams: 10 tagged templates with 24 questions split 8/8/8 by difficulty', () => {
   const templates = db.prepare("SELECT id FROM exam_templates WHERE tag='ai_generated' ORDER BY position").all();
-  assert.equal(templates.length, 5);
+  assert.equal(templates.length, 10);
   for (const template of templates) {
     const rows = db.prepare(`
       SELECT q.points, q.origin, q.correct_option, q.explanation_json
@@ -306,10 +306,10 @@ test('submitting an AI exam returns the worked explanations in the review', asyn
 });
 
 test('practice can draw AI questions filtered by difficulty, with explanations on check', async () => {
-  const response = await fetch(`${baseUrl}/api/v1/practice/questions?origin=ai&section=C&limit=50`);
+  const response = await fetch(`${baseUrl}/api/v1/practice/questions?origin=ai&section=C&limit=80`);
   assert.equal(response.status, 200);
   const body = await response.json();
-  assert.equal(body.items.length, 40);
+  assert.equal(body.items.length, 80);
   assert.ok(body.items.every((question) => question.origin === 'ai' && question.section === 'C' && !Object.hasOwn(question, 'correctOption')));
   const check = await (await fetch(`${baseUrl}/api/v1/practice/check`, {
     method: 'POST', headers: { 'content-type': 'application/json' },
@@ -317,8 +317,8 @@ test('practice can draw AI questions filtered by difficulty, with explanations o
   })).json();
   assert.ok(check.explanation.length >= 2);
   const meta = await (await fetch(`${baseUrl}/api/v1/meta`)).json();
-  assert.equal(meta.ai.published, 120);
-  assert.deepEqual(meta.ai.sections.map((row) => row.count), [40, 40, 40]);
+  assert.equal(meta.ai.published, 240);
+  assert.deepEqual(meta.ai.sections.map((row) => row.count), [80, 80, 80]);
   const bad = await fetch(`${baseUrl}/api/v1/practice/questions?origin=hack`);
   assert.equal(bad.status, 400);
 });

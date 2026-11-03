@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the "AI generate" pilot set: 5 exams x 24 questions (IKMC Pre-Ecolier, lớp 1-2).
+"""Build the "AI generate" set: 10 exams x 24 questions (IKMC Pre-Ecolier, lớp 1-2).
 
 Each question is a variant of a question type found in the official 2014-2023 bank.
 Answers are always computed by code from the same parameters that draw the figure,
@@ -1783,6 +1783,342 @@ def c_trains(p, t):
     )
 
 
+# ============================================== New Pre-Ecolier visual generators
+
+def domino_svg(pairs):
+    body = []
+    for i, (left, right) in enumerate(pairs):
+        x, y, w, h = 24 + i * 94, 25, 78, 128
+        body.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#fffbea" stroke="{INK}" stroke-width="3"/>')
+        body.append(line(x, y + h / 2, x + w, y + h / 2, width=3))
+        for half, dots in enumerate((left, right)):
+            cy = y + h * (0.25 if half == 0 else 0.75)
+            for dx, dy in DOT_POS.get(dots, []):
+                body.append(f'<circle cx="{x + w / 2 + dx * 0.72:.1f}" cy="{cy + dy * 0.72 - 6:.1f}" r="4.8" fill="{INK}"/>')
+    return svg_doc(600, 178, "".join(body))
+
+
+def n_domino_total(p, t):
+    pairs = [tuple(pair) for pair in p["pairs"]]
+    ans = sum(a + b for a, b in pairs)
+    opts, idx = numeric(ans, t, mistakes=[sum(a for a, _ in pairs), sum(b for _, b in pairs), ans - 1, ans + 2])
+    subtotals = [a + b for a, b in pairs]
+    expl = [
+        "Đếm hai nửa của từng quân domino: " + "; ".join(f"{a} + {b} = {a + b}" for a, b in pairs) + ".",
+        f"Cộng các quân lại: {' + '.join(map(str, subtotals))} = {ans} chấm.",
+        "Có thể ghép các tổng thành cặp tròn chục để kiểm tra lại.",
+    ]
+    return make(
+        "arithmetic", f"Tất cả {len(pairs)} quân domino trong hình có bao nhiêu chấm?",
+        f"How many dots are there on all {len(pairs)} dominoes in the picture?",
+        opts, idx, expl, domino_svg(pairs),
+    )
+
+
+def n_coin_total(p, t):
+    coins = list(p["coins"])
+    ans = sum(coins)
+    opts, idx = numeric(ans, t, mistakes=[ans - coins[-1], ans + coins[0], ans - 1, ans + 2],
+                        fmt=lambda v: f"{v} nghìn đồng")
+    body = []
+    coin_gap = 510 / max(1, len(coins) - 1)
+    coin_r = min(38, coin_gap * 0.4)
+    for i, value in enumerate(coins):
+        cx = 48 + i * coin_gap
+        body.append(f'<circle cx="{cx:.1f}" cy="76" r="{coin_r:.1f}" fill="#ffd166" stroke="{INK}" stroke-width="3"/>')
+        body.append(f'<circle cx="{cx:.1f}" cy="76" r="{coin_r - 6:.1f}" fill="none" stroke="#b7791f" stroke-width="2"/>')
+        body.append(text(cx, 73, str(value), size=25, fill="#7c4a03"))
+        body.append(text(cx, 98, "nghìn", size=11, weight="normal", fill="#7c4a03"))
+    expl = [
+        "Đọc giá trị từng đồng xu: " + ", ".join(f"{v} nghìn" for v in coins) + ".",
+        f"Cộng lại: {' + '.join(map(str, coins))} = {ans} nghìn đồng.",
+    ]
+    return make(
+        "measurement", f"{len(coins)} đồng xu trong hình có tổng giá trị bao nhiêu?",
+        f"What is the total value of the {len(coins)} coins in the picture?",
+        opts, idx, expl, svg_doc(600, 130, "".join(body)),
+    )
+
+
+def n_number_pattern(p, t):
+    start, jumps, shown = p["start"], list(p["jumps"]), p["shown"]
+    seq = [start]
+    while len(seq) <= shown:
+        seq.append(seq[-1] + jumps[(len(seq) - 1) % len(jumps)])
+    ans = seq[shown]
+    opts, idx = numeric(ans, t, mistakes=[seq[-2] + jumps[0], ans - 1, ans + 1, ans + jumps[-1]])
+    body = []
+    card_step = 524 / shown
+    for i, value in enumerate(seq[:-1]):
+        x = 38 + i * card_step
+        body.append(f'<rect x="{x - 23:.1f}" y="30" width="46" height="55" rx="10" fill="#e0f2fe" stroke="{INK}" stroke-width="2"/>')
+        body.append(text(x, 58, str(value), size=22))
+        if i < shown - 1:
+            body.append(text(x + card_step / 2, 105, f"+{jumps[i % len(jumps)]}", size=13, weight="normal", fill="#2563eb"))
+    body.append(text(562, 58, "?", size=30, fill="#e63946"))
+    jump_text = ", ".join(f"+{j}" for j in jumps)
+    expl = [
+        f"Các bước tăng lặp lại theo thứ tự {jump_text}.",
+        "Đi lần lượt: " + " → ".join(map(str, seq)) + f", nên số cần điền là {ans}.",
+    ]
+    return make(
+        "logic", "Dãy số trong hình tuân theo một quy luật lặp lại. Số nào thay cho dấu hỏi?",
+        "The number sequence follows a repeating rule. Which number replaces the question mark?",
+        opts, idx, expl, svg_doc(600, 125, "".join(body)),
+    )
+
+
+def n_position_from_right(p, t):
+    n, left, name = p["n"], p["left"], p["name"]
+    ans = n - left + 1
+    opts, idx = numeric(ans, t, mistakes=[left, n - left, ans + 1, ans - 1])
+    body = [line(35, 80, 565, 80, width=3, color="#94a3b8")]
+    dot_r = min(19, (510 / max(1, n - 1)) * 0.38)
+    dot_text = 10 if n > 14 else 12
+    for i in range(n):
+        cx = 45 + i * 510 / max(1, n - 1)
+        fill = "#fb8500" if i + 1 == left else "#bfdbfe"
+        body.append(f'<circle cx="{cx:.1f}" cy="80" r="{dot_r:.1f}" fill="{fill}" stroke="{INK}" stroke-width="2"/>')
+        body.append(text(cx, 80, name[0] if i + 1 == left else str(i + 1), size=dot_text))
+    body.append(text(38, 122, "Trái / Left", size=13, anchor="start", weight="normal"))
+    body.append(text(562, 122, "Phải / Right", size=13, anchor="end", weight="normal"))
+    expl = [
+        f"Có {n} bạn. {name} đứng thứ {left} từ trái nên bên phải {name} có {n} − {left} = {n - left} bạn.",
+        f"Tính từ phải, đếm {n - left} bạn đó rồi đến {name}: {n - left} + 1 = thứ {ans}.",
+    ]
+    return make(
+        "logic", f"Có {n} bạn đứng thành một hàng. {name} đứng thứ {left} tính từ trái. {name} đứng thứ mấy tính từ phải?",
+        f"{n} children stand in a row. {name} is {ordinal_en(left)} from the left. What is {name}'s position from the right?",
+        opts, idx, expl, svg_doc(600, 140, "".join(body)),
+    )
+
+
+def n_maze_shortest(p, t):
+    rows, cols = p["rows"], p["cols"]
+    blocked = set(map(tuple, p["blocked"]))
+    start, end = (0, 0), (rows - 1, cols - 1)
+    queue = [(start, 0)]
+    parent = {start: None}
+    distance = None
+    for node, dist in queue:
+        if node == end:
+            distance = dist
+            break
+        r, c = node
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nxt = (r + dr, c + dc)
+            if 0 <= nxt[0] < rows and 0 <= nxt[1] < cols and nxt not in blocked and nxt not in parent:
+                parent[nxt] = node
+                queue.append((nxt, dist + 1))
+    if distance is None:
+        raise BuildError("maze has no route")
+    path, node = [], end
+    while node is not None:
+        path.append(node)
+        node = parent[node]
+    path.reverse()
+    ans = distance
+    opts, idx = numeric(ans, t, mistakes=[len(path), ans + 2, ans - 1, rows + cols])
+    cell = min(72, 470 // max(rows, cols))
+    x0 = (600 - cols * cell) / 2
+    body = []
+    for r in range(rows):
+        for c in range(cols):
+            fill = "#475569" if (r, c) in blocked else "#f0fdf4"
+            body.append(f'<rect x="{x0 + c * cell:.1f}" y="{15 + r * cell}" width="{cell}" height="{cell}" fill="{fill}" stroke="{INK}" stroke-width="2"/>')
+    body.append(text(x0 + cell / 2, 15 + cell / 2, "S", size=25, fill="#e63946"))
+    body.append(text(x0 + (cols - .5) * cell, 15 + (rows - .5) * cell, "Đ", size=25, fill="#059669"))
+    route = " → ".join(f"({r + 1},{c + 1})" for r, c in path)
+    expl = [
+        "Từ ô S, đánh số 1 cho các ô đi được trong một bước, rồi tiếp tục đánh số 2, 3...; không đi vào ô xám.",
+        f"Một đường ngắn nhất đi qua các ô: {route}.",
+        f"Đường này có {len(path)} ô nên có {len(path)} − 1 = {ans} bước; cách đánh số theo lớp cho thấy không có đường ngắn hơn.",
+    ]
+    return make(
+        "spatial", f"Đi trong mê cung {rows} hàng, {cols} cột từ ô S đến ô Đ, mỗi bước sang một ô chung cạnh và không đi vào ô xám. Ít nhất cần bao nhiêu bước?",
+        f"In the {rows}-by-{cols} maze, move from S to Đ one side-sharing square per step without entering a grey square. What is the fewest number of steps?",
+        opts, idx, expl, svg_doc(600, rows * cell + 30, "".join(body)),
+    )
+
+
+def n_fold_punches(p, t):
+    rows, cols, folds = p["rows"], p["cols"], list(p["folds"])
+    dims = [(rows, cols)]
+    r_now, c_now = rows, cols
+    for fold in folds:
+        if fold == "V":
+            if c_now % 2:
+                raise BuildError("vertical fold needs even columns")
+            c_now //= 2
+        elif fold == "H":
+            if r_now % 2:
+                raise BuildError("horizontal fold needs even rows")
+            r_now //= 2
+        else:
+            raise BuildError("unknown fold")
+        dims.append((r_now, c_now))
+    punch = tuple(p.get("punch", (0, 0)))
+    if not (0 <= punch[0] < r_now and 0 <= punch[1] < c_now):
+        raise BuildError("punch outside folded paper")
+    holes = {punch}
+    for fold, (prev_r, prev_c) in reversed(list(zip(folds, dims[:-1]))):
+        if fold == "V":
+            holes |= {(r, prev_c - 1 - c) for r, c in list(holes)}
+        else:
+            holes |= {(prev_r - 1 - r, c) for r, c in list(holes)}
+    ans = len(holes)
+    opts, idx = numeric(ans, t, mistakes=[ans // 2, ans + 1, ans * 2, len(folds)], lo=1)
+    cell = min(46, 300 // max(rows, cols))
+    x0, y0 = 35, 24
+    body = []
+    for r in range(rows):
+        for c in range(cols):
+            body.append(f'<rect x="{x0 + c * cell}" y="{y0 + r * cell}" width="{cell}" height="{cell}" fill="#fef3c7" stroke="#64748b" stroke-width="1.5"/>')
+    if "V" in folds:
+        body.append(line(x0 + cols * cell / 2, y0, x0 + cols * cell / 2, y0 + rows * cell, width=3, color="#e63946", dash="7 5"))
+    if "H" in folds:
+        body.append(line(x0, y0 + rows * cell / 2, x0 + cols * cell, y0 + rows * cell / 2, width=3, color="#3a86ff", dash="7 5"))
+    fx, fy = 430, 55
+    folded_cell = min(cell, 140 / max(r_now, c_now))
+    body.append(text(360, 80, "gấp →", size=18, weight="normal"))
+    body.append(f'<rect x="{fx}" y="{fy}" width="{c_now * folded_cell:.1f}" height="{r_now * folded_cell:.1f}" fill="#fde68a" stroke="{INK}" stroke-width="2"/>')
+    body.append(f'<circle cx="{fx + (punch[1] + .5) * folded_cell:.1f}" cy="{fy + (punch[0] + .5) * folded_cell:.1f}" r="7" fill="#e63946"/>')
+    fold_vi = " rồi ".join("gấp đôi theo đường dọc" if f == "V" else "gấp đôi theo đường ngang" for f in folds)
+    fold_en = ", then ".join("vertically in half" if f == "V" else "horizontally in half" for f in folds)
+    expl = [
+        f"Mỗi lần mở một nếp gấp, mọi lỗ được phản chiếu sang nửa giấy đối diện. Có {len(folds)} nếp gấp.",
+        "Số lỗ sau từng lần mở: " + " → ".join(str(2 ** k) for k in range(len(folds) + 1)) + f"; cuối cùng có {ans} lỗ.",
+        "Các lỗ nằm đối xứng qua những đường gấp nét đứt.",
+    ]
+    return make(
+        "spatial", f"Một tờ giấy {rows} × {cols} ô được {fold_vi}. Bé đục một lỗ đỏ như hình. Mở giấy ra có bao nhiêu lỗ?",
+        f"A {rows}-by-{cols} square-grid paper is folded {fold_en}. One red hole is punched. How many holes appear after unfolding?",
+        opts, idx, expl, svg_doc(600, max(rows * cell + 48, 190), "".join(body)),
+    )
+
+
+def n_cube_layers(p, t):
+    heights = [list(row) for row in p["heights"]]
+    if not heights or any(len(row) != len(heights[0]) for row in heights):
+        raise BuildError("cube layers grid")
+    ans = sum(map(sum, heights))
+    max_h = max(map(max, heights))
+    layer_counts = [sum(h >= level for row in heights for h in row) for level in range(1, max_h + 1)]
+    opts, idx = numeric(ans, t, mistakes=[sum(layer_counts[:-1]), len(heights) * len(heights[0]), ans + 1, ans - max_h])
+    body = []
+    size = 34
+    for r in reversed(range(len(heights))):
+        for c in range(len(heights[0])):
+            for z in range(heights[r][c]):
+                x = 180 + c * 82 + r * 26
+                y = 185 + r * 20 - z * size
+                body.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" fill="#bfdbfe" stroke="{INK}" stroke-width="2"/>')
+                body.append(poly([(x, y), (x + 10, y - 8), (x + size + 10, y - 8), (x + size, y)], "#dbeafe", width=1.5))
+                body.append(poly([(x + size, y), (x + size + 10, y - 8), (x + size + 10, y + size - 8), (x + size, y + size)], "#93c5fd", width=1.5))
+    expl = [
+        "Đếm theo tầng từ dưới lên: " + ", ".join(f"tầng {i + 1} có {count} khối" for i, count in enumerate(layer_counts)) + ".",
+        f"Cộng các tầng: {' + '.join(map(str, layer_counts))} = {ans} khối lập phương.",
+        "Đếm theo cột cũng cho cùng kết quả: " + " + ".join(str(h) for row in heights for h in row) + f" = {ans}.",
+    ]
+    return make(
+        "spatial", "Hình được ghép từ các khối lập phương bằng nhau. Có tất cả bao nhiêu khối?",
+        "The solid is built from equal cubes. How many cubes are there altogether?",
+        opts, idx, expl, svg_doc(600, 245, "".join(body)),
+    )
+
+
+def n_latin4(p, t):
+    symbols = list(p["symbols"])
+    if sorted(symbols) != [1, 2, 3, 4]:
+        raise BuildError("latin symbols")
+    offset = p.get("offset", 0) % 4
+    board = [[symbols[(r + c + offset) % 4] for c in range(4)] for r in range(4)]
+    target = tuple(p["target"])
+    ans = board[target[0]][target[1]]
+    opts, idx = place(str(ans), ["1", "2", "3", "4", "5"], t)
+    cell, x0, y0 = 58, 184, 16
+    body = []
+    for r in range(4):
+        for c in range(4):
+            fill = "#fee2e2" if (r, c) == target else "#ffffff"
+            body.append(f'<rect x="{x0 + c * cell}" y="{y0 + r * cell}" width="{cell}" height="{cell}" fill="{fill}" stroke="{INK}" stroke-width="2"/>')
+            body.append(text(x0 + (c + .5) * cell, y0 + (r + .5) * cell, "?" if (r, c) == target else str(board[r][c]), size=26,
+                             fill="#e63946" if (r, c) == target else INK))
+    visible_row = [board[target[0]][c] for c in range(4) if c != target[1]]
+    expl = [
+        f"Mỗi hàng và mỗi cột phải có đủ các số 1, 2, 3, 4 đúng một lần.",
+        f"Hàng chứa dấu hỏi đã có {', '.join(map(str, visible_row))}; số còn thiếu trong bộ 1, 2, 3, 4 là {ans}.",
+        f"Kiểm tra cột chứa dấu hỏi cũng thiếu đúng số {ans}.",
+    ]
+    return make(
+        "logic", f"Trong bảng 4 × 4, ô hàng {target[0] + 1}, cột {target[1] + 1} bị che. Điền các số 1, 2, 3, 4 sao cho mỗi hàng và mỗi cột có đủ bốn số, không lặp. Số nào thay dấu hỏi?",
+        f"In the 4-by-4 grid, row {target[0] + 1}, column {target[1] + 1} is hidden. Fill 1, 2, 3 and 4 so every row and column contains each number once. Which number replaces the question mark?",
+        opts, idx, expl, svg_doc(600, 265, "".join(body)),
+    )
+
+
+def n_schedule(p, t):
+    day, start, duration = p["day"], p["start"], p["duration"]
+    absolute = day * 24 * 60 + start
+    finish = absolute + duration
+    end_day = (finish // (24 * 60)) % 7
+    end_minutes = finish % (24 * 60)
+
+    def answer_text(value):
+        d = (value // (24 * 60)) % 7
+        m = value % (24 * 60)
+        return f"{DAYS[d]}, {fmt_clock(m)}"
+
+    answer = answer_text(finish)
+    distractors = [answer_text(finish + delta) for delta in (-60, -30, 30, 60, 24 * 60)]
+    opts, idx = place(answer, distractors, t)
+    body = []
+    for i, day_name in enumerate(DAYS):
+        x = 12 + i * 83
+        fill = "#fde68a" if i == day else "#f8fafc"
+        body.append(f'<rect x="{x}" y="20" width="76" height="70" rx="8" fill="{fill}" stroke="{INK}" stroke-width="2"/>')
+        body.append(text(x + 38, 42, day_name.replace("Thứ ", "T"), size=13))
+        if i == day:
+            body.append(text(x + 38, 70, fmt_clock(start), size=13, fill="#b45309"))
+    days_added, rem = divmod(start + duration, 24 * 60)
+    expl = [
+        f"Bắt đầu vào {DAYS[day]} lúc {fmt_clock(start)}. Cộng {fmt_dur(duration)}.",
+        f"Tổng thời gian trong ngày là {fmt_clock(start)} + {fmt_dur(duration)}; đi qua {days_added} lần nửa đêm và còn {fmt_clock(end_minutes)}.",
+        f"Tiến {days_added} ngày từ {DAYS[day]} đến {DAYS[end_day]}. Kết thúc vào {DAYS[end_day]}, {fmt_clock(end_minutes)}.",
+    ]
+    return make(
+        "measurement", f"Một hoạt động bắt đầu vào {DAYS[day]} lúc {fmt_clock(start)} và kéo dài {fmt_dur(duration)}. Hoạt động kết thúc khi nào?",
+        f"An activity starts on {DAYS_EN[day]} at {fmt_clock_en(start)} and lasts {fmt_dur_en(duration)}. When does it finish?",
+        opts, idx, expl, svg_doc(600, 110, "".join(body)),
+    )
+
+
+def n_polyomino_perimeter(p, t):
+    cells = set(map(tuple, p["cells"]))
+    if not cells:
+        raise BuildError("empty polyomino")
+    shared = sum(1 for r, c in cells for dr, dc in ((1, 0), (0, 1)) if (r + dr, c + dc) in cells)
+    ans = 4 * len(cells) - 2 * shared
+    opts, idx = numeric(ans, t, mistakes=[4 * len(cells), ans - 2, ans + 2, len(cells) + shared], lo=1)
+    min_r, max_r = min(r for r, _ in cells), max(r for r, _ in cells)
+    min_c, max_c = min(c for _, c in cells), max(c for _, c in cells)
+    cell = min(55, 430 // max(max_r - min_r + 1, max_c - min_c + 1))
+    x0 = (600 - (max_c - min_c + 1) * cell) / 2
+    body = []
+    for r, c in sorted(cells):
+        body.append(f'<rect x="{x0 + (c - min_c) * cell:.1f}" y="{15 + (r - min_r) * cell}" width="{cell}" height="{cell}" fill="#bbf7d0" stroke="{INK}" stroke-width="2"/>')
+    expl = [
+        f"Nếu {len(cells)} ô rời nhau thì có {len(cells)} × 4 = {4 * len(cells)} cạnh.",
+        f"Có {shared} cặp ô chung cạnh. Mỗi cạnh chung nằm bên trong làm mất 2 cạnh ngoài.",
+        f"Chu vi: {4 * len(cells)} − 2 × {shared} = {ans} đơn vị.",
+    ]
+    return make(
+        "spatial", f"Hình được ghép từ {len(cells)} ô vuông cạnh 1 đơn vị. Chu vi của hình là bao nhiêu đơn vị?",
+        f"The shape is made from {len(cells)} unit squares. What is its perimeter?",
+        opts, idx, expl, svg_doc(600, (max_r - min_r + 1) * cell + 30, "".join(body)),
+    )
+
+
 # ================================================================== plans
 
 def rule_vi(text_):
@@ -2044,13 +2380,177 @@ EXAMS = [
     ],
 ]
 
+# Five additional exams emphasize the new visual/reasoning generators above.
+EXAMS.extend([
+    # ---------------------------------------------------------------- Đề 6
+    [
+        # A · 3 điểm
+        (n_domino_total, dict(pairs=[(2, 5), (4, 1), (3, 6), (0, 3), (1, 2)])),
+        (n_coin_total, dict(coins=[1, 2, 2, 5, 10])),
+        (n_number_pattern, dict(start=2, jumps=[2, 3], shown=6)),
+        (n_position_from_right, dict(n=12, left=5, name="Mai")),
+        (a_day, dict(mode="tomorrow->yesterday", day=1)),
+        (a_clock, dict(h=7, m=30, add=60)),
+        (a_grid_missing, dict(n=4, missing=[(0, 1), (1, 0), (1, 3), (2, 2), (3, 0), (3, 3)])),
+        (a_equalize, dict(x=9, y=21, a="Linh", b="Nam", item_vi="hạt dẻ", item_en="nuts")),
+        # B · 4 điểm
+        (n_maze_shortest, dict(rows=4, cols=5, blocked=[(0, 2), (1, 2), (2, 0), (2, 3)])),
+        (n_fold_punches, dict(rows=4, cols=4, folds=["V"], punch=(2, 0))),
+        (n_cube_layers, dict(heights=[[1, 2, 1], [2, 3, 1]])),
+        (n_latin4, dict(symbols=[1, 2, 3, 4], offset=0, target=(0, 1))),
+        (n_schedule, dict(day=1, start=22 * 60 + 30, duration=180)),
+        (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (0, 2), (1, 1), (2, 1), (2, 2)])),
+        (b_balance, dict(k1=2, k2=4, e=1)),
+        (b_calendar, dict(start=0, day=17, month=8)),
+        # C · 5 điểm
+        (n_maze_shortest, dict(rows=5, cols=6, blocked=[(0, 1), (1, 1), (1, 4), (2, 3), (3, 1), (3, 4)])),
+        (n_fold_punches, dict(rows=4, cols=4, folds=["V", "H"], punch=(0, 1))),
+        (n_cube_layers, dict(heights=[[2, 3, 1], [4, 2, 3], [1, 3, 2]])),
+        (n_latin4, dict(symbols=[2, 4, 1, 3], offset=1, target=(1, 2))),
+        (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1), (2, 2), (3, 1)])),
+        (n_schedule, dict(day=4, start=21 * 60, duration=30 * 60)),
+        (c_flags, dict(mode="length", n=11, gap=4)),
+        (c_ratio_diff, dict(mult=3, diff=16, small_vi="mèo", big_vi="chó",
+                            vi="Một trại cứu hộ có số chó gấp 3 lần số mèo và có nhiều hơn 16 con chó so với mèo. Trại có tất cả bao nhiêu con?",
+                            en="A shelter has three times as many dogs as cats, and 16 more dogs than cats. How many animals are there?")),
+    ],
+    # ---------------------------------------------------------------- Đề 7
+    [
+        # A · 3 điểm
+        (n_domino_total, dict(pairs=[(6, 1), (2, 2), (5, 3), (4, 0)])),
+        (n_coin_total, dict(coins=[1, 1, 2, 5, 5, 10])),
+        (n_number_pattern, dict(start=5, jumps=[1, 4, 2], shown=7)),
+        (n_position_from_right, dict(n=15, left=9, name="Bình")),
+        (a_cake, dict(big=5, small=8, seed=71, who=("cô", "Aunt"))),
+        (a_midpoint, dict(a=16, b=38)),
+        (a_count_shapes, dict(kind="heart", counts={"heart": 7, "circle": 6, "star": 5}, seed=72)),
+        (a_weight, dict(total=42, mother=29, animal_vi="hươu", animal_en="deer")),
+        # B · 4 điểm
+        (n_maze_shortest, dict(rows=5, cols=5, blocked=[(0, 3), (1, 1), (1, 3), (2, 1), (3, 3)])),
+        (n_fold_punches, dict(rows=8, cols=4, folds=["H"], punch=(1, 2))),
+        (n_cube_layers, dict(heights=[[3, 1, 2], [1, 2, 2]])),
+        (n_latin4, dict(symbols=[3, 1, 4, 2], offset=2, target=(2, 0))),
+        (n_schedule, dict(day=6, start=23 * 60, duration=150)),
+        (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (1, 0), (1, 1), (1, 2), (2, 2), (3, 2)])),
+        (b_symbols, dict(mode="two", s1="star", n1=4, v1=3, s2="circle", n2=3, v2=5, ask=["star", "circle", "circle"])),
+        (b_cookies, dict(cookies=29, kids=6)),
+        # C · 5 điểm
+        (n_maze_shortest, dict(rows=6, cols=5, blocked=[(0, 2), (1, 2), (2, 0), (2, 3), (3, 1), (4, 3)])),
+        (n_fold_punches, dict(rows=8, cols=4, folds=["H", "H"], punch=(1, 1))),
+        (n_cube_layers, dict(heights=[[4, 2, 3], [2, 4, 1], [3, 1, 4]])),
+        (n_latin4, dict(symbols=[4, 2, 3, 1], offset=0, target=(3, 3))),
+        (n_polyomino_perimeter, dict(cells=[(0, 1), (1, 0), (1, 1), (1, 2), (2, 0), (2, 2), (3, 0), (3, 1), (3, 2), (4, 1)])),
+        (n_schedule, dict(day=2, start=18 * 60 + 30, duration=55 * 60)),
+        (c_two_kinds, dict(n=14, total=38, a=2, b=4, ask="big", unit_vi="con", feat_vi="chân",
+                           vi="Trong sân có 14 con gà và chó, tổng cộng 38 chân. Có bao nhiêu con chó?",
+                           en="There are 14 chickens and dogs in a yard, with 38 legs altogether. How many dogs are there?")),
+        (c_snail, dict(H=17, up=5, down=2)),
+    ],
+    # ---------------------------------------------------------------- Đề 8
+    [
+        # A · 3 điểm
+        (n_domino_total, dict(pairs=[(1, 4), (3, 3), (6, 2), (5, 0), (2, 1), (4, 2)])),
+        (n_coin_total, dict(coins=[2, 2, 5, 5, 10, 10])),
+        (n_number_pattern, dict(start=3, jumps=[5, 2], shown=8)),
+        (n_position_from_right, dict(n=11, left=7, name="An")),
+        (a_pattern, dict(unit=["triangle", "circle", "circle", "star"], shown=9, k=26)),
+        (a_clock, dict(h=2, m=30, add=120)),
+        (a_ladybug_fly, dict(others=[1, 3, 5, 6], flyer=2)),
+        (a_ages, dict(a=7, diff=4, name="Na")),
+        # B · 4 điểm
+        (n_maze_shortest, dict(rows=4, cols=6, blocked=[(0, 4), (1, 1), (1, 4), (2, 3)])),
+        (n_fold_punches, dict(rows=4, cols=8, folds=["V"], punch=(3, 1))),
+        (n_cube_layers, dict(heights=[[2, 2, 1, 3], [1, 3, 2, 1]])),
+        (n_latin4, dict(symbols=[2, 1, 4, 3], offset=3, target=(0, 3))),
+        (n_schedule, dict(day=3, start=20 * 60 + 15, duration=345)),
+        (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (2, 0), (2, 1), (2, 2)])),
+        (b_paint, dict(rows=6, cols=6, rows_painted=[1, 6], cols_painted=["B", "E"])),
+        (b_digits, dict(lo=30, hi=80, digits=[3, 5, 7])),
+        # C · 5 điểm
+        (n_maze_shortest, dict(rows=5, cols=7, blocked=[(0, 3), (1, 1), (1, 5), (2, 3), (3, 1), (3, 5)])),
+        (n_fold_punches, dict(rows=4, cols=8, folds=["V", "V"], punch=(2, 0))),
+        (n_cube_layers, dict(heights=[[1, 3, 5], [4, 2, 3], [2, 4, 1]])),
+        (n_latin4, dict(symbols=[1, 3, 2, 4], offset=1, target=(1, 0))),
+        (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 2), (3, 0), (3, 1), (3, 2)])),
+        (n_schedule, dict(day=0, start=6 * 60 + 45, duration=73 * 60)),
+        (c_grid_paths, dict(rows=4, cols=5, blocked=[(1, 1), (2, 3)])),
+        (c_erase, dict(N=13, S=35)),
+    ],
+    # ---------------------------------------------------------------- Đề 9
+    [
+        # A · 3 điểm
+        (n_domino_total, dict(pairs=[(0, 6), (2, 4), (1, 5), (3, 2), (6, 3)])),
+        (n_coin_total, dict(coins=[1, 2, 5, 10, 10, 10])),
+        (n_number_pattern, dict(start=10, jumps=[3, 1, 2], shown=8)),
+        (n_position_from_right, dict(n=16, left=6, name="Hoa")),
+        (a_most_shape, dict(kind="star", others=[3, 5, 4, 6], max=8, seed=91)),
+        (a_day, dict(mode="yesterday->tomorrow", day=5)),
+        (a_stairs, dict(S=18, a=4, b=2)),
+        (a_equalize, dict(x=14, y=32, a="Tú", b="Vy", item_vi="mảnh ghép", item_en="puzzle pieces")),
+        # B · 4 điểm
+        (n_maze_shortest, dict(rows=6, cols=4, blocked=[(1, 0), (1, 2), (2, 2), (3, 1), (4, 1)])),
+        (n_fold_punches, dict(rows=8, cols=8, folds=["H"], punch=(2, 6))),
+        (n_cube_layers, dict(heights=[[1, 4, 2], [2, 1, 3], [1, 2, 1]])),
+        (n_latin4, dict(symbols=[4, 1, 2, 3], offset=2, target=(2, 2))),
+        (n_schedule, dict(day=5, start=9 * 60 + 30, duration=16 * 60)),
+        (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (1, 1), (1, 2), (2, 2), (2, 3), (3, 3), (3, 4), (4, 4)])),
+        (b_half_grid, dict(rows=6, cols=8, colored=[(0, 0), (0, 4), (1, 2), (2, 5), (3, 1), (4, 3), (5, 6)])),
+        (b_time, dict(h=8, m=30, delta=270)),
+        # C · 5 điểm
+        (n_maze_shortest, dict(rows=7, cols=5, blocked=[(0, 2), (1, 2), (2, 0), (2, 3), (3, 3), (4, 1), (5, 1)])),
+        (n_fold_punches, dict(rows=8, cols=8, folds=["H", "V"], punch=(1, 2))),
+        (n_cube_layers, dict(heights=[[5, 2, 4], [3, 5, 1], [2, 3, 4]])),
+        (n_latin4, dict(symbols=[3, 4, 2, 1], offset=0, target=(3, 1))),
+        (n_polyomino_perimeter, dict(cells=[(0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (1, 3), (2, 0), (2, 3), (3, 0), (3, 1), (3, 2), (3, 3)])),
+        (n_schedule, dict(day=6, start=14 * 60, duration=82 * 60 + 30)),
+        (c_cross, dict(nums=[2, 3, 5, 8, 9])),
+        (c_candy, dict(end_a=16, end_b=12, ask="b", name_a="Lan", name_b="Minh")),
+    ],
+    # ---------------------------------------------------------------- Đề 10
+    [
+        # A · 3 điểm
+        (n_domino_total, dict(pairs=[(5, 5), (4, 3), (2, 6), (1, 1), (0, 4), (3, 1)])),
+        (n_coin_total, dict(coins=[1, 1, 2, 2, 5, 10, 10, 10])),
+        (n_number_pattern, dict(start=1, jumps=[2, 4, 3], shown=9)),
+        (n_position_from_right, dict(n=18, left=13, name="Minh")),
+        (a_grid_missing, dict(n=6, missing=[(0, 0), (0, 5), (1, 2), (2, 4), (3, 1), (4, 3), (5, 0), (5, 5)])),
+        (a_clock, dict(h=5, m=0, add=150)),
+        (a_largest_below, dict(n=50, exprs=["28 + 20", "61 − 10", "35 + 14", "70 − 20", "30 + 17"])),
+        (a_weight, dict(total=68, mother=49, animal_vi="hải cẩu", animal_en="seal")),
+        # B · 4 điểm
+        (n_maze_shortest, dict(rows=5, cols=8, blocked=[(0, 5), (1, 1), (1, 5), (2, 3), (3, 1), (3, 6)])),
+        (n_fold_punches, dict(rows=8, cols=4, folds=["H"], punch=(0, 3))),
+        (n_cube_layers, dict(heights=[[3, 2, 4], [2, 3, 1], [1, 1, 2]])),
+        (n_latin4, dict(symbols=[2, 3, 4, 1], offset=1, target=(0, 0))),
+        (n_schedule, dict(day=0, start=11 * 60, duration=38 * 60)),
+        (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (0, 2), (1, 2), (2, 0), (2, 1), (2, 2), (3, 0), (4, 0), (4, 1), (4, 2), (4, 3), (3, 3)])),
+        (b_glue, dict(cells=[(0, 0), (0, 1), (1, 0), (1, 1), (1, 2), (2, 2), (2, 3), (3, 3)])),
+        (b_calendar, dict(start=4, day=29, month=11)),
+        # C · 5 điểm
+        (n_maze_shortest, dict(rows=6, cols=8, blocked=[(0, 3), (1, 1), (1, 6), (2, 3), (3, 0), (3, 5), (4, 2), (4, 6)])),
+        (n_fold_punches, dict(rows=8, cols=8, folds=["V", "H", "V"], punch=(2, 0))),
+        (n_cube_layers, dict(heights=[[4, 5, 2], [3, 2, 5], [1, 4, 3], [2, 1, 4]])),
+        (n_latin4, dict(symbols=[1, 4, 3, 2], offset=3, target=(2, 3))),
+        (n_polyomino_perimeter, dict(cells=[(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 3), (2, 0), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (4, 1), (4, 2)])),
+        (n_schedule, dict(day=3, start=17 * 60 + 15, duration=103 * 60)),
+        (c_flags, dict(mode="trees", n=0, gap=4, length=40, sides=2)),
+        (c_digits, dict(digits=[2, 3, 6, 8])),
+    ],
+])
+
+
+EXPECTED_EXAMS = 10
+QUESTIONS_PER_EXAM = 24
+
 
 def build():
+    if len(EXAMS) != EXPECTED_EXAMS:
+        raise BuildError(f"expected {EXPECTED_EXAMS} exams, got {len(EXAMS)}")
     questions = []
     templates = []
     letter_stats = {}
     for e, plan in enumerate(EXAMS, start=1):
-        if len(plan) != 24:
+        if len(plan) != QUESTIONS_PER_EXAM:
             raise BuildError(f"exam {e} has {len(plan)} questions")
         rng = random.Random(1000 + e)
         targets = [0, 1, 2, 3, 4] * 5
@@ -2066,6 +2566,10 @@ def build():
                 raise BuildError(f"e{e} q{i}: options invalid {opts}")
             if not 0 <= q["answer"] < 5:
                 raise BuildError(f"e{e} q{i}: answer index")
+            if not q["vi"].strip() or not q["en"].strip():
+                raise BuildError(f"e{e} q{i}: bilingual stem required")
+            if not isinstance(q["expl"], list) or len(q["expl"]) < 2 or any(not step.strip() for step in q["expl"]):
+                raise BuildError(f"e{e} q{i}: explanation needs at least 2 non-empty steps")
             section, points = ("A", 3) if i <= 8 else ("B", 4) if i <= 16 else ("C", 5)
             qid = f"ai-e{e}-q{i:02d}"
             image_url = None
@@ -2105,7 +2609,7 @@ def build():
             "id": f"tpl-ai-{e:02d}", "slug": f"de-ai-{e}", "title": f"Đề AI số {e}",
             "position": 100 + e, "tag": "ai_generated", "question_ids": ids,
         })
-        print(f"Đề AI {e}: topics={topics} letters={dict(sorted(letter_stats[e].items()))}")
+        print(f"AI exam {e}: topics={topics} letters={dict(sorted(letter_stats[e].items()))}")
 
     stems = [q["stem_vi"] + "|" + "|".join(o["text"] for o in q["options"]) for q in questions]
     if len(set(stems)) != len(stems):

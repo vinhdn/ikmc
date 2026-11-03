@@ -445,7 +445,7 @@ export function createApp(db) {
   app.get('/api/v1/practice/questions', (request, response) => {
     const topic = typeof request.query.topic === 'string' ? request.query.topic : 'all';
     const year = request.query.year ? Number(request.query.year) : null;
-    const limit = Math.min(50, Math.max(1, Number(request.query.limit) || 20));
+    const limit = Math.min(80, Math.max(1, Number(request.query.limit) || 20));
     const origin = typeof request.query.origin === 'string' ? request.query.origin : 'official';
     const section = typeof request.query.section === 'string' ? request.query.section : null;
     if (!['official', 'ai'].includes(origin)) throw apiError(400, 'INVALID_ORIGIN', 'Nguồn câu hỏi không hợp lệ.');
