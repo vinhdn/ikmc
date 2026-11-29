@@ -360,3 +360,42 @@ test('retired AI questions leave practice but stay readable in an in-progress at
   }
   assert.equal(db.prepare('SELECT status FROM questions WHERE id=?').get(retiredId).status, 'published');
 });
+
+test('template stats count finished attempts and keep the best score per exam', async () => {
+  const unauthed = await fetch(`${baseUrl}/api/v1/me/template-stats`);
+  assert.equal(unauthed.status, 401);
+
+  const { token } = await (await fetch(`${baseUrl}/api/v1/auth/register`, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ username: `hs_stats_${Date.now()}`, password: 'matkhau123' }),
+  })).json();
+  const auth = { 'content-type': 'application/json', authorization: `Bearer ${token}` };
+  const start = async (body) => (await fetch(`${baseUrl}/api/v1/exams`, { method: 'POST', headers: auth, body: JSON.stringify(body) })).json();
+  const submit = (exam, answers) => fetch(`${baseUrl}/api/v1/attempts/${exam.attemptId}/submit`, {
+    method: 'POST', headers: { ...auth, 'x-attempt-token': exam.attemptToken }, body: JSON.stringify({ answers }),
+  });
+
+  const first = await start({ templateId: 'tpl-ai-01' });
+  await submit(first, {});
+  const second = await start({ templateId: 'tpl-ai-01' });
+  const allCorrect = Object.fromEntries(second.questions.map((question) => [
+    question.id, db.prepare('SELECT correct_option FROM questions WHERE id=?').get(question.id).correct_option,
+  ]));
+  await submit(second, allCorrect);
+  await start({});
+
+  const response = await fetch(`${baseUrl}/api/v1/me/template-stats`, { headers: auth });
+  assert.equal(response.status, 200);
+  const { items } = await response.json();
+  const ai01 = items.find((item) => item.templateId === 'tpl-ai-01');
+  assert.equal(ai01.completedCount, 2);
+  assert.equal(ai01.bestScore, 120);
+  assert.equal(ai01.bestMaxScore, 120);
+  assert.equal(ai01.inProgress, false);
+  assert.ok(ai01.lastCompletedAt);
+  const random = items.find((item) => item.templateId === null);
+  assert.equal(random.completedCount, 0);
+  assert.equal(random.bestScore, null);
+  assert.equal(random.inProgress, true);
+  assert.equal(items.some((item) => item.templateId === 'tpl-01'), false);
+});

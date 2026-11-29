@@ -1122,6 +1122,65 @@ h3 {
   font-size: 13px;
   margin-bottom: 12px;
 }
+.template-card {
+  display: flex;
+  flex-direction: column;
+}
+.template-card .btn {
+  margin-top: auto;
+}
+.custom-exam-body {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* ---------- Per-exam stats ---------- */
+.template-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+.template-stats.empty {
+  color: var(--muted);
+  font-style: italic;
+}
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--secondary-soft);
+  color: #1b5e20;
+  font-weight: 700;
+}
+.stat-pill.best {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+.stat-pill.doing {
+  background: #fef3c7;
+  color: #92400e;
+}
+.stat-date {
+  width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+.custom-exam-card .template-stats {
+  margin: 8px 0 0;
+}
+.stats-login-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-weight: 700;
+}
 
 /* ---------- History ---------- */
 .history-list {

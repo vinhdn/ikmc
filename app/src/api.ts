@@ -122,6 +122,16 @@ export interface AttemptHistoryItem {
   maxScore: number | null;
 }
 
+export interface TemplateStats {
+  /** null = đề ngẫu nhiên (không gắn đề dựng sẵn). */
+  templateId: string | null;
+  completedCount: number;
+  bestScore: number | null;
+  bestMaxScore: number | null;
+  lastCompletedAt: string | null;
+  inProgress: boolean;
+}
+
 const AUTH_TOKEN_KEY = 'ikmc:auth-token';
 const AUTH_USER_KEY = 'ikmc:auth-user';
 const ACTIVE_ATTEMPT_KEY = 'ikmc:active-attempt';
@@ -221,6 +231,11 @@ export async function getExamTemplates(): Promise<ExamTemplate[]> {
 
 export async function getMyAttempts(): Promise<AttemptHistoryItem[]> {
   const data = await requestJson<{ items: AttemptHistoryItem[] }>('/api/v1/me/attempts');
+  return data.items;
+}
+
+export async function getMyTemplateStats(): Promise<TemplateStats[]> {
+  const data = await requestJson<{ items: TemplateStats[] }>('/api/v1/me/template-stats');
   return data.items;
 }
 

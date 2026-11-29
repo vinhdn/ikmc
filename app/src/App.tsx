@@ -119,7 +119,9 @@ export default function App() {
         />
       )}
 
-      {screen === 'picker' && <ExamPickerScreen onStart={startExam} onHome={() => setScreen('home')} />}
+      {screen === 'picker' && (
+        <ExamPickerScreen onStart={startExam} onHome={() => setScreen('home')} onOpenAuth={() => setScreen('auth')} />
+      )}
 
       {screen === 'auth' && <AuthScreen onAuthed={handleAuthed} onHome={() => setScreen('home')} />}
 

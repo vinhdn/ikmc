@@ -570,6 +570,39 @@ export function createApp(db) {
     });
   });
 
+  // Per-exam summary for the picker: how many times the child finished each exam and the best score.
+  // Attempts without a template (random exams) are grouped under templateId = null.
+  app.get('/api/v1/me/template-stats', (request, response) => {
+    const user = requireUser(db, request);
+    const rows = db.prepare(`
+      SELECT a.exam_template_id AS templateId, a.status, a.total_score AS totalScore,
+             a.expires_at AS expiresAt, COALESCE(a.submitted_at, a.started_at) AS finishedAt,
+             (SELECT SUM(q.points) FROM attempt_questions aq JOIN questions q ON q.id = aq.question_id WHERE aq.attempt_id = a.id) AS pointsSum
+      FROM attempts a
+      WHERE a.user_id = ? AND a.mode = 'exam'
+    `).all(user.id);
+    const now = Date.now();
+    const stats = new Map();
+    for (const row of rows) {
+      const key = row.templateId ?? null;
+      const item = stats.get(key) ?? {
+        templateId: key, completedCount: 0, bestScore: null, bestMaxScore: null, lastCompletedAt: null, inProgress: false,
+      };
+      if (row.status === 'submitted' || row.status === 'expired') {
+        item.completedCount += 1;
+        if (item.bestScore === null || row.totalScore > item.bestScore) {
+          item.bestScore = row.totalScore;
+          item.bestMaxScore = row.pointsSum ? BASE_SCORE + row.pointsSum : null;
+        }
+        if (!item.lastCompletedAt || row.finishedAt > item.lastCompletedAt) item.lastCompletedAt = row.finishedAt;
+      } else if (row.status === 'in_progress' && row.expiresAt && Date.parse(row.expiresAt) > now) {
+        item.inProgress = true;
+      }
+      stats.set(key, item);
+    }
+    response.json({ items: [...stats.values()] });
+  });
+
   app.post('/api/v1/exams', rateLimit({ windowMs: 60_000, limit: 20 }), (request, response) => {
     const input = examSchema.parse(request.body ?? {});
     const user = currentUser(db, request);
