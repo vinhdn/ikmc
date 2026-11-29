@@ -277,6 +277,8 @@ export function seedAiExams(db, file = path.join(__dirname, 'data/ai_exams.seed.
     INSERT INTO exam_templates(id, slug, title, position, tag) VALUES (@id, @slug, @title, @position, @tag)
     ON CONFLICT(id) DO UPDATE SET slug=excluded.slug, title=excluded.title, position=excluded.position, tag=excluded.tag
   `);
+  // Questions dropped from the AI set stay in the DB (old attempts point at them) but leave practice and stats.
+  const retireStmt = db.prepare("UPDATE questions SET status='archived', updated_at=CURRENT_TIMESTAMP WHERE id=? AND origin='ai' AND status<>'archived'");
   const clearTemplate = db.prepare('DELETE FROM exam_template_questions WHERE template_id=?');
   const templateQuestionStmt = db.prepare('INSERT INTO exam_template_questions(template_id, question_id, position) VALUES (?, ?, ?)');
 
@@ -290,6 +292,7 @@ export function seedAiExams(db, file = path.join(__dirname, 'data/ai_exams.seed.
       });
       for (const option of question.options) optionStmt.run({ ...option, question_id: question.id });
     }
+    for (const retired of payload.retired ?? []) retireStmt.run(retired.id);
     for (const template of payload.templates) {
       templateStmt.run(template);
       clearTemplate.run(template.id);
@@ -305,7 +308,7 @@ function publicQuestion(db, id) {
            q.stem, q.stem_vi, q.image_url, q.origin, s.title AS source_title,
            s.source_pdf_url
     FROM questions q JOIN exam_sources s ON s.id=q.source_id
-    WHERE q.id=? AND q.status='published' AND q.answer_verified=1
+    WHERE q.id=? AND q.status IN ('published', 'archived') AND q.answer_verified=1
   `).get(id);
   if (!row) return null;
   const options = db.prepare(`

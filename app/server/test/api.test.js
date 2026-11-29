@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
-import { createApp, initDatabase } from '../index.js';
+import { createApp, initDatabase, seedAiExams } from '../index.js';
 
 const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ikmc-api-'));
 const dbPath = path.join(tempDir, 'test.sqlite');
@@ -114,12 +114,12 @@ test('10 pre-built exam templates are seeded with 24 questions each', () => {
   }
 });
 
-test('exam-templates endpoint lists 10 official and 10 AI templates', async () => {
+test('exam-templates endpoint lists 10 official and 15 AI templates', async () => {
   const response = await fetch(`${baseUrl}/api/v1/exam-templates`);
   assert.equal(response.status, 200);
   const body = await response.json();
   assert.equal(body.items.filter((item) => !item.tag).length, 10);
-  assert.equal(body.items.filter((item) => item.tag === 'ai_generated').length, 10);
+  assert.equal(body.items.filter((item) => item.tag === 'ai_generated').length, 15);
   assert.equal(body.items[0].title, 'Đề luyện tập số 1');
 });
 
@@ -259,9 +259,9 @@ test('a logged-in user can mint a fresh resume token for their own in-progress a
   assert.equal(resumedWithNewToken.status, 200);
 });
 
-test('AI generate exams: 10 tagged templates with 24 questions split 8/8/8 by difficulty', () => {
+test('AI generate exams: 15 tagged templates with 24 questions split 8/8/8 by difficulty', () => {
   const templates = db.prepare("SELECT id FROM exam_templates WHERE tag='ai_generated' ORDER BY position").all();
-  assert.equal(templates.length, 10);
+  assert.equal(templates.length, 15);
   for (const template of templates) {
     const rows = db.prepare(`
       SELECT q.points, q.origin, q.correct_option, q.explanation_json
@@ -317,8 +317,8 @@ test('practice can draw AI questions filtered by difficulty, with explanations o
   })).json();
   assert.ok(check.explanation.length >= 2);
   const meta = await (await fetch(`${baseUrl}/api/v1/meta`)).json();
-  assert.equal(meta.ai.published, 240);
-  assert.deepEqual(meta.ai.sections.map((row) => row.count), [80, 80, 80]);
+  assert.equal(meta.ai.published, 360);
+  assert.deepEqual(meta.ai.sections.map((row) => row.count), [120, 120, 120]);
   const bad = await fetch(`${baseUrl}/api/v1/practice/questions?origin=hack`);
   assert.equal(bad.status, 400);
 });
@@ -332,4 +332,31 @@ test('AI solutions endpoint lists answers and steps for AI templates only', asyn
   assert.ok(body.items.every((item) => ['A', 'B', 'C', 'D', 'E'].includes(item.correctOption) && item.explanation.length >= 2));
   const official = await fetch(`${baseUrl}/api/v1/ai/solutions/tpl-01`);
   assert.equal(official.status, 404);
+});
+
+test('retired AI questions leave practice but stay readable in an in-progress attempt', async () => {
+  const exam = await (await fetch(`${baseUrl}/api/v1/exams`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ templateId: 'tpl-ai-03' }),
+  })).json();
+  const retiredId = exam.questions[0].id;
+  const payloadFile = path.join(tempDir, 'ai-retire.json');
+  fs.writeFileSync(payloadFile, JSON.stringify({
+    source: { id: 'src-ai-v1', slug: 'ai-generate-v1', title: 'AI', year: null, language: 'bilingual', kind: 'practice',
+      source_pdf_url: '', page_count: 1, question_count: 0, review_status: 'reviewed' },
+    questions: [], templates: [], retired: [{ id: retiredId, image_url: null }],
+  }));
+  try {
+    seedAiExams(db, payloadFile);
+    assert.equal(db.prepare('SELECT status FROM questions WHERE id=?').get(retiredId).status, 'archived');
+    const meta = await (await fetch(`${baseUrl}/api/v1/meta`)).json();
+    assert.equal(meta.ai.published, 359);
+    const resumed = await (await fetch(`${baseUrl}/api/v1/attempts/${exam.attemptId}`, {
+      headers: { 'x-attempt-token': exam.attemptToken },
+    })).json();
+    assert.equal(resumed.questions[0].id, retiredId);
+    assert.ok(resumed.questions[0].options.length === 5);
+  } finally {
+    seedAiExams(db);
+  }
+  assert.equal(db.prepare('SELECT status FROM questions WHERE id=?').get(retiredId).status, 'published');
 });

@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Build the "AI generate" set: 10 exams x 24 questions (IKMC Pre-Ecolier, lớp 1-2).
+"""Build the "AI generate" set: 15 exams x 24 questions (IKMC Pre-Ecolier, lớp 1-2).
 
-Each question is a variant of a question type found in the official 2014-2023 bank.
+Đề 1-10 are variants of question types found in the official 2014-2023 bank; repeated types
+(same archetype more than twice, or the same wording with only the numbers changed) are
+replaced by TIMO / HKIMO style archetypes from scripts/ai_v2/. Đề 11-15 come only from ai_v2.
+Replaced questions get a new id (…-v2); the old ones are listed under "retired" and archived.
 Answers are always computed by code from the same parameters that draw the figure,
 and the build aborts if any option set is ambiguous (duplicate options, answer not
 unique, puzzle with more than one solution).
@@ -3649,102 +3652,267 @@ EXAMS.extend([
 ])
 
 
-EXPECTED_EXAMS = 10
+
+LEGACY_EXAMS = 10          # Đề 1–10 (plans above)
+NEW_EXAMS = 5              # Đề 11–15, built only from ai_v2 (TIMO / HKIMO style) archetypes
 QUESTIONS_PER_EXAM = 24
+MAX_ARCHETYPE_USES = 2     # a legacy archetype may appear in at most 2 of the 15 exams
+V2_MODULES = ["logic", "arithmetic", "number_theory", "geometry", "combinatorics"]
+# Uses dropped because another module already covers the same question type
+# (archetype -> use indexes, or "all").
+V2_SKIP = {
+    "ta_intervals": "all",   # saw cuts / trees / floors: covered by tc_saw_log, tg_fence, tc_floors
+    "tn_sticks": "all",      # digit matchsticks: covered by tl_matchsticks
+    "tg_cuts": {0, 2},       # ribbon snips / log sawing: covered by tc_saw_log
+    "tg_fence": {1},         # posts around a square garden: covered by tc_trees_loop
+    "ta_cards": {1},         # largest − smallest from cards: covered by tn_digit_cards
+}
+CATEGORY_VI = {
+    "logic": "Tư duy logic", "arithmetic": "Số học", "number_theory": "Lý thuyết số",
+    "geometry": "Hình học", "combinatorics": "Tổ hợp",
+}
+
+
+def norm_stem(stem: str) -> str:
+    """Two stems that only differ in their numbers count as the same question."""
+    import re
+    return re.sub(r"\d+", "#", stem).strip()
+
+
+def section_of(i):
+    return ("A", 3) if i <= 8 else ("B", 4) if i <= 16 else ("C", 5)
+
+
+def slot_targets(e):
+    rng = random.Random(1000 + e)
+    targets = [0, 1, 2, 3, 4] * 5
+    rng.shuffle(targets)
+    return targets
+
+
+def load_v2_pool():
+    import importlib
+    import sys
+    # Let ai_v2 modules `from build_ai_exams import ...` without re-executing this file.
+    sys.modules.setdefault("build_ai_exams", sys.modules[__name__])
+    pool = []
+    for name in V2_MODULES:
+        mod = importlib.import_module(f"ai_v2.{name}")
+        for arch in mod.ARCHETYPES:
+            skip = V2_SKIP.get(arch["fn"].__name__, set())
+            for u, (section, params) in enumerate(arch["uses"]):
+                if skip == "all" or u in skip:
+                    continue
+                pool.append(SimpleNamespace(fn=arch["fn"], category=name, section=section,
+                                            params=params, use=u))
+    return pool
+
+
+def legacy_keep_ids(generated):
+    """Decide which legacy questions survive.
+
+    * an archetype keeps at most MAX_ARCHETYPE_USES questions, preferring one in Đề 1–5 and one in Đề 6–10;
+    * no two surviving questions may share a stem template (same wording, only numbers changed).
+    """
+    by_arch = {}
+    for g in generated:
+        by_arch.setdefault(g["fn"].__name__, []).append(g)
+    keep = set()
+    for items in by_arch.values():
+        first = [g for g in items if g["e"] <= 5]
+        second = [g for g in items if g["e"] > 5]
+        chosen = first[:1] + second[:1] if first and second else items[:MAX_ARCHETYPE_USES]
+        keep |= {g["qid"] for g in chosen[:MAX_ARCHETYPE_USES]}
+    seen = set()
+    survivors = set()
+    for g in generated:
+        n = norm_stem(g["q"]["vi"])
+        if g["qid"] in keep and n not in seen:
+            seen.add(n)
+            survivors.add(g["qid"])
+    return survivors
+
+
+def allocate(slots, pool):
+    """Greedy, deterministic assignment of v2 pool items to (exam, index, section) slots.
+
+    Rules: an archetype at most once per exam; spread categories evenly inside each exam;
+    prefer archetypes with more unused uses so every archetype gets spread over different exams.
+    """
+    rng = random.Random(2026)
+    order = list(range(len(pool)))
+    rng.shuffle(order)
+    rank = {k: r for r, k in enumerate(order)}
+    free = set(range(len(pool)))
+    exam_arch = {}
+    exam_cat = {}
+    remaining = {}
+    for k in free:
+        remaining[pool[k].fn.__name__] = remaining.get(pool[k].fn.__name__, 0) + 1
+    out = {}
+    for e, i, section in slots:
+        cands = [k for k in free if pool[k].section == section and pool[k].fn.__name__ not in exam_arch.get(e, set())]
+        if not cands:
+            short = sum(1 for s in slots if s[2] == section)
+            have = sum(1 for p in pool if p.section == section)
+            raise BuildError(f"v2 pool exhausted for section {section} at exam {e} q{i} (need {short}, have {have})")
+        cats = exam_cat.setdefault(e, {})
+        k = min(cands, key=lambda k: (cats.get(pool[k].category, 0), -remaining[pool[k].fn.__name__], rank[k]))
+        free.discard(k)
+        remaining[pool[k].fn.__name__] -= 1
+        exam_arch.setdefault(e, set()).add(pool[k].fn.__name__)
+        cats[pool[k].category] = cats.get(pool[k].category, 0) + 1
+        out[(e, i)] = pool[k]
+    return out
 
 
 def build():
-    if len(EXAMS) != EXPECTED_EXAMS:
-        raise BuildError(f"expected {EXPECTED_EXAMS} exams, got {len(EXAMS)}")
-    questions = []
-    templates = []
-    letter_stats = {}
+    if len(EXAMS) != LEGACY_EXAMS:
+        raise BuildError(f"expected {LEGACY_EXAMS} legacy exams, got {len(EXAMS)}")
+    total_exams = LEGACY_EXAMS + NEW_EXAMS
+
+    # 1) Generate the legacy plans, then decide which questions survive.
+    generated = []
     for e, plan in enumerate(EXAMS, start=1):
         if len(plan) != QUESTIONS_PER_EXAM:
             raise BuildError(f"exam {e} has {len(plan)} questions")
-        rng = random.Random(1000 + e)
-        targets = [0, 1, 2, 3, 4] * 5
-        rng.shuffle(targets)
-        out_dir = IMG_ROOT / f"e{e}"
-        out_dir.mkdir(parents=True, exist_ok=True)
-        for stale in out_dir.glob("q*.svg"):
-            stale.unlink()
-        ids = []
-        topics = {}
+        targets = slot_targets(e)
         for i, (fn, params) in enumerate(plan, start=1):
-            q = fn(params, targets[i - 1])
-            opts = q["options"]
-            if len(opts) != 5 or len(set(opts)) != 5:
-                raise BuildError(f"e{e} q{i}: options invalid {opts}")
-            if not 0 <= q["answer"] < 5:
-                raise BuildError(f"e{e} q{i}: answer index")
-            if not q["vi"].strip() or not q["en"].strip():
-                raise BuildError(f"e{e} q{i}: bilingual stem required")
-            if not isinstance(q["expl"], list) or len(q["expl"]) < 2 or any(not step.strip() for step in q["expl"]):
-                raise BuildError(f"e{e} q{i}: explanation needs at least 2 non-empty steps")
-            section, points = ("A", 3) if i <= 8 else ("B", 4) if i <= 16 else ("C", 5)
-            qid = f"ai-e{e}-q{i:02d}"
-            image_url = None
-            if q["svg"]:
-                (out_dir / f"q{i:02d}.svg").write_text(q["svg"], encoding="utf-8")
-                # Content hash busts the 30-day immutable cache when a figure changes.
-                digest = hashlib.sha256(q["svg"].encode("utf-8")).hexdigest()[:10]
-                image_url = f"/question-images/ai/e{e}/q{i:02d}.svg?v={digest}"
-            letter = LETTERS[q["answer"]]
-            letter_stats.setdefault(e, {}).setdefault(letter, 0)
-            letter_stats[e][letter] += 1
-            topics[q["topic"]] = topics.get(q["topic"], 0) + 1
-            questions.append({
-                "id": qid,
-                "canonical_hash": qid,
-                "source_id": "src-ai-v1",
-                "source_question_number": (e - 1) * 24 + i,
-                "source_page": 1,
-                "year": None,
-                "section": section,
-                "points": points,
-                "topic": q["topic"],
-                "stem": q["en"],
-                "stem_vi": q["vi"],
-                "image_url": image_url,
-                "correct_option": letter,
-                "explanation": q["expl"],
-                "status": "published",
-                "answer_verified": True,
-                "answer_source": (
+            generated.append(dict(e=e, i=i, fn=fn, qid=f"ai-e{e}-q{i:02d}", q=fn(params, targets[i - 1])))
+    survivors = legacy_keep_ids(generated)
+
+    # 2) Slots to fill from the v2 pool: replaced legacy questions + every slot of the new exams.
+    slots = [(e, i, section_of(i)[0]) for e in range(LEGACY_EXAMS + 1, total_exams + 1) for i in range(1, 25)]
+    slots += [(g["e"], g["i"], section_of(g["i"])[0]) for g in generated if g["qid"] not in survivors]
+    assigned = allocate(slots, load_v2_pool())
+
+    # 3) Assemble every exam.
+    entries = []  # (e, i, qid, number, fn_name, q, provenance, svg_name)
+    legacy = {(g["e"], g["i"]): g for g in generated}
+    for e in range(1, total_exams + 1):
+        targets = slot_targets(e)
+        for i in range(1, QUESTIONS_PER_EXAM + 1):
+            g = legacy.get((e, i))
+            if g and g["qid"] in survivors:
+                fn = g["fn"]
+                src = (
                     f"AI generate: biến thể từ Chuyên đề 12 – Các chuyên đề chọn lọc Cấp độ 1; đáp án tính bằng code ({fn.__name__})"
                     if fn.__name__.startswith("k_") or (e >= 6 and i > 16)
                     else f"AI generate: đáp án tính bằng code ({fn.__name__}), đã kiểm tra lại bằng lời giải độc lập"
-                ),
-                "origin": "ai",
-                "options": [
-                    {"key": LETTERS[k], "text": opts[k], "image_url": None, "sort_order": k + 1}
-                    for k in range(5)
-                ],
-            })
-            ids.append(qid)
-        templates.append({
-            "id": f"tpl-ai-{e:02d}", "slug": f"de-ai-{e}", "title": f"Đề AI số {e}",
-            "position": 100 + e, "tag": "ai_generated", "question_ids": ids,
-        })
-        print(f"AI exam {e}: topics={topics} letters={dict(sorted(letter_stats[e].items()))}")
+                )
+                entries.append((e, i, g["qid"], (e - 1) * 24 + i, g["q"], src, f"q{i:02d}.svg"))
+                continue
+            item = assigned[(e, i)]
+            q = item.fn(item.params, targets[i - 1])
+            src = (f"AI generate v2: dạng TIMO/HKIMO · {CATEGORY_VI[item.category]}; "
+                   f"đáp án tính bằng code ({item.fn.__name__}), kiểm tra lại bằng lời giải độc lập")
+            if g:  # replaced legacy slot: new id so old attempts keep pointing at the old question
+                entries.append((e, i, f"ai-e{e}-q{i:02d}-v2", 1000 + (e - 1) * 24 + i, q, src, f"q{i:02d}-v2.svg"))
+            else:
+                entries.append((e, i, f"ai-e{e}-q{i:02d}", (e - 1) * 24 + i, q, src, f"q{i:02d}.svg"))
 
+    previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"questions": [], "retired": []}
+
+    questions = []
+    templates = {}
+    letter_stats = {}
+    topic_stats = {}
+    keep_files = {}
+    for e, i, qid, number, q, src, svg_name in entries:
+        opts = q["options"]
+        if len(opts) != 5 or len(set(opts)) != 5:
+            raise BuildError(f"{qid}: options invalid {opts}")
+        if not 0 <= q["answer"] < 5:
+            raise BuildError(f"{qid}: answer index")
+        if not q["vi"].strip() or not q["en"].strip():
+            raise BuildError(f"{qid}: bilingual stem required")
+        if not isinstance(q["expl"], list) or len(q["expl"]) < 2 or any(not step.strip() for step in q["expl"]):
+            raise BuildError(f"{qid}: explanation needs at least 2 non-empty steps")
+        section, points = section_of(i)
+        out_dir = IMG_ROOT / f"e{e}"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        image_url = None
+        if q["svg"]:
+            (out_dir / svg_name).write_text(q["svg"], encoding="utf-8")
+            keep_files.setdefault(e, set()).add(svg_name)
+            # Content hash busts the 30-day immutable cache when a figure changes.
+            digest = hashlib.sha256(q["svg"].encode("utf-8")).hexdigest()[:10]
+            image_url = f"/question-images/ai/e{e}/{svg_name}?v={digest}"
+        letter = LETTERS[q["answer"]]
+        letter_stats.setdefault(e, {}).setdefault(letter, 0)
+        letter_stats[e][letter] += 1
+        topic_stats.setdefault(e, {}).setdefault(q["topic"], 0)
+        topic_stats[e][q["topic"]] += 1
+        questions.append({
+            "id": qid, "canonical_hash": qid, "source_id": "src-ai-v1", "source_question_number": number,
+            "source_page": 1, "year": None, "section": section, "points": points, "topic": q["topic"],
+            "stem": q["en"], "stem_vi": q["vi"], "image_url": image_url, "correct_option": letter,
+            "explanation": q["expl"], "status": "published", "answer_verified": True, "answer_source": src,
+            "origin": "ai",
+            "options": [{"key": LETTERS[k], "text": opts[k], "image_url": None, "sort_order": k + 1} for k in range(5)],
+        })
+        templates.setdefault(e, []).append(qid)
+
+    # 4) Quality gates across the whole set.
     stems = [q["stem_vi"] + "|" + "|".join(o["text"] for o in q["options"]) for q in questions]
     if len(set(stems)) != len(stems):
         raise BuildError("duplicate question across exams")
+    norms = {}
+    for q in questions:
+        n = norm_stem(q["stem_vi"])
+        if n in norms:
+            raise BuildError(f"{q['id']} repeats the wording of {norms[n]} (only numbers differ)")
+        norms[n] = q["id"]
+    arch_uses = {}
+    for q in questions:
+        name = q["answer_source"].rsplit("(", 1)[1].split(")")[0]
+        arch_uses.setdefault(name, []).append(q["id"])
+    for name, ids in arch_uses.items():
+        exams = [i.split("-")[1] for i in ids]
+        if len(set(exams)) != len(exams):
+            raise BuildError(f"archetype {name} used twice in one exam: {ids}")
+        limit = MAX_ARCHETYPE_USES if not name.startswith("t") else 4  # v2 uses each have their own context and twist
+        if len(ids) > limit:
+            raise BuildError(f"archetype {name} used {len(ids)} times: {ids}")
+
+    # 5) Questions that left the set are archived (kept in the DB for old attempts, hidden elsewhere).
+    current_ids = {q["id"] for q in questions}
+    retired = {r["id"]: r for r in previous.get("retired", [])}
+    for q in previous.get("questions", []):
+        if q["id"] not in current_ids:
+            retired[q["id"]] = {"id": q["id"], "image_url": q.get("image_url")}
+    retired = [r for rid, r in sorted(retired.items()) if rid not in current_ids]
+    for r in retired:
+        url = (r.get("image_url") or "").split("?")[0]
+        if url.startswith("/question-images/ai/"):
+            parts = url.split("/")
+            keep_files.setdefault(int(parts[-2][1:]), set()).add(parts[-1])
+    for e in range(1, total_exams + 1):
+        for stale in (IMG_ROOT / f"e{e}").glob("q*.svg"):
+            if stale.name not in keep_files.get(e, set()):
+                stale.unlink()
+
+    template_rows = [{
+        "id": f"tpl-ai-{e:02d}", "slug": f"de-ai-{e}", "title": f"Đề AI số {e}",
+        "position": 100 + e, "tag": "ai_generated", "question_ids": ids,
+    } for e, ids in sorted(templates.items())]
+    for e in sorted(templates):
+        new = sum(1 for qid in templates[e] if e > LEGACY_EXAMS or qid.endswith("-v2"))
+        print(f"AI exam {e}: v2={new:2d} topics={topic_stats[e]} letters={dict(sorted(letter_stats[e].items()))}")
 
     payload = {
-        "version": 1,
+        "version": 2,
         "source": {
             "id": "src-ai-v1", "slug": "ai-generate-v1", "title": "AI generate · Bộ đề thử nghiệm", "year": None,
             "language": "bilingual", "kind": "practice", "source_pdf_url": "", "page_count": 1,
             "question_count": len(questions), "review_status": "reviewed",
         },
-        "templates": templates,
+        "templates": template_rows,
         "questions": questions,
+        "retired": retired,
     }
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"Wrote {len(questions)} questions, {len(templates)} templates -> {OUT}")
+    print(f"Wrote {len(questions)} questions, {len(template_rows)} templates, {len(retired)} retired -> {OUT}")
 
 
 if __name__ == "__main__":

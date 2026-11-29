@@ -112,7 +112,7 @@ export default function Home({
           >
             <div className="icon">🤖</div>
             <h3>Lời giải đề AI</h3>
-            <p>Xem đáp án và hướng dẫn giải từng bước của 5 đề AI generate.</p>
+            <p>Xem đáp án và hướng dẫn giải từng bước của 15 đề AI generate.</p>
           </div>
         </div>
       </div>

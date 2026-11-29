@@ -9,3 +9,5 @@ app/dist/
 *.sqlite-shm
 *.sqlite-wal
 /exams/
+
+__pycache__/
